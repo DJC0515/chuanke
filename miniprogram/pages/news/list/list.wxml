@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-placeholder">搜索创业资讯或政策</text>
+    </view>
+  </view>
+
+  <scroll-view class="tabs" scroll-x enable-flex>
+    <text
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="tab {{currentTab===item.id ? 'tab--active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onTabTap"
+    >
+      {{item.name}}
+    </text>
+  </scroll-view>
+
+  <view class="list">
+    <view class="card" wx:for="{{displayList}}" wx:key="id">
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="body">
+        <text class="title">{{item.title}}</text>
+        <text class="desc">{{item.desc}}</text>
+        <text class="date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+</view>

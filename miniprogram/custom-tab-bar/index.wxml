@@ -1,0 +1,20 @@
+<view class="tab-bar">
+  <view class="tab-bar-bd"></view>
+  <view class="tab-bar-inner">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      wx:for-index="idx"
+      class="tab-bar-item {{selected === idx ? 'tab-bar-item--active' : ''}}"
+      data-index="{{idx}}"
+      bindtap="switchTab"
+    >
+      <image
+        class="tab-bar-icon"
+        src="{{selected === idx ? item.selectedIconPath : item.iconPath}}"
+        mode="aspectFit"
+      />
+      <text class="tab-bar-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>

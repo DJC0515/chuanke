@@ -1,0 +1,96 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.head {
+  background: #fff;
+  border-radius: 14rpx;
+  padding: 22rpx;
+}
+
+.title {
+  display: block;
+  color: #1f2c3d;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.sub {
+  display: block;
+  margin-top: 8rpx;
+  color: #7a8798;
+  font-size: 24rpx;
+}
+
+.preview-entry {
+  margin-top: 16rpx;
+  padding: 24rpx 22rpx;
+  background: linear-gradient(135deg, #ecfdf5 0%, #fff 50%);
+  border-radius: 14rpx;
+  border: 1rpx solid #b8e9d0;
+}
+
+.preview-entry-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #065f46;
+}
+
+.preview-entry-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #4a6a5c;
+  line-height: 1.55;
+}
+
+.preview-entry-go {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #07c160;
+}
+
+.menu-list {
+  margin-top: 14rpx;
+  background: #fff;
+  border-radius: 14rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  padding: 24rpx 20rpx;
+  border-bottom: 1rpx solid #eef2f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+  color: #2f3f54;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item__label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 右侧箭头：使用绿色图形（原文字灰色 >） */
+.menu-arrow {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  display: block;
+}
+
+.logout-wrap {
+  margin-top: 16rpx;
+}

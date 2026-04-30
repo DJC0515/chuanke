@@ -1,0 +1,224 @@
+.page {
+  padding: 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #eef2f5 0%, #dfe5ea 55%, #eef2f5 100%);
+}
+.panel { background: #fff; border-radius: 24rpx; padding: 22rpx; margin-bottom: 16rpx; box-shadow: 0 18rpx 52rpx rgba(17, 24, 39, 0.12); border: 1rpx solid rgba(0, 0, 0, 0.04); }
+.title { display: block; font-size: 34rpx; font-weight: 600; color: #222; margin-bottom: 14rpx; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 8rpx 0; }
+.label { color: #8f8f8f; font-size: 30rpx; }
+.value { color: #333; font-size: 30rpx; max-width: 420rpx; text-align: right; word-break: break-all; }
+.value-highlight { color: #11b678; font-weight: 600; }
+.line { color: #666; font-size: 26rpx; margin-top: 8rpx; }
+
+/* ===== 状态头部 ===== */
+.status-panel { padding-top: 18rpx; }
+.status-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10rpx; }
+.status-tag {
+  display: inline-flex;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1;
+  padding: 12rpx 22rpx;
+  border-radius: 12rpx;
+  color: #fff;
+}
+.status-default, .status-pending { background: #11c26d; }
+.status-unpaid { background: #faad14; }
+.status-prepare { background: #ed7b2f; }
+.status-completed { background: #4b5563; }
+.status-cancelled, .status-refunded { background: #9ca3af; }
+
+.status-tip {
+  display: block;
+  font-size: 26rpx;
+  color: #8f8f8f;
+  margin-top: 6rpx;
+  line-height: 1.5;
+}
+
+/* 倒计时 */
+.status-countdown {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  background: #FFF7E6;
+  border: 1rpx solid #FFD591;
+  border-radius: 8rpx;
+  padding: 6rpx 16rpx;
+}
+.countdown-icon { font-size: 24rpx; }
+.countdown-text {
+  font-size: 26rpx;
+  color: #D46B08;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 退款时间线 ===== */
+.refund-timeline-panel {
+  padding-bottom: 10rpx;
+}
+.refund-timeline {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0;
+}
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  min-height: 72rpx;
+}
+.tl-dot {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: #d7dbe0;
+  border: 4rpx solid #eceff3;
+  box-sizing: content-box;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  z-index: 1;
+}
+.tl-dot--done { background: #34C759; border-color: #dff5ea; }
+.tl-dot--active {
+  background: #fff;
+  border-color: #FF9500;
+  border-width: 5rpx;
+  animation: tlPulse 1.5s ease-in-out infinite;
+}
+@keyframes tlPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.3); }
+  50% { box-shadow: 0 0 0 10rpx rgba(255, 149, 0, 0); }
+}
+.tl-connector {
+  position: absolute;
+  left: 13rpx;
+  top: 34rpx;
+  width: 4rpx;
+  height: calc(100% - 8rpx);
+  background: #e2e6ea;
+}
+.tl-connector--done { background: #34C759; }
+.tl-content {
+  margin-left: 16rpx;
+  flex: 1;
+  padding-bottom: 18rpx;
+}
+.tl-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #999;
+}
+.tl-title--done { color: #333; }
+.tl-title--active { color: #FF9500; font-weight: 600; }
+.tl-time {
+  display: block;
+  font-size: 24rpx;
+  color: #aaa;
+  margin-top: 4rpx;
+}
+.tl-pending {
+  display: block;
+  font-size: 24rpx;
+  color: #FF9500;
+  margin-top: 4rpx;
+}
+
+/* ===== 退款信息增强 ===== */
+.refund-amount {
+  color: #FF4D4F;
+  font-weight: 600;
+}
+
+/* ===== 退款原因盒子 ===== */
+.refund-reason-box {
+  margin: 16rpx 0 8rpx;
+  padding: 12rpx 16rpx;
+  background: #FFF7E6;
+  border: 1rpx solid #FFD591;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: flex-start;
+}
+.refund-reason-box--reject {
+  background: #FFF1F0;
+  border-color: #FFA39E;
+}
+.refund-reason-box--info {
+  background: #E6F7FF;
+  border-color: #91D5FF;
+}
+.refund-reason-label {
+  font-size: 26rpx;
+  color: #FA8C16;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+.refund-reason-box--reject .refund-reason-label { color: #FF4D4F; }
+.refund-reason-box--info .refund-reason-label { color: #1890FF; }
+.refund-reason-text {
+  font-size: 26rpx;
+  color: #595959;
+  line-height: 1.6;
+  flex: 1;
+  word-break: break-all;
+}
+
+/* ===== 步进器（原有） ===== */
+.step-row { display: flex; align-items: flex-start; justify-content: space-between; padding-top: 4rpx; }
+.step-item { position: relative; width: 25%; text-align: center; }
+.step-dot { width: 20rpx; height: 20rpx; border-radius: 50%; margin: 0 auto; background: #d7dbe0; border: 6rpx solid #eceff3; box-sizing: content-box; }
+.step-dot--done { background: #11c26d; border-color: #dff5ea; }
+.step-dot--current { background: #fff; border-color: #11c26d; border-width: 6rpx; }
+.step-line { position: absolute; top: 13rpx; right: -50%; width: 100%; height: 4rpx; background: #e2e6ea; }
+.step-line--done { background: #11c26d; }
+.step-label { display: block; margin-top: 10rpx; color: #a0a7b2; font-size: 24rpx; }
+.step-label--done { color: #11a96a; font-weight: 600; }
+.step-label--current { color: #11c26d; font-weight: 700; }
+
+.code-wrap { display: inline-flex; align-items: center; gap: 10rpx; justify-content: flex-end; }
+.copy-link { color: #11b678; font-size: 24rpx; }
+
+.goods-row { display: flex; align-items: center; gap: 14rpx; }
+.goods-image { width: 120rpx; height: 120rpx; border-radius: 8rpx; background: #f1f3f5; flex-shrink: 0; }
+.goods-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.goods-name { color: #333; font-size: 30rpx; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goods-sku { margin-top: 4rpx; color: #9098a3; font-size: 24rpx; }
+.goods-price-row { margin-top: 10rpx; display: flex; align-items: baseline; gap: 8rpx; }
+.goods-price { color: #14b87a; font-size: 34rpx; font-weight: 700; }
+.goods-count { color: #9ba2ad; font-size: 22rpx; }
+.goods-subtotal { color: #444; font-size: 34rpx; font-weight: 600; }
+
+.amount-row { margin-top: 10rpx; padding-top: 12rpx; border-top: 1rpx solid #eceff3; display: flex; justify-content: space-between; align-items: baseline; }
+.amount-label { color: #333; font-size: 34rpx; font-weight: 600; }
+.amount-value { color: #df5a61; font-size: 40rpx; font-weight: 700; }
+
+.qr-wrap { display: flex; flex-direction: column; align-items: center; }
+.pickup-qr { width: 320rpx; height: 320rpx; margin-top: 8rpx; }
+.qr-status { margin-top: 4rpx; font-size: 24rpx; font-weight: 600; }
+.qr-status--active { color: #11b678; }
+.qr-status--inactive { color: #999; }
+.qr-tip { margin-top: 8rpx; color: #777; font-size: 24rpx; text-align: center; }
+
+.footer-space { height: 140rpx; }
+.action-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 14rpx 20rpx calc(env(safe-area-inset-bottom) + 14rpx);
+  background: #fff; border-top: 1rpx solid #e9edf2;
+  display: flex; gap: 16rpx; z-index: 20;
+}
+.btn { flex: 1; height: 76rpx; line-height: 76rpx; border-radius: 40rpx; font-size: 30rpx; font-weight: 600; }
+.btn::after { border: none; }
+.btn-light { background: #fff; color: var(--color-primary); border: 2rpx solid var(--color-primary); box-shadow: 0 10rpx 26rpx rgba(17, 24, 39, 0.06); }
+.btn-outline { background: #fff; color: #666; border: 2rpx solid #d9d9d9; box-shadow: 0 10rpx 26rpx rgba(17, 24, 39, 0.04); }
+.btn-warn { background: #fff7e8; color: #d46b08; border: 2rpx solid #ffd591; box-shadow: 0 10rpx 26rpx rgba(212, 107, 8, 0.12); }
+.btn-primary { background: var(--color-primary); color: #fff; border: none; box-shadow: 0 14rpx 34rpx rgba(7, 193, 96, 0.22); }
+
+.fail-wrap { text-align: center; }
+.loading-text { text-align: center; color: #999; font-size: 24rpx; padding: 60rpx 0; }

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "服务详情",
+  "navigationBarBackgroundColor": "#07c160",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f6f8",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index"
+  }
+}

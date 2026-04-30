@@ -1,0 +1,142 @@
+.page {
+  height: 100vh;
+  background: #f5f7fb;
+}
+
+.content {
+  height: calc(100vh - 132rpx);
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 56, 88, 0.08);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  display: block;
+  color: #333;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.badge {
+  color: #2f7de1;
+  background: #edf4ff;
+  border: 1rpx solid #bfd6ff;
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+  font-size: 20rpx;
+}
+
+.tip,
+.last-saved,
+.readiness,
+.missing {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a93a3;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.readiness {
+  color: #2f7de1;
+  font-weight: 600;
+}
+
+.section-title {
+  display: block;
+  color: #333;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.field-card {
+  margin-top: 16rpx;
+  background: #fafcff;
+  border: 1rpx solid #eaf1ff;
+  border-radius: 12rpx;
+  padding: 14rpx 14rpx 16rpx;
+}
+
+.label {
+  display: block;
+  color: #596579;
+  font-size: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.input,
+.textarea,
+.picker {
+  width: 100%;
+  background: #f7f8fa;
+  border-radius: 10rpx;
+  padding: 16rpx;
+  box-sizing: border-box;
+  color: #333;
+  font-size: 24rpx;
+}
+
+.textarea {
+  min-height: 140rpx;
+  line-height: 1.6;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.switch-row:last-child {
+  border-bottom: none;
+}
+
+.actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 12rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1rpx solid #edf1f6;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  flex: 1;
+  background: linear-gradient(135deg, #4a90e2, #2f7de1);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  flex: 1;
+  background: #f2f6ff;
+  color: #2f7de1;
+  border: 1rpx solid #bfd6ff;
+  font-weight: 500;
+}
+
+.bottom-safe-space {
+  height: 24rpx;
+}

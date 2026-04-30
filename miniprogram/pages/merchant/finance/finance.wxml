@@ -1,0 +1,130 @@
+<view class="page page--with-tab">
+  <view class="hero">
+    <view>
+      <text class="hero-title">财务中心</text>
+      <text class="hero-sub">查看当前店铺的余额概览与收支明细</text>
+    </view>
+    <view class="hero-badge">商户</view>
+  </view>
+
+  <view class="card balance-card">
+    <text class="section-title">账户概览</text>
+    <view class="balance-main">
+      <text class="balance-label">可提现余额</text>
+      <text class="balance-value">¥{{overviewView.withdrawableBalanceText}}</text>
+    </view>
+    <view class="overview-grid">
+      <view class="overview-item">
+        <text class="overview-num">¥{{overviewView.pendingSettleAmountText}}</text>
+        <text class="overview-label">待结算金额</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-num">¥{{overviewView.frozenAmountText}}</text>
+        <text class="overview-label">冻结金额</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-num income">¥{{overviewView.totalIncomeAmountText}}</text>
+        <text class="overview-label">累计收入</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-num expense">¥{{overviewView.totalExpenseAmountText}}</text>
+        <text class="overview-label">累计支出</text>
+      </view>
+    </view>
+    <text class="overview-tip">最近一笔收入时间：{{overviewView.lastIncomeTimeText}}</text>
+    <button class="withdraw-all-btn" size="mini" bindtap="fillWithdrawAll">一键填入可提现余额</button>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">提现申请</text>
+      <text class="section-desc">当前为线下审核打款模式，提交后进入待审核</text>
+    </view>
+    <view class="form-grid">
+      <view class="field-block">
+        <text class="field-label">提现账户类型</text>
+        <picker class="picker" mode="selector" range="{{withdrawTypeOptions}}" range-key="label" value="{{withdrawTypeIndex}}" bindchange="onWithdrawTypeChange">
+          <view class="picker-inner">{{withdrawTypeOptions[withdrawTypeIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field-block">
+        <text class="field-label">提现金额（元）</text>
+        <input class="field-input" type="digit" placeholder="请输入提现金额" value="{{withdrawForm.amountYuan}}" bindinput="onWithdrawAmountInput" />
+      </view>
+      <view class="field-block">
+        <text class="field-label">账户名称</text>
+        <input class="field-input" placeholder="如：中国工商银行 / 支付宝 / 微信" value="{{withdrawForm.accountName}}" bindinput="onWithdrawNameInput" />
+      </view>
+      <view class="field-block">
+        <text class="field-label">收款人</text>
+        <input class="field-input" placeholder="请输入收款人姓名" value="{{withdrawForm.accountHolder}}" bindinput="onWithdrawHolderInput" />
+      </view>
+      <view class="field-block">
+        <text class="field-label">收款账号</text>
+        <input class="field-input" placeholder="银行卡号 / 微信号 / 支付宝账号" value="{{withdrawForm.accountNo}}" bindinput="onWithdrawAccountInput" />
+      </view>
+      <view class="field-block">
+        <text class="field-label">备注说明</text>
+        <input class="field-input" placeholder="选填，补充说明" value="{{withdrawForm.remark}}" bindinput="onWithdrawRemarkInput" />
+      </view>
+    </view>
+    <button class="submit-btn" loading="{{submittingWithdraw}}" bindtap="onSubmitWithdrawTap">提交提现申请</button>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">提现记录</text>
+      <text class="section-desc">查看提现申请状态与最近打款记录</text>
+    </view>
+    <view class="toolbar">
+      <picker class="picker" mode="selector" range="{{withdrawStatusOptions}}" range-key="label" value="{{withdrawStatusIndex}}" bindchange="onWithdrawStatusChange">
+        <view class="picker-inner">{{withdrawStatusOptions[withdrawStatusIndex].label}}</view>
+      </picker>
+    </view>
+    <view wx:if="{{!withdrawList.length && !loadingWithdraws}}" class="empty">暂无提现记录</view>
+    <view wx:for="{{withdrawList}}" wx:key="withdrawId" class="withdraw-item">
+      <view class="ledger-head">
+        <text class="ledger-title">{{item.accountSnapshot || item.accountName}}</text>
+        <text class="ledger-amount expense">¥{{item.applyAmountText}}</text>
+      </view>
+      <text class="ledger-meta">状态：{{item.statusLabel}}</text>
+      <text class="ledger-meta">申请时间：{{item.createTimeText}}</text>
+      <text wx:if="{{item.paidTime}}" class="ledger-meta">打款时间：{{item.paidTimeText}}</text>
+      <text wx:if="{{item.accountHolder}}" class="ledger-meta">收款人：{{item.accountHolder}}</text>
+      <text wx:if="{{item.rejectReason}}" class="ledger-remark">驳回原因：{{item.rejectReason}}</text>
+      <text wx:elif="{{item.remark}}" class="ledger-remark">备注：{{item.remark}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">收支明细</text>
+      <text class="section-desc">已按当前店铺聚合订单、预约、提现数据</text>
+    </view>
+    <view class="toolbar">
+      <picker class="picker" mode="selector" range="{{rangeOptions}}" range-key="label" value="{{rangeIndex}}" bindchange="onRangeChange">
+        <view class="picker-inner">{{rangeOptions[rangeIndex].label}}</view>
+      </picker>
+      <picker class="picker" mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-inner">{{typeOptions[typeIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{!list.length && !loadingList}}" class="empty">暂无账务明细</view>
+
+    <view wx:for="{{list}}" wx:key="ledgerId" class="ledger-item">
+      <view class="ledger-head">
+        <text class="ledger-title">{{item.title}}</text>
+        <text class="ledger-amount {{item.directionClass}}">{{item.directionSign}}¥{{item.amountText}}</text>
+      </view>
+      <text class="ledger-meta">类型：{{item.bizType}}</text>
+      <text wx:if="{{item.bizNo}}" class="ledger-meta">业务单号：{{item.bizNo}}</text>
+      <text class="ledger-meta">时间：{{item.occurTimeText}}</text>
+      <text wx:if="{{item.remark}}" class="ledger-remark">{{item.remark}}</text>
+    </view>
+
+    <button wx:if="{{hasMore}}" class="load-more-btn" size="mini" loading="{{loadingList}}" bindtap="onLoadMoreTap">加载更多</button>
+  </view>
+
+  <merchant-tab-bar active="mine" merchant-id="{{merchantId}}" message-badge="{{messageBadge}}" />
+</view>

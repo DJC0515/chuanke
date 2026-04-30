@@ -1,0 +1,163 @@
+<!-- 自定义顶栏 + 轮播主图 + 店铺/规格/评价 + 底栏 -->
+<view class="page" wx:if="{{detail}}">
+  <view class="nav-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner" style="height: {{navContentHeight}}px;">
+      <text class="nav-back" bindtap="onBackTap">‹</text>
+      <text class="nav-title">商品详情</text>
+      <view class="nav-right-slot" style="width: {{menuButtonWidth}}px;"></view>
+    </view>
+  </view>
+
+  <scroll-view class="scroll-body" scroll-y enhanced show-scrollbar="{{false}}" style="padding-top: {{navTotalHeight}}px;">
+    <view class="swiper-wrap">
+      <swiper
+        class="goods-swiper"
+        circular="{{swiperImages.length > 1}}"
+        autoplay="{{swiperImages.length > 1}}"
+        interval="4000"
+        duration="450"
+        indicator-dots="{{swiperImages.length > 1}}"
+        indicator-color="rgba(255,255,255,0.45)"
+        indicator-active-color="#ffffff"
+        current="{{swiperCurrent}}"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{swiperImages}}" wx:for-index="idx" wx:key="idx">
+          <image class="swiper-img" src="{{item}}" mode="aspectFill" />
+        </swiper-item>
+      </swiper>
+      <view class="hot-tag" wx:if="{{showHotTag}}">热卖</view>
+    </view>
+
+    <view class="card block-main">
+      <text class="goods-name">{{detail.name}}</text>
+      <view class="price-row">
+        <text class="price">¥{{priceText}}</text>
+        <text class="meta-stat">已售{{salesDisplay}}件</text>
+        <text class="meta-dot">·</text>
+        <text class="meta-stat">评分{{ratingDisplay}}</text>
+      </view>
+      <text class="subtitle" wx:if="{{detail.subtitle}}">{{detail.subtitle}}</text>
+
+      <view class="spec-block" wx:if="{{skuMode === 'matrix' && specDimRows.length}}">
+        <text class="spec-label">选择规格</text>
+        <view class="spec-dim" wx:for="{{specDimRows}}" wx:for-index="dimIdx" wx:key="name">
+          <text class="spec-dim-name">{{item.name}}</text>
+          <view class="spec-options">
+            <view
+              wx:for="{{item.options}}"
+              wx:for-item="opt"
+              wx:key="value"
+              class="spec-pill {{opt.active ? 'spec-pill--active' : ''}}"
+              data-dim="{{dimIdx}}"
+              data-value="{{opt.value}}"
+              bindtap="onSpecValueTap"
+            >{{opt.value}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="spec-block" wx:else>
+        <text class="spec-label">选择规格</text>
+        <view class="spec-options">
+          <view
+            wx:for="{{colorOptions}}"
+            wx:key="id"
+            class="spec-pill {{selectedColorId === item.id ? 'spec-pill--active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onColorSelect"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card shop-card" bindtap="goShopDetail" hover-class="shop-card--hover">
+      <image class="shop-logo" src="{{shopLogo}}" mode="aspectFill" />
+      <view class="shop-mid">
+        <view class="shop-name-row">
+          <text class="shop-name">店铺：{{detail.merchant.name}}</text>
+          <text class="cert-badge" wx:if="{{detail.merchant.isCertified}}">官方认证</text>
+          <text class="cert-badge cert-badge--soft" wx:else>学院优选</text>
+        </view>
+        <text class="shop-sub">进店逛逛，发现更多好物</text>
+      </view>
+      <text class="shop-chev">›</text>
+    </view>
+
+    <view class="card pickup-card">
+      <text class="pickup-label">自提点</text>
+      <text class="pickup-val">{{detail.pickupPoint || '到店自提，详情请询卖家'}}</text>
+    </view>
+
+    <view class="card review-card">
+      <view class="review-head">
+        <view class="review-head-titles">
+          <text class="review-title">用户评价</text>
+          <text class="review-sub" wx:if="{{detail.reviewCount > 0}}">共{{detail.reviewCount}}条</text>
+        </view>
+      </view>
+      <text class="review-empty" wx:if="{{reviewList.length === 0}}">暂无评价，欢迎下单后分享真实体验</text>
+      <view class="review-item" wx:for="{{reviewList}}" wx:key="id">
+        <view class="review-user">
+          <image class="review-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="review-meta">
+            <text class="review-nick">{{item.nick}}</text>
+            <text class="review-stars">{{item.starsText}}</text>
+          </view>
+          <text class="review-date">{{item.dateText}}</text>
+        </view>
+        <text class="review-purchase" wx:if="{{item.purchaseLine}}">{{item.purchaseLine}}</text>
+        <text class="review-content">{{item.content}}</text>
+        <view class="review-imgs" wx:if="{{item.images && item.images.length}}">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            class="review-thumb"
+            src="{{img}}"
+            mode="aspectFill"
+          />
+        </view>
+        <view class="review-merchant-reply" wx:if="{{item.hasMerchantReply}}">
+          <text class="review-merchant-label">店铺回复 · {{item.merchantReplyTimeText}}</text>
+          <text class="review-merchant-text">{{item.merchantReplyContent}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="scroll-footer"></view>
+  </scroll-view>
+
+  <view class="bottom-bar" style="padding-bottom: {{safeBottom}}px;">
+    <view class="bottom-icons">
+      <view
+        class="icon-item {{contactSellerDisabled ? 'icon-item--disabled' : ''}}"
+        bindtap="onContactSellerTap"
+        hover-class="{{contactSellerDisabled ? '' : 'icon-item--hover'}}"
+      >
+        <van-icon name="service-o" size="22px" color="#333333" />
+        <text class="icon-label">{{contactSellerDisabled ? '联系客服' : '联系卖家'}}</text>
+      </view>
+    </view>
+    <view class="bottom-btns">
+      <button
+        class="btn-add-list"
+        plain
+        loading="{{favoriteSubmitting}}"
+        disabled="{{navigating || favoriteSubmitting}}"
+        bindtap="onAddFavoriteTap"
+      >
+        加入收藏
+      </button>
+      <button
+        class="btn-buy"
+        loading="{{navigating}}"
+        disabled="{{navigating}}"
+        bindtap="buyNow"
+      >
+        立即购买
+      </button>
+    </view>
+  </view>
+</view>

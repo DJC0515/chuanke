@@ -1,0 +1,256 @@
+.page {
+  padding: 22rpx;
+  background: #f5f6f8;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.title {
+  display: block;
+  margin-bottom: 16rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.service-panel {
+  padding-top: 28rpx;
+  padding-bottom: 28rpx;
+}
+
+.service-name {
+  font-size: 40rpx;
+  color: #1f2329;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.service-meta {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.service-duration {
+  font-size: 30rpx;
+  color: #7b8794;
+}
+
+.service-price {
+  font-size: 42rpx;
+  color: #10bb74;
+  font-weight: 700;
+}
+
+.date-scroll {
+  white-space: nowrap;
+}
+
+.date-row {
+  display: inline-flex;
+  gap: 14rpx;
+}
+
+.date-item {
+  width: 118rpx;
+  min-height: 118rpx;
+  background: #f1f3f6;
+  border-radius: 14rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  color: #98a1ae;
+  box-sizing: border-box;
+}
+
+.date-item--active {
+  background: #10bb74;
+  color: #ffffff;
+}
+
+.date-week {
+  font-size: 24rpx;
+}
+
+.date-md {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.slot-title {
+  margin-top: 20rpx;
+  margin-bottom: 12rpx;
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.slot-item {
+  min-height: 90rpx;
+  border-radius: 14rpx;
+  border: 2rpx solid #12b871;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #129c63;
+  box-sizing: border-box;
+}
+
+.slot-item--active {
+  background: #10bb74;
+  color: #ffffff;
+  border-color: #10bb74;
+}
+
+.slot-item--disabled {
+  background: #f1f3f6;
+  color: #a6afbb;
+  border-color: #f1f3f6;
+}
+
+.slot-time {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.slot-status {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+}
+
+.slot-sub {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  opacity: 0.78;
+}
+
+.slot-empty {
+  padding: 24rpx 0;
+  text-align: center;
+  color: #9aa4b1;
+  font-size: 24rpx;
+}
+
+/* 服务详情带入时段后的只读展示 */
+.panel--locked .title {
+  margin-bottom: 12rpx;
+}
+
+.locked-card {
+  background: #f6fbf8;
+  border-radius: 14rpx;
+  padding: 20rpx 22rpx;
+  border: 1rpx solid rgba(16, 187, 116, 0.25);
+}
+
+.locked-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.locked-row + .locked-row {
+  border-top: 1rpx solid #e8f5ef;
+}
+
+.locked-label {
+  font-size: 28rpx;
+  color: #667586;
+}
+
+.locked-value {
+  font-size: 30rpx;
+  color: #1f2329;
+  font-weight: 600;
+}
+
+.locked-value--slot {
+  color: #10bb74;
+}
+
+.locked-hint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #9aa4b1;
+  line-height: 1.45;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.label {
+  font-size: 30rpx;
+  color: #667586;
+}
+
+.value {
+  font-size: 30rpx;
+  color: #1f2329;
+}
+
+.divider {
+  margin: 8rpx 0;
+  height: 1rpx;
+  background: #edf1f4;
+}
+
+.row--total {
+  padding-top: 14rpx;
+}
+
+.value--total {
+  color: #10bb74;
+  font-size: 46rpx;
+  font-weight: 700;
+}
+
+.remark {
+  width: 100%;
+  min-height: 120rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: #1f2329;
+}
+
+.submit {
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 34rpx;
+}
+
+.btn-primary {
+  background: #10bb74;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}

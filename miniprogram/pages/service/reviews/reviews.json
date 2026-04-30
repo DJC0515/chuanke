@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "全部评价",
+  "navigationBarBackgroundColor": "#07c160",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f6f8",
+  "enablePullDownRefresh": true
+}

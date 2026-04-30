@@ -1,0 +1,83 @@
+<view class="page page--with-tab">
+  <view class="toolbar">
+    <view class="search-wrap">
+      <image class="search-icon-img" src="/assets/merchant-products/search-icon.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索商品名称"
+        placeholder-class="search-ph"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+        bindconfirm="onKeywordConfirm"
+      />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onClearKeyword" aria-hidden="true">
+        <text class="search-clear-x">×</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <button class="action-btn action-btn--primary" bindtap="onAddTap">+ 新增</button>
+    <button
+      class="action-btn action-btn--danger"
+      bindtap="onDeleteTap"
+    >{{selecting ? (selectedCount > 0 ? ('删除(' + selectedCount + ')') : '取消') : '删除'}}</button>
+  </view>
+
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="id" class="tab {{activeTab == item.id ? 'tab--active' : ''}}" data-id="{{item.id}}" bindtap="onTabTap">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view wx:if="{{list.length > 0}}" class="list">
+    <view class="card {{selecting && selectedMap[item.rowKey] ? 'card--selected' : ''}}" wx:for="{{list}}" wx:key="rowKey">
+      <view
+        class="card-left"
+        data-id="{{item._id}}"
+        data-biz="{{item.bizType}}"
+        data-rowkey="{{item.rowKey}}"
+        bindtap="onCardTap"
+        bindlongpress="onCardLongPress"
+      >
+        <image wx:if="{{item.image}}" class="card-cover" src="{{item.image}}" mode="aspectFill" />
+        <view wx:else class="card-cover card-cover--ph" />
+        <view class="card-main">
+          <view class="card-title-row">
+            <text class="card-name">{{item.name}}</text>
+            <view class="card-more" catchtap="onMoreTap" data-id="{{item._id}}" data-biz="{{item.bizType}}">
+              <text class="card-more-dots">⋮</text>
+            </view>
+          </view>
+          <text class="card-price">{{item.priceText}}</text>
+          <text class="card-meta">{{item.metaLine}}</text>
+          <text class="pill {{item.statusClass}}">{{item.statusLabel}}</text>
+        </view>
+      </view>
+      <view class="card-right">
+        <switch
+          class="card-switch"
+          color="#07c160"
+          checked="{{item.statusOn}}"
+          data-id="{{item._id}}"
+          data-biz="{{item.bizType}}"
+          catchchange="onStatusSwitch"
+          disabled="{{selecting}}"
+        />
+      </view>
+    </view>
+    <view class="load-more">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </view>
+
+  <view wx:elif="{{loadFailed}}" class="fail">
+    <text>加载失败</text>
+    <button size="mini" bindtap="onRetryTap">重试</button>
+  </view>
+
+  <view wx:else class="empty">
+    <text>暂无数据</text>
+  </view>
+
+  <merchant-tab-bar active="product" merchant-id="{{merchantId}}" message-badge="{{merchantMessageBadge}}" />
+</view>

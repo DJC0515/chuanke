@@ -1,0 +1,61 @@
+.container {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+  padding-bottom: 40rpx;
+}
+
+.mode-selector {
+  margin: 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.scan-section {
+  margin: 24rpx;
+  padding: 48rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.scan-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.scan-hint text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.manual-section {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.manual-section van-button {
+  margin: 24rpx;
+}
+
+.order-confirm {
+  margin: 24rpx;
+}
+
+.location-section {
+  margin-top: 24rpx;
+}
+
+.verify-actions {
+  margin-top: 48rpx;
+  padding: 0 24rpx;
+}
+
+.result-section {
+  margin: 24rpx;
+}

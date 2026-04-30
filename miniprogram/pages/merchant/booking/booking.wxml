@@ -1,0 +1,106 @@
+<view class="page">
+  <view class="page-header">
+    <view class="page-header-row">
+      <view class="page-header-side" />
+      <view class="page-header-title-wrap">
+        <text class="page-header-sub" wx:if="{{shopName}}">当前店铺：{{shopName}}</text>
+        <text class="page-header-sub page-header-sub--hint" wx:elif="{{merchantId}}">当前店铺：加载中…</text>
+        <text class="page-header-sub page-header-sub--hint" wx:else>当前店铺：未登录或未选择店铺</text>
+      </view>
+      <view class="page-header-side page-header-side--right">
+        <view wx:if="{{merchantId}}" class="icon-btn" bindtap="onMessageTap" hover-class="icon-btn--hover">
+          <text class="icon-msg">💬</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="tabs" scroll-x>
+    <view
+      wx:for="{{statusTabs}}"
+      wx:key="value"
+      class="tab {{status===item.value ? 'tab--active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onStatusChange"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+
+  <view wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="onCardTap">
+      <view class="row">
+        <view class="booking-no-wrap">
+          <text class="booking-no">{{item.bookingNo}}</text>
+          <button size="mini" class="btn-secondary btn-mini" plain="true" data-no="{{item.bookingNo}}" catchtap="onCopyBookingNoTap">复制编号</button>
+        </view>
+        <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="line">{{item.serviceName}}</view>
+      <view class="line">预约：{{item.bookingDate}} {{item.bookingSlot.start}}-{{item.bookingSlot.end}}</view>
+      <view class="row">
+        <text class="price">¥{{item.priceText}}</text>
+        <text class="pay">微信支付</text>
+      </view>
+
+      <view class="action-row">
+        <button wx:if="{{item.status==='pending_confirm'}}" size="mini" class="btn-primary btn-mini" data-id="{{item._id}}" loading="{{actionSubmittingKey==='confirm:' + item._id}}" disabled="{{actionSubmittingKey!==''}}" catchtap="onConfirmTap">确认</button>
+        <button wx:if="{{item.status==='pending_confirm'}}" size="mini" class="btn-danger btn-mini" data-id="{{item._id}}" loading="{{actionSubmittingKey==='reject:' + item._id}}" disabled="{{actionSubmittingKey!==''}}" catchtap="onRejectTap">拒绝</button>
+        <button wx:if="{{item.status==='confirmed'}}" size="mini" class="btn-primary btn-mini" data-id="{{item._id}}" loading="{{actionSubmittingKey==='complete:' + item._id}}" disabled="{{actionSubmittingKey!==''}}" catchtap="onCompleteTap">通知买家确认完成</button>
+      </view>
+    </view>
+    <view class="load-text">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </view>
+
+  <view wx:else class="empty-wrap">
+    <empty-state text="暂无预约数据" />
+  </view>
+
+  <view wx:if="{{showDetail && currentBooking}}" class="popup-mask" catchtap="closeDetail">
+    <view class="popup-card" catchtap="noop">
+      <view class="popup-header">
+        <text class="popup-title">预约详情</text>
+        <text class="popup-close" bindtap="closeDetail">关闭</text>
+      </view>
+      <view class="popup-line">编号：{{currentBooking.bookingNo}}</view>
+      <button size="mini" class="btn-secondary btn-mini" plain="true" data-no="{{currentBooking.bookingNo}}" bindtap="onCopyBookingNoTap">复制编号</button>
+      <view class="popup-line">状态：{{currentBooking.statusText}}</view>
+      <view class="popup-line">服务：{{currentBooking.serviceName}}</view>
+      <view class="popup-line">预约：{{currentBooking.bookingDate}} {{currentBooking.bookingSlot.start}}-{{currentBooking.bookingSlot.end}}</view>
+      <view class="popup-line">金额：¥{{currentBooking.priceText}}</view>
+      <view class="popup-line">支付：{{currentBooking.paymentMethodText}}</view>
+      <button size="mini" class="btn-primary btn-mini" loading="{{navigating}}" disabled="{{navigating}}" bindtap="onOpenDetailPage">查看完整详情</button>
+    </view>
+  </view>
+
+  <view wx:if="{{showRejectDialog && currentBooking}}" class="popup-mask" catchtap="closeRejectDialog">
+    <view class="popup-card" catchtap="noop">
+      <view class="popup-header">
+        <text class="popup-title">填写拒绝原因</text>
+        <text class="popup-close" bindtap="closeRejectDialog">关闭</text>
+      </view>
+      <view class="popup-line">预约编号：{{currentBooking.bookingNo}}</view>
+      <textarea
+        class="reject-textarea"
+        maxlength="120"
+        placeholder="请输入拒绝原因（必填）"
+        value="{{rejectReason}}"
+        bindinput="onRejectReasonInput"
+      />
+      <button class="btn-danger" loading="{{actionSubmittingKey==='reject:' + currentBooking._id}}" disabled="{{actionSubmittingKey!==''}}" bindtap="submitReject">提交拒绝</button>
+    </view>
+  </view>
+
+  <van-dialog
+    show="{{ actionDialogVisible }}"
+    title="{{ actionDialogTitle }}"
+    message="{{ actionDialogMessage }}"
+    show-cancel-button
+    confirm-button-text="确认"
+    cancel-button-text="取消"
+    bind:confirm="onActionDialogConfirm"
+    bind:cancel="onActionDialogCancel"
+    bind:close="onActionDialogClose"
+  />
+</view>

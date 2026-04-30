@@ -1,0 +1,204 @@
+<view class="page">
+  <admin-preview-bar />
+  <!-- 图一顶栏：左「环院创客帮」+ 胶囊搜索 + 右消息铃铛 -->
+  <view class="app-topnav" style="padding-top: {{statusBarHeight}}px; padding-right: {{menuButtonWidth}}px;">
+    <view class="app-topnav-row" style="height: {{navContentHeight}}px;">
+      <view class="app-topnav-brand-wrap">
+        <text class="app-topnav-brand">环院创客帮</text>
+        <image class="app-topnav-logo" src="/images/brand-logo.png" mode="aspectFit" lazy-load="{{false}}" />
+      </view>
+      <view class="app-topnav-search" bindtap="onSearchTap" hover-class="app-topnav-search--tap">
+        <image class="app-topnav-search-mag" src="/images/search-mag.png" mode="aspectFit" aria-hidden="true" />
+        <text class="app-topnav-ph">搜'电脑维修'、'文创好物'...</text>
+      </view>
+      <view class="app-topnav-bell" bindtap="onMessageTap" hover-class="app-topnav-bell--hover">
+        <view class="app-topnav-bell-icon"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <swiper
+      wx:if="{{bannerList.length}}"
+      class="banner-swiper"
+      circular="{{bannerList.length > 1}}"
+      autoplay="{{bannerList.length > 1}}"
+      interval="4000"
+      duration="500"
+      indicator-dots="{{bannerList.length > 1}}"
+      indicator-color="rgba(255,255,255,0.45)"
+      indicator-active-color="#ffffff"
+      current="{{currentBannerIndex}}"
+      bindchange="onBannerChange"
+    >
+      <swiper-item wx:for="{{bannerList}}" wx:key="id" wx:for-index="index">
+        <view class="banner-item" data-index="{{index}}" bindtap="onBannerTap">
+          <image class="banner-image" src="{{item.img}}" mode="aspectFill" />
+          <view class="banner-text-wrap">
+            <text class="banner-title">{{item.title}}</text>
+            <text wx:if="{{item.subTitle}}" class="banner-sub">{{item.subTitle}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- 公告：放在轮播图下方（图1风格：标签 + 日期 + 标题 + 详情） -->
+    <view class="notice-bar notice-bar--fig1" wx:if="{{noticeEnabled}}">
+      <swiper
+        class="notice-swiper-fig1"
+        autoplay="{{noticeItems.length > 1}}"
+        circular="{{noticeItems.length > 1}}"
+        interval="3500"
+        duration="400"
+        vertical
+        current="{{currentNoticeIndex}}"
+        bindchange="onNoticeSwiperChange"
+      >
+        <swiper-item wx:for="{{noticeItems}}" wx:key="id" wx:for-index="idx">
+          <view class="notice-line" bindtap="onNoticeDetailTap" data-index="{{idx}}">
+            <view class="notice-line-left">
+              <image
+                class="notice-megaphone-img"
+                src="../../images/notice-megaphone.png"
+                mode="aspectFit"
+                aria-hidden="true"
+              />
+              <text class="notice-card-label">公告</text>
+            </view>
+            <view class="notice-line-body">
+              <text class="notice-title">{{item.title}}</text>
+              <text wx:if="{{item.subtitle}}" class="notice-subtitle">{{item.subtitle}}</text>
+            </view>
+            <view class="notice-line-aside">
+              <text class="notice-card-chev">›</text>
+              <text wx:if="{{item.shortDate}}" class="notice-card-date">{{item.shortDate}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 按店铺逛（设计稿） -->
+    <view class="section-block section-block--shop">
+      <view class="section-head section-head--shop">
+        <view class="section-title-wrap">
+          <view class="section-bar"></view>
+          <text class="section-title">按店铺逛</text>
+        </view>
+        <view class="section-more section-more--pill" bindtap="onShopMoreTap">
+          <text>更多</text>
+          <text class="chev">›</text>
+        </view>
+      </view>
+      <scroll-view wx:if="{{homeShopList.length}}" class="shop-scroll" scroll-x show-scrollbar="{{false}}">
+        <view class="shop-scroll-inner">
+          <view
+            class="shop-mini-card"
+            wx:for="{{homeShopList}}"
+            wx:key="merchantId"
+            data-merchant-id="{{item.merchantId}}"
+            data-name="{{item.name}}"
+            bindtap="onHomeShopTap"
+          >
+            <image class="shop-mini-avatar" src="{{item.avatar}}" mode="aspectFill" />
+            <text class="shop-mini-name">{{item.name}}</text>
+            <view class="shop-mini-footer">
+              <view class="shop-mini-footer-left">
+                <text class="shop-mini-star" aria-hidden="true">★</text>
+                <text class="shop-mini-rate">{{item.ratingText}}</text>
+              </view>
+              <text class="shop-mini-cat">{{item.categoryLabel}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view wx:else class="shop-empty-hint">暂无店铺</view>
+    </view>
+
+    <!-- 为你推荐：图二标题行 + 换一批；卡片为左价右已售 + 底栏到店自提 -->
+    <view class="recommend-section-head">
+      <text class="recommend-section-title">为你推荐</text>
+      <view class="recommend-refresh" hover-class="recommend-refresh--hover" catchtap="onRecommendRefreshTap">
+        <text class="recommend-refresh-text {{recommendRefreshLoading ? 'recommend-refresh-text--loading' : ''}}">换一批</text>
+      </view>
+    </view>
+    <view class="goods-grid recommend-goods-grid">
+      <view
+        class="goods-card goods-card--fig2"
+        wx:for="{{recommendList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goProductDetail"
+      >
+        <image class="goods-image goods-image--fig2" src="{{item.img || defaultGoodsImage}}" mode="aspectFill" />
+        <view class="goods-body">
+          <view class="goods-title">{{item.title}}</view>
+          <text class="goods-shop">{{item.shop}}</text>
+          <view class="goods-price-row">
+            <text class="goods-price">￥{{item.priceDisplay}}</text>
+            <text class="goods-sold-inline">{{item.soldShort}}</text>
+          </view>
+          <text class="goods-pickup-pill">到店自提</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!recommendList.length}}" class="shop-empty-hint">暂无推荐商品</view>
+
+    <block wx:if="{{recommendServiceList.length}}">
+      <view class="recommend-section-head recommend-section-head--after-block">
+        <text class="recommend-section-title">创客服务</text>
+        <view class="recommend-refresh" hover-class="recommend-refresh--hover" catchtap="onServiceRefreshTap">
+          <text class="recommend-refresh-text {{serviceRefreshLoading ? 'recommend-refresh-text--loading' : ''}}">换一批</text>
+        </view>
+      </view>
+      <view class="goods-grid recommend-goods-grid">
+        <view
+          class="goods-card goods-card--fig2"
+          wx:for="{{recommendServiceList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="goServiceDetail"
+        >
+          <image class="goods-image goods-image--fig2" src="{{item.img || defaultGoodsImage}}" mode="aspectFill" />
+          <view class="goods-body">
+            <view class="goods-title">{{item.title}}</view>
+            <text class="goods-shop">{{item.shop}}</text>
+            <view class="goods-price-row">
+              <text class="goods-price">￥{{item.priceDisplay}}</text>
+              <text class="goods-sold-inline">{{item.soldShort}}</text>
+            </view>
+            <text class="goods-pickup-pill">预约服务</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{!recommendServiceList.length}}" class="shop-empty-hint">暂无推荐服务</view>
+    </block>
+  </view>
+
+  <!-- 公告详情弹层：近全屏白底（图2风格） -->
+  <view
+    wx:if="{{noticePopupVisible}}"
+    class="notice-modal"
+    catchtouchmove="onPopupMaskTouchMove"
+  >
+    <view class="notice-modal-card">
+      <view class="notice-modal-top" style="padding-top: {{statusBarHeight}}px;">
+        <view class="notice-modal-top-row">
+          <view class="notice-modal-meta">
+            <text class="notice-tag notice-tag--modal {{noticePopupTagClass}}">{{noticePopupTagText}}</text>
+            <text class="notice-modal-date">{{noticePopupShortDate}}</text>
+          </view>
+          <view class="notice-modal-close" bindtap="onCloseNoticePopup" aria-label="关闭公告">
+            <text class="notice-modal-close-x">×</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view class="notice-modal-body" scroll-y>
+        <text class="notice-modal-title">{{noticePopupTitle}}</text>
+        <text class="notice-modal-paragraph" wx:for="{{noticePopupParagraphs}}" wx:key="index">{{item}}</text>
+        <view class="notice-modal-footer-space"></view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

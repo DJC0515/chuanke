@@ -1,0 +1,28 @@
+<view class="page">
+  <view wx:if="{{loading && !list.length}}" class="state state--tip">加载中...</view>
+  <view wx:elif="{{needLogin}}" class="state">
+    <text class="state-text">登录后可查看已关注的店铺</text>
+    <button class="state-btn" type="primary" bindtap="onGoLoginTap">去登录</button>
+  </view>
+  <view wx:elif="{{empty}}" class="state">
+    <text class="state-text">暂无关注的店铺</text>
+    <text class="state-sub">在店铺主页点击「关注」即可收藏</text>
+  </view>
+  <view wx:else class="list">
+    <view
+      class="item"
+      wx:for="{{list}}"
+      wx:key="merchantId"
+      data-id="{{item.merchantId}}"
+      data-name="{{item.name}}"
+      bindtap="onItemTap"
+    >
+      <image class="logo" src="{{item.logo}}" mode="aspectFill" />
+      <view class="mid">
+        <text class="name">{{item.name}}</text>
+        <text class="sub">{{item.followerCount}} 人关注</text>
+      </view>
+      <text class="chev">›</text>
+    </view>
+  </view>
+</view>

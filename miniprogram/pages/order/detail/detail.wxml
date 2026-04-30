@@ -1,0 +1,157 @@
+<view class="page" wx:if="{{detail}}">
+  <!-- 状态头部 -->
+  <view class="panel status-panel">
+    <view class="status-header">
+      <view class="status-tag" style="background:{{detail.statusColor}}">{{detail.statusLabel}}</view>
+      <view class="status-countdown" wx:if="{{detail.refundCountdown}}">
+        <text class="countdown-icon">⏱</text>
+        <text class="countdown-text">{{detail.refundCountdown}}</text>
+      </view>
+    </view>
+    <text class="status-tip" wx:if="{{detail.tipText}}">{{detail.tipText}}</text>
+  </view>
+
+  <!-- 退款时间线 -->
+  <view class="panel refund-timeline-panel" wx:if="{{detail.refundTimeline.length > 0}}">
+    <text class="title">退款进度</text>
+    <view class="refund-timeline">
+      <view class="timeline-item" wx:for="{{detail.refundTimeline}}" wx:key="index">
+        <view class="tl-dot {{item.done ? 'tl-dot--done' : ''}} {{item.active ? 'tl-dot--active' : ''}}"></view>
+        <view class="tl-connector {{index < detail.refundTimeline.length - 1 ? '' : 'tl-connector--last'}} {{item.done ? 'tl-connector--done' : ''}}" wx:if="{{index < detail.refundTimeline.length - 1}}"></view>
+        <view class="tl-content">
+          <text class="tl-title {{item.done ? 'tl-title--done' : ''}} {{item.active ? 'tl-title--active' : ''}}">{{item.title}}</text>
+          <text class="tl-time" wx:if="{{item.time}}">{{item.time}}</text>
+          <text class="tl-pending" wx:elif="{{item.active}}">等待中...</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="panel">
+    <text class="title">订单信息</text>
+    <view class="row"><text class="label">订单编号</text><text class="value">{{detail.orderNo}}</text></view>
+    <view class="row"><text class="label">下单时间</text><text class="value">{{detail.createTimeText}}</text></view>
+    <view class="row"><text class="label">支付方式</text><text class="value">{{detail.paymentMethodText}}</text></view>
+  </view>
+
+  <!-- 取货信息 -->
+  <view class="panel">
+    <text class="title">取货信息</text>
+    <view class="row"><text class="label">履约方式</text><text class="value">{{detail.deliveryTypeText}}</text></view>
+    <view class="row"><text class="label">自提点</text><text class="value">{{detail.pickupPoint || '-'}}</text></view>
+    <view class="row"><text class="label">预计可取时间</text><text class="value value-highlight">{{detail.expectedPickupTimeText}}前</text></view>
+    <view class="row">
+      <text class="label">核销码</text>
+      <view class="value code-wrap">
+        <text>{{detail.pickupCode || (detail.status==='pending_prepare' ? '备货完成后生成' : '-')}}</text>
+        <text class="copy-link" wx:if="{{detail.pickupCode}}" bindtap="onCopyPickupCodeTap">复制</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="panel">
+    <text class="title">商品信息</text>
+    <view class="goods-row">
+      <image class="goods-image" src="{{detail.itemImage}}" mode="aspectFill" />
+      <view class="goods-main">
+        <text class="goods-name">{{detail.itemName}}</text>
+        <text class="goods-sku">规格: {{detail.itemSkuText}}</text>
+        <view class="goods-price-row">
+          <text class="goods-price">¥{{detail.itemPriceText}}</text>
+          <text class="goods-count">x{{detail.itemCount}}</text>
+        </view>
+      </view>
+      <text class="goods-subtotal">¥{{detail.itemSubtotalText}}</text>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="panel">
+    <text class="title">费用明细</text>
+    <view class="row"><text class="label">商品小计</text><text class="value">¥{{detail.itemSubtotalText}}</text></view>
+    <view class="row"><text class="label">配送费</text><text class="value">¥{{detail.deliveryFeeText}}</text></view>
+    <view class="amount-row">
+      <text class="amount-label">实付金额</text>
+      <text class="amount-value">¥{{detail.totalText}}</text>
+    </view>
+  </view>
+
+  <!-- 核销二维码 -->
+  <view class="panel" wx:if="{{detail.pickupCodeQr && detail.status==='pending_pickup'}}">
+    <text class="title">核销二维码</text>
+    <view class="qr-wrap">
+      <text class="qr-status {{detail.qrStatusClass}}">{{detail.qrStatusText}}</text>
+      <image class="pickup-qr" src="{{detail.pickupCodeQr}}" mode="aspectFit" show-menu-by-longpress />
+      <text class="qr-tip">到店后出示二维码给商户扫码核销</text>
+    </view>
+  </view>
+
+  <!-- 退款信息 -->
+  <view class="panel" wx:if="{{detail.refundApplyStatus}}">
+    <text class="title">退款信息</text>
+    <view class="row" wx:if="{{detail.refundRequestedAmountText}}"><text class="label">申请金额</text><text class="value refund-amount">¥{{detail.refundRequestedAmountText}}</text></view>
+    <view class="row" wx:if="{{detail.refundAmountText}}"><text class="label">退款金额</text><text class="value">¥{{detail.refundAmountText}}</text></view>
+    <view class="row" wx:if="{{detail.refundDeductionFeeText}}"><text class="label">手续费</text><text class="value">¥{{detail.refundDeductionFeeText}}</text></view>
+    <view class="row" wx:if="{{detail.refundApplyTimeText}}"><text class="label">申请时间</text><text class="value">{{detail.refundApplyTimeText}}</text></view>
+    <view class="row" wx:if="{{detail.refundReviewTimeText}}"><text class="label">审核时间</text><text class="value">{{detail.refundReviewTimeText}}</text></view>
+    <view class="row" wx:if="{{detail.refundArbitrationTimeText}}"><text class="label">仲裁时间</text><text class="value">{{detail.refundArbitrationTimeText}}</text></view>
+
+    <view class="refund-reason-box" wx:if="{{detail.refundReason}}">
+      <text class="refund-reason-label">退款原因</text>
+      <text class="refund-reason-text">{{detail.refundReason}}</text>
+    </view>
+
+    <view class="refund-reason-box refund-reason-box--reject" wx:if="{{detail.refundFailReason}}">
+      <text class="refund-reason-label">驳回原因</text>
+      <text class="refund-reason-text">{{detail.refundFailReason}}</text>
+    </view>
+
+    <view class="refund-reason-box refund-reason-box--info" wx:if="{{detail.refundArbitrationReason}}">
+      <text class="refund-reason-label">仲裁原因</text>
+      <text class="refund-reason-text">{{detail.refundArbitrationReason}}</text>
+    </view>
+  </view>
+
+  <!-- 状态记录 -->
+  <view class="panel">
+    <text class="title">状态与记录</text>
+    <view class="row"><text class="label">订单状态</text><text class="value">{{detail.statusText || detail.statusLabel}}</text></view>
+    <view class="row" wx:if="{{detail.refundApplyStatus}}"><text class="label">退款状态</text><text class="value" style="color:{{detail.statusColor}}">{{detail.statusLabel}}</text></view>
+    <view class="row" wx:if="{{detail.refundedAmountText && detail.refundedAmountText!=='0.00'}}"><text class="label">累计已退</text><text class="value">¥{{detail.refundedAmountText}}</text></view>
+    <view class="row" wx:if="{{detail.canApplyRefund}}"><text class="label">可退金额</text><text class="value">¥{{detail.remainingRefundAmountText}}</text></view>
+    <view class="row"><text class="label">更新时间</text><text class="value">{{detail.updateTimeText}}</text></view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <button class="btn btn-light" bindtap="onContactTap">联系商家</button>
+    <button class="btn btn-outline" wx:if="{{detail.secondaryBtn}}" bindtap="onSecondaryActionTap">{{detail.secondaryBtn.text || '联系客服'}}</button>
+    <button class="btn btn-warn" wx:if="{{detail.canApplyRefund}}" loading="{{refunding}}" disabled="{{refunding}}" bindtap="onApplyRefundTap">{{detail.isDirectRefund ? '直接退款' : '申请退款'}}</button>
+    <button class="btn btn-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onPrimaryActionTap">
+      {{detail.primaryBtn ? detail.primaryBtn.text : (detail.status==='pending_pickup' ? '展示核销码' : (detail.status==='unpaid' ? '取消订单' : '查看状态'))}}
+    </button>
+  </view>
+</view>
+
+<view wx:elif="{{loadFailed}}" class="page fail-wrap">
+  <empty-state text="订单详情加载失败，请重试" />
+  <button size="mini" loading="{{loadingDetail}}" disabled="{{loadingDetail}}" bindtap="onRetryTap">重新加载</button>
+</view>
+
+<view wx:else class="page loading-text">加载中...</view>
+
+<van-dialog
+  show="{{cancelDialogVisible}}"
+  title="确认取消订单"
+  message="取消后需要重新下单，是否继续？"
+  show-cancel-button
+  confirm-button-text="确认取消"
+  cancel-button-text="点错了"
+  bind:confirm="onCancelDialogConfirm"
+  bind:cancel="onCancelDialogCancel"
+  bind:close="onCancelDialogClose"
+/>

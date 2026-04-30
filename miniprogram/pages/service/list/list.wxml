@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="search-bar">
+    <input class="search-input" value="{{keyword}}" placeholder="搜索创客" bindinput="onSearchChange" confirm-type="search" bindconfirm="onSearch" />
+    <text class="search-btn" bindtap="onSearchButtonTap">{{loading ? '加载中' : '搜索'}}</text>
+  </view>
+
+  <view class="hero-card">
+    <image class="hero-cover" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80" mode="aspectFill" />
+    <view class="hero-mask">
+      <text class="hero-title">本月创客之星</text>
+      <text class="hero-sub">学习创客经验 · 提升实践能力</text>
+    </view>
+  </view>
+
+  <view class="section-title">热门创客</view>
+  <scroll-view class="stars-scroll" scroll-x enable-flex>
+    <view class="star-item" wx:for="{{weeklyStars}}" wx:key="id" bindtap="onStarTap">
+      <image class="star-avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <text class="star-name">{{item.name}}</text>
+      <text class="star-tag">{{item.tag}}</text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{list.length > 0}}">
+    <view class="maker-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+      <image class="maker-cover" src="{{item.coverImage}}" mode="aspectFill" lazy-load />
+      <view class="maker-body">
+        <text class="maker-title">{{item.makerTitle}}</text>
+        <text class="maker-name">{{item.makerName}}</text>
+        <text class="maker-intro">{{item.makerIntro}}</text>
+        <text class="maker-link">阅读更多 ></text>
+      </view>
+    </view>
+  </view>
+  <view class="load-text" wx:if="{{list.length > 0}}">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+
+  <view wx:elif="{{loadFailed}}" class="fail-wrap">
+    <empty-state text="服务加载失败，请重试" />
+    <button size="mini" loading="{{loading}}" disabled="{{loading}}" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <empty-state wx:elif="{{loaded}}" text="暂无服务" />
+  <view wx:else class="loading-text">加载中...</view>
+</view>

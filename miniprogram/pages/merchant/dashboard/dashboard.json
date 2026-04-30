@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "商户工作台",
+  "navigationBarBackgroundColor": "#07c160",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f6f8",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "merchant-tab-bar": "/components/merchant-tab-bar/merchant-tab-bar"
+  }
+}

@@ -1,0 +1,70 @@
+<view class="page" wx:if="{{order}}">
+  <view class="status-bar">
+    <text class="status-title">退款申请详情</text>
+    <view class="status-badge status-{{order.isPending ? 'pending' : (order.isApproved ? 'approved' : 'done')}}">
+      {{order.statusLabel}}
+    </view>
+    <text class="countdown" wx:if="{{order.countdownText}}">剩余时间：{{order.countdownText}}</text>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">用户申请信息</text>
+    <view class="row"><text class="label">用户信息</text><text class="value">{{order.buyerMaskedName}}({{order.buyerMaskedPhone}})</text></view>
+    <view class="row"><text class="label">订单编号</text><text class="value">{{order.orderNo}}</text></view>
+    <view class="row"><text class="label">申请时间</text><text class="value">{{order.applyTimeText}}</text></view>
+    <view class="row"><text class="label">退款金额</text><text class="value value-amount">¥{{order.refundAmountText}}</text></view>
+    <view class="row"><text class="label">退款原因</text><text class="value">{{order.refundReason}}</text></view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">订单商品信息</text>
+    <view class="goods-table">
+      <view class="goods-header">
+        <text class="gh-name">商品</text><text class="gh-qty">数量</text><text class="gh-price">单价</text>
+      </view>
+      <view class="goods-row" wx:for="{{order.items}}" wx:key="index">
+        <text class="gr-name">{{item.name}}</text>
+        <text class="gr-qty">{{item.quantity}}</text>
+        <text class="gr-price">¥{{item.priceText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel" wx:if="{{order.isPending}}">
+    <text class="panel-title">商家操作区</text>
+    <view class="reject-input-box">
+      <text class="input-label">处理意见</text>
+      <textarea class="reject-textarea" maxlength="120" placeholder="必填，用于拒绝时说明原因"
+        value="{{rejectReason}}" bindinput="onRejectReasonInput" />
+    </view>
+    <view class="radio-group">
+      <view class="radio-item {{refundAmountMode==='full'?'radio-item--active':''}}" data-mode="full" bindtap="onAmountModeChange">
+        <view class="radio-dot {{refundAmountMode==='full'?'radio-dot--active':''}}"></view>
+        <text>同意退款（全额¥{{order.refundAmountText}}）</text>
+      </view>
+      <view class="radio-item {{refundAmountMode==='partial'?'radio-item--active':''}}" data-mode="partial" bindtap="onAmountModeChange">
+        <view class="radio-dot {{refundAmountMode==='partial'?'radio-dot--active':''}}"></view>
+        <text>同意退款（部分）</text>
+      </view>
+      <view wx:if="{{refundAmountMode==='partial'}}" class="partial-input-box">
+        <text class="input-label">退款金额（元）</text>
+        <input class="partial-amount-input" type="digit" maxlength="10"
+          placeholder="最多可退{{order.refundAmountText}}元"
+          value="{{partialAmountText}}" bindinput="onPartialAmountInput" />
+      </view>
+      <view class="radio-item {{refundAmountMode==='reject'?'radio-item--active':''}}" data-mode="reject" bindtap="onAmountModeChange">
+        <view class="radio-dot {{refundAmountMode==='reject'?'radio-dot--active':''}}"></view>
+        <text>拒绝退款</text>
+      </view>
+    </view>
+    <view class="btn-row">
+      <button class="btn btn-cancel" bindtap="onBack">取消</button>
+      <button class="btn btn-submit" loading="{{submitting}}" bindtap="onSubmit">确认处理</button>
+    </view>
+  </view>
+</view>
+
+<view wx:elif="{{loadFailed}}" class="fail-wrap">
+  <text>加载失败</text><button size="mini" bindtap="onRetryTap">重试</button>
+</view>
+<view wx:else class="loading-text">加载中...</view>

@@ -1,0 +1,9 @@
+{
+  "name": "huanyuan-maker-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "环院创客帮小程序端依赖（Vant Weapp 等）",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  }
+}

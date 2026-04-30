@@ -1,0 +1,86 @@
+<view class="page" wx:if="{{service}}">
+  <view class="panel service-panel">
+    <view class="service-name">{{service.name}}</view>
+    <view class="service-meta">
+      <text class="service-duration">约{{durationText}}</text>
+      <text class="service-price">¥{{fenToYuan(service.price)}}/次</text>
+    </view>
+  </view>
+
+  <!-- 服务详情已选时间：只读展示，不可在本页修改 -->
+  <view class="panel panel--locked" wx:if="{{timeLocked}}">
+    <text class="title">已选预约时间</text>
+    <view class="locked-card">
+      <view class="locked-row">
+        <text class="locked-label">日期</text>
+        <text class="locked-value">{{selectedDateText}}</text>
+      </view>
+      <view class="locked-row">
+        <text class="locked-label">时段</text>
+        <text class="locked-value locked-value--slot">{{start}} - {{end}}</text>
+      </view>
+    </view>
+    <text class="locked-hint">如需改期，请返回服务详情重新选择</text>
+  </view>
+
+  <!-- 未带齐参数时（如仅 serviceId），保留可选日期与时段 -->
+  <view class="panel" wx:else>
+    <text class="title">选择服务时间</text>
+    <scroll-view class="date-scroll" scroll-x>
+      <view class="date-row">
+        <view
+          wx:for="{{dateOptions}}"
+          wx:key="value"
+          class="date-item {{item.value===date ? 'date-item--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onDateOptionTap"
+        >
+          <text class="date-week">{{item.weekText}}</text>
+          <text class="date-md">{{item.mdText}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <text class="slot-title">可选时段</text>
+    <view wx:if="{{slotLoading}}" class="slot-empty">时段加载中...</view>
+    <view wx:elif="{{slots.length===0}}" class="slot-empty">当天暂无可预约时段</view>
+    <view wx:else class="slot-grid">
+      <view
+        wx:for="{{slots}}"
+        wx:key="start"
+        class="slot-item {{!item.available ? 'slot-item--disabled' : ''}} {{selectedSlot && selectedSlot.start===item.start && selectedSlot.end===item.end ? 'slot-item--active' : ''}}"
+        data-available="{{item.available}}"
+        data-start="{{item.start}}"
+        data-end="{{item.end}}"
+        bindtap="onSlotTap"
+      >
+        <text class="slot-time">{{item.start}}-{{item.end}}</text>
+        <text class="slot-status">{{item.availableText}}</text>
+        <text class="slot-sub">{{item.slotDetailText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="title">预约信息</text>
+    <view class="row"><text class="label">服务项目</text><text class="value">{{service.name}}</text></view>
+    <view class="row"><text class="label">预约日期</text><text class="value">{{selectedDateText}}</text></view>
+    <view class="row"><text class="label">预约时段</text><text class="value">{{start && end ? (start + ' - ' + end) : '-'}}</text></view>
+    <view class="row"><text class="label">服务时长</text><text class="value">{{durationText}}</text></view>
+    <view class="divider"></view>
+    <view class="row row--total"><text class="label">服务费用</text><text class="value value--total">¥{{serviceFeeText}}</text></view>
+  </view>
+
+  <view class="panel">
+    <text class="title">订单备注</text>
+    <textarea
+      class="remark"
+      maxlength="200"
+      placeholder="选填：可输入您的特殊要求"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+    />
+  </view>
+
+  <button class="submit btn-primary" loading="{{submitting}}" disabled="{{submitting || !start || !end}}" bindtap="submitBooking">确认预约</button>
+</view>

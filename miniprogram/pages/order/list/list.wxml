@@ -1,0 +1,174 @@
+<view class="page">
+  <view class="header">
+    <text class="header-icon" bindtap="onBackTap">‹</text>
+    <text class="header-title">我的订单</text>
+    <text class="header-action" bindtap="onViewAllTap">查看全部</text>
+  </view>
+
+  <!-- 商品订单 / 预约订单 切换 -->
+  <view class="kind-bar">
+    <view class="kind-tab {{listKind==='product'?'kind-tab--active':''}}" data-kind="product" bindtap="onKindChange">商品订单</view>
+    <view class="kind-tab {{listKind==='booking'?'kind-tab--active':''}}" data-kind="booking" bindtap="onKindChange">预约订单</view>
+  </view>
+
+  <scroll-view class="tabs" scroll-x>
+    <view
+      wx:for="{{statusTabs}}"
+      wx:key="value"
+      class="tab {{status===item.value ? 'tab--active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onStatusChange"
+    >
+      {{item.label}}
+      <text class="tab-badge" wx:if="{{item.badge>0}}">{{item.badge}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 设计示例：开发时可传 ?demo=1 或 data 中 showDesignDemo=true -->
+  <view wx:if="{{showDesignDemo}}" class="demo-block">
+    <text class="demo-label">示例（商品订单）</text>
+    <view class="card card--demo">
+      <view class="card-head">
+        <view class="merchant-line">
+          <text class="type-badge type-badge--product">商品</text>
+          <text class="merchant">优品百货</text>
+        </view>
+        <text class="status-pill pill--info">待自提</text>
+      </view>
+      <text class="time">04-10 07:16</text>
+      <view class="goods-row">
+        <image class="goods-image" src="https://dummyimage.com/200x200/e8f4ff/4a90e2&text=Cup" mode="aspectFill" />
+        <text class="goods-name">校园保温杯</text>
+      </view>
+      <view class="bottom-row">
+        <text class="pay-text">实付 ¥39.00</text>
+        <view class="actions">
+          <button size="mini" class="btn-light">再次购买</button>
+          <button size="mini" class="btn-primary">查看详情</button>
+        </view>
+      </view>
+    </view>
+    <text class="demo-label">示例（服务订单）</text>
+    <view class="card card--demo">
+      <view class="card-head">
+        <view class="merchant-line">
+          <text class="type-badge type-badge--service">服务</text>
+          <text class="merchant">创客电脑服务</text>
+        </view>
+        <text class="status-pill pill--info">待服务</text>
+      </view>
+      <text class="time">04-09 14:20</text>
+      <view class="goods-row">
+        <image class="goods-image" src="https://dummyimage.com/200x200/f1f2f5/a1a9b5&text=service" mode="aspectFill" />
+        <text class="goods-name">电脑系统维护</text>
+      </view>
+      <view class="bottom-row">
+        <text class="pay-text">实付 ¥59.00</text>
+        <view class="actions">
+          <button size="mini" class="btn-light">再次预约</button>
+          <button size="mini" class="btn-primary">查看详情</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{displayedList.length > 0}}">
+    <view
+      class="card"
+      wx:for="{{displayedList}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      data-biz="{{item.bizType}}"
+      bindtap="onDetailTap"
+    >
+      <view class="card-head">
+        <view class="merchant-line">
+          <text class="type-badge {{item.typeClass}}">{{item.typeLabel}}</text>
+          <text class="merchant">{{item.merchantName}}</text>
+        </view>
+        <text class="status-pill {{item.statusPillClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="goods-row">
+        <image class="goods-image" src="{{item.firstItemImage || 'https://dummyimage.com/200x200/f1f2f5/a1a9b5&text=goods'}}" mode="aspectFill" />
+        <view class="goods-info">
+          <text class="goods-name">{{item.firstItemName}}</text>
+          <text class="time">{{item.createTimeText}}</text>
+        </view>
+      </view>
+      <view class="bottom-row">
+        <text class="pay-text">实付 ¥{{item.totalText}}</text>
+        <view class="actions">
+          <button
+            wx:if="{{item.canCancel}}"
+            size="mini"
+            class="btn-light"
+            data-id="{{item._id}}"
+            data-biz="{{item.bizType}}"
+            loading="{{cancellingId===item._id}}"
+            disabled="{{cancellingId!==''}}"
+            catchtap="onCancelTap"
+          >{{item.bizType==='booking'?'取消预约':'取消订单'}}</button>
+          <button
+            wx:if="{{item.showContactSeller}}"
+            size="mini"
+            class="btn-light"
+            data-id="{{item._id}}"
+            data-biz="{{item.bizType}}"
+            catchtap="onContactSellerTap"
+          >联系卖家</button>
+          <button
+            wx:if="{{item.showConfirmPickup}}"
+            size="mini"
+            class="btn-light"
+            data-id="{{item._id}}"
+            data-biz="{{item.bizType}}"
+            catchtap="onConfirmPickupTap"
+          >展示核销码</button>
+          <button
+            wx:if="{{item.unifiedTab==='pending_review'}}"
+            size="mini"
+            class="btn-warn"
+            data-id="{{item._id}}"
+            data-biz="{{item.bizType}}"
+            catchtap="onReviewTap"
+          >去评价</button>
+          <button
+            wx:if="{{item.showReorder}}"
+            size="mini"
+            class="btn-light"
+            data-id="{{item._id}}"
+            data-biz="{{item.bizType}}"
+            catchtap="onReorderTap"
+          >{{item.bizType==='booking'?'再次预约':'再次购买'}}</button>
+          <button
+            wx:if="{{item.showConfirmComplete}}"
+            size="mini"
+            class="btn-warn"
+            data-id="{{item._id}}"
+            catchtap="onConfirmCompleteTap"
+          >确认完成</button>
+          <button size="mini" class="btn-primary" data-id="{{item._id}}" data-biz="{{item.bizType}}" catchtap="onDetailTap">查看详情</button>
+        </view>
+      </view>
+    </view>
+    <view class="load-text">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </view>
+
+  <view wx:elif="{{loading}}" class="load-text load-text--pad">加载中...</view>
+
+  <view wx:else class="empty-wrap">
+    <empty-state text="{{status==='all'?(listKind==='booking'?'暂无预约记录':'暂无订单记录'):status==='unpaid'?'还没有待付款的订单':status==='pending_pickup'?'暂无待自提的订单':status==='pending_confirm'?'暂无待确认的预约':status==='pending_review'?'暂无待评价订单':status==='completed'?'暂无已完成订单':status==='cancelled'?'暂无已取消订单':'暂无相关订单'}}" />
+  </view>
+
+  <van-dialog
+    show="{{ cancelDialogVisible }}"
+    title="{{pendingCancelBiz==='booking'?'取消预约':'取消订单'}}"
+    message="{{pendingCancelBiz==='booking'?'取消后需重新预约，是否继续？':'取消后需重新下单，是否继续？'}}"
+    show-cancel-button
+    confirm-button-text="确认"
+    cancel-button-text="点错了"
+    bind:confirm="onCancelDialogConfirm"
+    bind:cancel="onCancelDialogCancel"
+    bind:close="onCancelDialogClose"
+  />
+</view>

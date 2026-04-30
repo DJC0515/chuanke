@@ -1,0 +1,26 @@
+<scroll-view class="page" scroll-y>
+  <view class="card">
+    <text class="h1">履约与配送（与用户端一致）</text>
+    <text class="p">当前阶段<text class="em">不以快递/同城配送到寝作为主线</text>。用户端「收货地址」页已说明：<text class="em">校内配送暂未开放</text>，地址仅作资料维护。</text>
+    <text class="p">实物订单主路径为 <text class="em">到店自提</text>：用户支付后订单进入「待备货」→ 商户在订单管理中点击「备货完成」→ 系统生成核销码 → 用户「待自提」到店出示核销码 → 商户核销后完成。</text>
+  </view>
+
+  <view class="card">
+    <text class="h2">商户端您需要做什么</text>
+    <text class="li">• <text class="em">待备货</text>：尽快备货，备好后点「备货完成」。</text>
+    <text class="li">• <text class="em">待自提 / 去核销</text>：用户到店后扫码或输入核销码完成提货。</text>
+    <text class="li">• <text class="em">服务预约</text>：在用户端预约管理流程中处理确认/完成，与物流无关。</text>
+    <text class="li">• 请勿按「快递发货、物流单号」理解订单；平台首期不提供配送履约工具。</text>
+  </view>
+
+  <view class="card">
+    <text class="h2">推荐优先实现的商户能力（小程序端）</text>
+    <text class="li">• 工作台：待备货、待核销、待确认预约、今日新增统计。</text>
+    <text class="li">• 订单管理：筛选、详情、备货完成、跳转核销。</text>
+    <text class="li">• 商品管理：查看本店在售与库存（上架改价需管理员或后续后台）。</text>
+    <text class="li">• 预约管理：服务类预约单处理。</text>
+    <text class="li">• 店铺：完善自提点说明、公告（部分能力依赖管理员配置）。</text>
+  </view>
+
+  <view class="foot">环院创客帮 · 商户端</view>
+</scroll-view>

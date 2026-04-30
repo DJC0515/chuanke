@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="header">
+    <text class="header-back" bindtap="onBackTap">‹</text>
+    <text class="header-title">{{pageTitle}}</text>
+    <view class="header-right"></view>
+  </view>
+
+  <view class="grid" wx:if="{{displayedList.length > 0}}">
+    <view class="card" wx:for="{{displayedList}}" wx:key="favoriteKey" data-id="{{item._id}}" data-biz-type="{{item.bizType}}" bindtap="onItemTap">
+      <view class="cover-wrap">
+        <image wx:if="{{item.image}}" class="cover" src="{{item.image}}" mode="aspectFill" lazy-load />
+        <view wx:else class="cover cover-empty">暂无图片</view>
+        <text class="heart {{removingKey===item.favoriteKey ? 'heart--loading' : ''}}" data-id="{{item._id}}" data-biz-type="{{item.bizType}}" catchtap="onRemoveTap">♥</text>
+      </view>
+      <view class="body">
+        <text class="name">{{item.displayName}}</text>
+        <text class="merchant">{{item.displayMerchant}}</text>
+        <text class="price">¥{{item.priceText}}</text>
+        <view class="tags">
+          <text class="tag {{index===0?'tag--primary':''}}" wx:for="{{item.tagList}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{loaded && filteredList.length === 0}}" text="暂无收藏内容" />
+  <view wx:if="{{!loaded}}" class="loading">加载中...</view>
+
+  <van-dialog
+    show="{{clearAllDialogVisible}}"
+    title="清空收藏"
+    message="确认清空全部收藏内容吗？"
+    show-cancel-button
+    confirm-button-text="确认清空"
+    cancel-button-text="取消"
+    bind:confirm="onClearAllDialogConfirm"
+    bind:cancel="onClearAllDialogCancel"
+    bind:close="onClearAllDialogClose"
+  />
+</view>

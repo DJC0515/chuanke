@@ -1,0 +1,93 @@
+<view class="page-wrap" wx:if="{{product}}">
+  <scroll-view class="scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{paymentHintText}}" class="pay-hint">{{paymentHintText}}</view>
+    <view class="section-hd">选择履约方式</view>
+    <view class="fulfill-card fulfill-card--active">
+      <view class="fulfill-row">
+        <view class="fulfill-check" aria-hidden="true">✓</view>
+        <text class="fulfill-label">到店自提</text>
+      </view>
+      <text class="fulfill-address">{{pickupAddressText}}</text>
+      <text class="fulfill-hint">付款后立即可取</text>
+    </view>
+
+    <view class="section-hd">商品信息</view>
+    <view class="card product-card">
+      <view class="goods-row">
+        <image class="goods-cover" src="{{productCover}}" mode="aspectFill" />
+        <view class="goods-main">
+          <text class="goods-name">{{product.name}}</text>
+          <text class="goods-sku">{{skuText}}</text>
+          <view class="goods-stock-row">
+            <text class="stock-badge {{stockQuantity > 0 ? 'stock-badge--ok' : 'stock-badge--zero'}}">{{stockText}}</text>
+          </view>
+          <view class="goods-qty">
+            <text class="qty-label">数量</text>
+            <view class="qty-stepper">
+              <view class="qty-btn qty-btn--minus {{itemCount <= 1 ? 'qty-btn--disabled' : ''}}" bindtap="onCountMinus">-</view>
+              <input
+                class="qty-input"
+                type="number"
+                maxlength="3"
+                value="{{itemCountInput}}"
+                bindinput="onCountInput"
+                bindblur="onCountBlur"
+                disabled="{{submitting}}"
+              />
+              <view class="qty-btn qty-btn--plus {{itemCount >= maxQuantity ? 'qty-btn--disabled' : ''}}" bindtap="onCountPlus">+</view>
+            </view>
+          </view>
+          <view class="goods-bottom">
+            <text class="goods-unit">¥{{fenToYuan(product.price)}} ×{{itemCount}}</text>
+            <text class="goods-line">¥{{lineSubtotalText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-hd">订单备注</view>
+    <view class="card remark-card">
+      <textarea
+        class="remark-input"
+        maxlength="120"
+        placeholder="选填：可输入您的特殊要求"
+        placeholder-class="remark-placeholder"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+      />
+    </view>
+
+    <view class="section-hd">费用明细</view>
+    <view class="card fee-card">
+      <view class="fee-row">
+        <text class="fee-label">商品小计</text>
+        <text class="fee-val">¥{{lineSubtotalText}}</text>
+      </view>
+      <view class="fee-row">
+        <text class="fee-label">配送费</text>
+        <text class="fee-val fee-val--muted">¥{{deliveryFeeText}}</text>
+      </view>
+      <view class="fee-row fee-row--total">
+        <text class="fee-label-total">实付金额</text>
+        <text class="fee-val-total">¥{{totalText}}</text>
+      </view>
+    </view>
+
+    <view class="scroll-footer"></view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="bottom-left">
+      <text class="bottom-label">实付</text>
+      <text class="bottom-price">¥{{totalText}}</text>
+    </view>
+    <button
+      class="bottom-submit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submitOrder"
+    >
+      提交订单
+    </button>
+  </view>
+</view>

@@ -1,0 +1,387 @@
+/* 会话页：浅灰底 + 白/绿气泡，与用户端/商户端微信式体验一致 */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f5 0%, #dfe5ea 55%, #eef2f5 100%);
+  padding-bottom: calc(124rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.page--blocked {
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-bg);
+}
+
+/* 顶部：更早消息加载提示 */
+.load-older {
+  padding: 14rpx 20rpx 8rpx;
+  text-align: center;
+}
+.load-older--hint {
+  opacity: 0.85;
+}
+.load-older-text {
+  font-size: 22rpx;
+  color: #9aa3b2;
+}
+
+/* 会话被拦截（如不能与自己聊天） */
+.blocked-panel {
+  padding: 48rpx 40rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 60vh;
+  box-sizing: border-box;
+}
+.blocked-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 24rpx;
+}
+.blocked-text {
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+.blocked-btn {
+  width: 420rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  background: var(--color-primary);
+  color: #fff;
+}
+/* 默认/商户顶栏 */
+.header-wrap {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+/* 买家：绿底顶栏（贴近微信服务号风格，示意参考图2） */
+.header-wrap--buyer {
+  background: rgba(7, 193, 96, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1rpx solid rgba(6, 173, 86, 0.65);
+}
+/* 拦截会话：白底简化顶栏 */
+.header-wrap--plain {
+  background: #fff;
+  border-bottom: 1rpx solid #e2e2e2;
+}
+
+.header {
+  box-sizing: border-box;
+}
+/* 商户：返回 + 居中客户信息 + 右侧「订单」绝对定位 */
+.header--merchant {
+  position: relative;
+  padding-left: 12rpx;
+}
+.icon-btn--merchant-back {
+  color: #1f2c3d;
+}
+/* 买家：仅返回按钮占位，中间店铺信息绝对居中 */
+.header--buyer {
+  position: relative;
+  padding-left: 12rpx;
+}
+.header--plain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 12rpx;
+}
+/* 拉取会话前：白底单行返回 */
+.header--meta-pending {
+  display: flex;
+  align-items: center;
+  padding-left: 12rpx;
+}
+
+.icon-btn {
+  width: 54rpx;
+  flex-shrink: 0;
+  color: #1f2c3d;
+  font-size: 40rpx;
+  text-align: center;
+  line-height: 1;
+}
+.icon-btn--on-green {
+  color: #fff;
+}
+/* 叠在居中带区上方，确保返回可点 */
+.icon-btn--nav-top {
+  position: relative;
+  z-index: 5;
+}
+.icon-btn--plain-left {
+  position: absolute;
+  left: 12rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.header-plain-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 买家顶栏：店铺头像（圆）+ 白字店名，整体水平居中（不盖住左侧返回热区） */
+.header-buyer-brand {
+  position: absolute;
+  left: 56rpx;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+.header-buyer-brand-hover {
+  opacity: 0.92;
+}
+.header-buyer-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+}
+.header-buyer-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: 420rpx;
+}
+.header-buyer-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-buyer-online {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 商户顶栏：客户头像（方角圆）+ 昵称，整体水平居中 */
+.header-merchant-brand {
+  position: absolute;
+  left: 56rpx;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 0 108rpx 0 0;
+  box-sizing: border-box;
+}
+.header-merchant-brand-hover {
+  opacity: 0.92;
+}
+.header-merchant-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+  background: #e5e5e5;
+}
+.header-merchant-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: 380rpx;
+}
+.header-merchant-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-merchant-online {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: var(--color-primary);
+}
+/* 会话消息区左气泡仍用 .msg-row 内样式，与顶栏无关 */
+
+/* 商户端「订单」：贴右（在胶囊左侧），中蓝字，层级高于居中带区 */
+.header--merchant .header-order-btn {
+  position: absolute;
+  right: 12rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  padding: 8rpx 12rpx 8rpx 16rpx;
+  font-size: 28rpx;
+  color: #5b6fa8;
+  font-weight: 500;
+}
+.chat-scroll {
+  min-height: 35vh;
+  height: calc(100vh - var(--nav-total, 88px) - 124rpx - env(safe-area-inset-bottom));
+  padding: 18rpx 18rpx 24rpx;
+  box-sizing: border-box;
+  background: transparent;
+}
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 22rpx;
+}
+.msg-row--right {
+  justify-content: flex-end;
+}
+.msg-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #e5e5e5;
+  flex-shrink: 0;
+}
+/* 用户端对方为店铺时的头像，可点击进主页 */
+.msg-avatar--peer-shop {
+  position: relative;
+}
+.msg-content {
+  max-width: 78%;
+  display: flex;
+  flex-direction: column;
+}
+.msg-row:not(.msg-row--right) .msg-content {
+  align-items: flex-start;
+}
+.msg-row--right .msg-content {
+  align-items: flex-end;
+}
+/* 对方：白底气泡 */
+.bubble {
+  display: inline-block;
+  background: #fff;
+  color: #111;
+  font-size: 30rpx;
+  line-height: 1.55;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  word-break: break-all;
+  box-shadow: 0 18rpx 52rpx rgba(17, 24, 39, 0.10);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+/* 本侧：绿色气泡 */
+.bubble--right {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: none;
+  border: none;
+}
+/* 图片消息 */
+.bubble-img {
+  max-width: 480rpx;
+  border-radius: 10rpx;
+  display: block;
+  vertical-align: top;
+}
+.msg-time {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #b2b2b2;
+}
+.goods-msg { background: #fff; border-radius: 14rpx; overflow: hidden; border: 1rpx solid var(--color-border); box-shadow: var(--shadow-card); }
+.goods-cover { width: 360rpx; height: 230rpx; background: #ecf0f4; }
+.goods-body { padding: 12rpx; }
+.goods-title { display: block; font-size: 34rpx; color: var(--color-text); font-weight: 600; }
+.goods-meta { margin-top: 8rpx; display: flex; justify-content: space-between; align-items: center; }
+.goods-price { color: var(--color-primary); font-size: 42rpx; font-weight: 700; }
+.goods-shop { color: var(--color-text-muted); font-size: 24rpx; }
+/* 底部输入栏：左「+」+ 浅灰圆角输入 + 右发送，与参考图一致 */
+.input-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  min-height: calc(108rpx + env(safe-area-inset-bottom));
+  padding: 14rpx 18rpx calc(14rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1rpx solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.input-plus-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #fff;
+  border: 1rpx solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.input-plus {
+  font-size: 44rpx;
+  color: #8e8e8e;
+  line-height: 1;
+  font-weight: 300;
+}
+.input-tool-hover {
+  opacity: 0.75;
+}
+.input-field {
+  flex: 1;
+  min-width: 0;
+  height: 72rpx;
+  border-radius: 999rpx;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  color: #111;
+}
+.input-field-ph {
+  color: #aeaeae;
+}
+.send-btn-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* 绿色纸飞机发送图标（替换原灰色文字箭头） */
+.send-icon-img {
+  width: 44rpx;
+  height: 44rpx;
+  display: block;
+}

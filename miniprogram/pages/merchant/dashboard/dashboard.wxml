@@ -1,0 +1,163 @@
+<view class="page page--with-tab">
+  <!-- 顶部：与设计稿一致 -->
+  <view class="hero">
+    <image class="hero-avatar" src="{{shopLogo || userAvatarUrl}}" mode="aspectFill" />
+    <view class="hero-text">
+      <text class="hero-greet">{{greetingLabel}}，店长</text>
+      <text class="hero-name">{{shopName}}</text>
+    </view>
+    <view class="hero-manage" bindtap="onManageShopTap">
+      <text class="hero-manage-text">管理店铺信息</text>
+      <text class="hero-chev">›</text>
+    </view>
+  </view>
+
+  <!-- 数据四宫格（色条 + 图标区与设计稿对齐） -->
+  <view class="kpi-grid">
+    <view class="kpi-card kpi-card--orange" data-kind="pending" bindtap="onKpiTap">
+      <text class="kpi-value">{{pendingOrderCount}}</text>
+      <text class="kpi-label">待处理订单</text>
+      <view class="kpi-icon kpi-icon--orange">
+        <image class="kpi-icon-img" src="/assets/merchant-dashboard/kpi-cart.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="kpi-card kpi-card--green" data-kind="sales" bindtap="onKpiTap">
+      <text class="kpi-value kpi-value--money">¥{{todaySalesText}}</text>
+      <text class="kpi-label">今日销售额</text>
+      <view class="kpi-icon kpi-icon--green">
+        <image class="kpi-icon-img" src="/assets/merchant-dashboard/kpi-trend-green.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="kpi-card kpi-card--blue" data-kind="booking" bindtap="onKpiTap">
+      <text class="kpi-value">{{cards.todayRefundCount}}</text>
+      <text class="kpi-label">今日退款数</text>
+      <view class="kpi-icon kpi-icon--blue">
+        <image class="kpi-icon-img" src="/assets/merchant-dashboard/kpi-calendar.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="kpi-card kpi-card--purple" data-kind="product" bindtap="onKpiTap">
+      <text class="kpi-value">{{productViewDisplay}}</text>
+      <text class="kpi-label">商品热度</text>
+      <view class="kpi-icon kpi-icon--purple">
+        <image class="kpi-icon-img" src="/assets/merchant-dashboard/kpi-trend-red.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-row">
+    <button class="quick-primary" bindtap="onQuickPublishTap">发布新商品</button>
+    <button class="quick-outline" bindtap="onQuickOrderTap">处理新订单</button>
+  </view>
+  <view class="quick-row quick-row--second">
+    <button class="quick-outline" bindtap="onReviewsManageTap">评价管理</button>
+    <button class="quick-outline" bindtap="onScanVerifyTap">扫码核销</button>
+  </view>
+
+  <view class="fulfill-card">
+    <view class="fulfill-icon" aria-hidden="true">
+      <text class="fulfill-icon-text">i</text>
+    </view>
+    <view class="fulfill-main">
+      <text class="fulfill-title">履约说明</text>
+      <text class="fulfill-text">请确保在24小时内处理新订单，48小时内完成发货，保持良好的服务评分</text>
+      <text
+        wx:if="{{false}}"
+        class="fulfill-link"
+        data-path="/pages/merchant/guide/guide"
+        data-with-merchant="true"
+        bindtap="goPage"
+      >查看《经营与履约说明》›</text>
+    </view>
+  </view>
+
+  <!-- 公告（与设计稿一致：一个卡片内 Tab 切换） -->
+  <view class="notice-card">
+    <view class="notice-tabs">
+      <view class="notice-tab {{noticeTab === 'platform' ? 'is-active' : ''}}" data-tab="platform" bindtap="onNoticeTabTap">平台公告</view>
+      <view class="notice-tab {{noticeTab === 'merchant' ? 'is-active' : ''}}" data-tab="merchant" bindtap="onNoticeTabTap">商户公告</view>
+    </view>
+
+    <view wx:if="{{noticeTab === 'platform'}}" class="notice-list">
+      <view class="notice-row" wx:for="{{platformNoticeTop2}}" wx:key="id">
+        <view class="notice-left">
+          <text class="notice-title">{{item.title || item.tagText || '平台服务升级通知'}}</text>
+          <text class="notice-sub">{{item.displayTime || ''}}</text>
+        </view>
+        <text class="notice-link" data-type="platform" data-id="{{item.id}}" bindtap="onNoticeDetailTap">查看详情</text>
+      </view>
+      <view wx:if="{{!platformNoticeEnabled || platformNoticeItems.length === 0}}" class="notice-empty-mini">暂无平台公告</view>
+    </view>
+
+    <view wx:if="{{noticeTab === 'merchant'}}" class="notice-list">
+      <view class="notice-row" wx:for="{{merchantNoticeTop2}}" wx:key="id">
+        <view class="notice-left">
+          <text class="notice-title">{{item.title || item.tagText || '商户公告'}}</text>
+          <text class="notice-sub">{{item.displayTime || ''}}</text>
+        </view>
+        <text class="notice-link" data-type="merchant" data-id="{{item.id}}" bindtap="onNoticeDetailTap">查看详情</text>
+      </view>
+      <view wx:if="{{!merchantNoticeEnabled || merchantNoticeItems.length === 0}}" class="notice-empty-mini">暂无商户公告</view>
+    </view>
+  </view>
+
+  <!-- 近期动态 -->
+  <view class="section-head">
+    <text class="section-title">近期动态</text>
+  </view>
+
+  <view class="activity-list" wx:if="{{activityList.length > 0}}">
+    <view
+      class="activity-card"
+      wx:for="{{activityList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-feedtype="{{item.feedType}}"
+      data-biztype="{{item.bizType}}"
+      data-productid="{{item.productId}}"
+      data-serviceid="{{item.serviceId}}"
+      bindtap="onActivityTap"
+    >
+      <view class="activity-top">
+        <text class="activity-tag {{item.statusClass}}">{{item.statusText}}</text>
+        <text class="activity-time">{{item.timeText}}</text>
+      </view>
+      <view class="activity-body">
+        <image wx:if="{{item.thumb}}" class="activity-img" src="{{item.thumb}}" mode="aspectFill" />
+        <view wx:else class="activity-img activity-img--ph" />
+        <view class="activity-main">
+          <text class="activity-title">{{item.title}}</text>
+          <text wx:if="{{item.feedType == 'review' && item.reviewLine}}" class="activity-review">{{item.reviewLine}}</text>
+          <text wx:if="{{item.feedType == 'order'}}" class="activity-pay">¥{{item.payText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="activity-empty">
+    <text>暂无近期动态</text>
+  </view>
+
+  <view class="more-links">
+    <text class="more-link" data-path="/pages/merchant/buyer-messages/buyer-messages" data-with-merchant="true" bindtap="goPage">买家消息</text>
+    <text class="more-dot">·</text>
+    <text class="more-link" data-path="/pages/merchant/verify-order/verify-order" data-with-merchant="true" bindtap="goPage">订单核销</text>
+    <text class="more-dot">·</text>
+    <text class="more-link" data-path="/pages/merchant/order/order" data-with-merchant="true" data-extra="kind=service" bindtap="goPage">预约管理</text>
+  </view>
+
+  <view wx:if="{{noticePopupVisible}}" class="popup-mask" bindtap="onCloseNoticePopup" catchtouchmove="onPopupMaskTouchMove">
+    <view class="popup-card" catchtap="onPopupContainerTap">
+      <view class="popup-header">
+        <text class="popup-title">{{noticePopupTitle}}</text>
+        <text class="popup-close" bindtap="onCloseNoticePopup">关闭</text>
+      </view>
+      <text class="popup-time" wx:if="{{noticePopupTime}}">发布时间：{{noticePopupTime}}</text>
+      <scroll-view class="popup-content" scroll-y>
+        <text class="popup-paragraph" wx:for="{{noticePopupParagraphs}}" wx:key="index">{{item}}</text>
+      </scroll-view>
+      <button size="mini" class="popup-btn" bindtap="onCloseNoticePopup">关闭</button>
+    </view>
+  </view>
+
+  <merchant-tab-bar active="data" merchant-id="{{merchantId}}" message-badge="{{merchantMessageBadge}}" />
+</view>

@@ -1,0 +1,360 @@
+page {
+  height: 100%;
+  background: var(--color-bg);
+}
+
+.page-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  box-sizing: border-box;
+}
+
+.scroll {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  padding: 24rpx 24rpx 0;
+  box-sizing: border-box;
+}
+
+.pay-hint {
+  font-size: 22rpx;
+  color: #5c6d82;
+  line-height: 1.45;
+  padding: 16rpx 20rpx;
+  margin-bottom: 16rpx;
+  background: rgba(7, 193, 96, 0.08);
+  border-radius: 12rpx;
+}
+
+.section-hd {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+  padding-left: 4rpx;
+}
+
+.fulfill-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 28rpx 24rpx;
+  margin-bottom: 32rpx;
+  box-shadow: var(--shadow-card);
+  border: 2rpx solid var(--color-border);
+}
+
+.fulfill-card--active {
+  border-color: var(--color-primary);
+  background: linear-gradient(180deg, rgba(7, 193, 96, 0.06) 0%, #ffffff 48%);
+}
+
+.fulfill-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.fulfill-check {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.fulfill-label {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fulfill-address {
+  display: block;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 10rpx;
+}
+
+.fulfill-hint {
+  font-size: 24rpx;
+  color: var(--color-text-muted);
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.goods-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.goods-cover {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  flex-shrink: 0;
+}
+
+.goods-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.goods-sku {
+  font-size: 24rpx;
+  color: var(--color-text-muted);
+}
+
+/* 库存标签 */
+.goods-stock-row {
+  display: flex;
+}
+
+.stock-badge {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.stock-badge--ok {
+  background: #E6F7FF;
+  color: #1890FF;
+}
+
+.stock-badge--zero {
+  background: #FFF1F0;
+  color: #FF4D4F;
+}
+
+/* 数量步进器（含输入框） */
+.goods-qty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6rpx;
+}
+
+.qty-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1rpx solid #E5E5E5;
+  border-radius: 10rpx;
+  overflow: hidden;
+  background: #fff;
+}
+
+.qty-btn {
+  width: 64rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  background: #fafafa;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.qty-btn--minus {
+  border-right: 1rpx solid #E5E5E5;
+}
+
+.qty-btn--plus {
+  border-left: 1rpx solid #E5E5E5;
+}
+
+.qty-btn--disabled {
+  color: #ccc;
+  pointer-events: none;
+}
+
+.qty-btn:active:not(.qty-btn--disabled) {
+  background: #e8e8e8;
+}
+
+.qty-input {
+  width: 80rpx;
+  height: 56rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  background: #fff;
+  border: none;
+  outline: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.goods-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 8rpx;
+}
+
+.goods-unit {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.goods-line {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.remark-card {
+  padding: 20rpx 24rpx;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 26rpx;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.remark-placeholder {
+  color: var(--color-text-muted);
+}
+
+.fee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.fee-row + .fee-row {
+  border-top: 1rpx solid var(--color-border);
+}
+
+.fee-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.fee-val {
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+.fee-val--muted {
+  color: var(--color-text-muted);
+}
+
+.fee-row--total {
+  padding-top: 20rpx;
+  margin-top: 8rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.fee-label-total {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fee-val-total {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.scroll-footer {
+  height: 24rpx;
+}
+
+.bottom-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  box-shadow: 0 -4rpx 20rpx rgba(20, 40, 70, 0.06);
+  box-sizing: border-box;
+}
+
+.bottom-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.bottom-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.bottom-price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.bottom-submit {
+  flex-shrink: 0;
+  min-width: 220rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 40rpx;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+.bottom-submit::after {
+  border: none;
+}
+
+.bottom-submit[disabled] {
+  opacity: 0.65;
+}

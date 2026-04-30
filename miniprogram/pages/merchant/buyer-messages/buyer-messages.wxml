@@ -1,0 +1,42 @@
+<view class="page page--with-tab">
+  <view class="hint-bar" wx:if="{{merchantId}}">
+    <text class="hint-text">以下为买家向您发起的私信，点击即可回复</text>
+  </view>
+
+  <view class="list" wx:if="{{list.length > 0}}">
+    <view
+      class="cell"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-shop-name="{{item.shopName}}"
+      bindtap="onConversationTap"
+    >
+      <view class="cell__avatar-wrap">
+        <image class="cell__avatar" src="{{item.buyerAvatar}}" mode="aspectFill" />
+        <!-- 在线状态：后端下发 buyerOnline 为 true 时展示（暂无则默认不显示） -->
+        <view class="cell__online" wx:if="{{item.buyerOnline}}"></view>
+      </view>
+
+      <view class="cell__body">
+        <view class="cell__name-row">
+          <text class="cell__name">{{item.buyerNick}}</text>
+          <text class="cell__tag" wx:if="{{item.relatedText}}">[{{item.relatedText}}]</text>
+        </view>
+        <text class="cell__preview">{{item.preview}}</text>
+        <text class="cell__time">{{item.timeText}}</text>
+      </view>
+
+      <view class="cell__aside" wx:if="{{item.unread > 0}}">
+        <view class="cell__badge-num">{{item.unread > 99 ? '99+' : item.unread}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{!loading}}">
+    <text>暂无买家私信</text>
+    <text class="empty-sub">用户从商品页「联系卖家」后，会话会出现在这里</text>
+  </view>
+
+  <merchant-tab-bar active="messages" merchant-id="{{merchantId}}" message-badge="{{merchantMessageBadge}}" />
+</view>

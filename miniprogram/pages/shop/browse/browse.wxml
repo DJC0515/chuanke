@@ -1,0 +1,104 @@
+<!-- 图4：进店逛逛目标页 — 顶栏搜索、统计、分类+排序+筛选、商品图角标、回顶/客服浮钮（无底部「进店逛逛」） -->
+<view class="page">
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row">
+      <view class="nav-back" bindtap="onBackTap">
+        <text class="nav-back__icon">‹</text>
+      </view>
+      <text class="nav-title">{{merchantName}}</text>
+      <view class="nav-search" bindtap="onSearchToggle">
+        <van-icon name="search" size="20px" color="#333333" />
+      </view>
+    </view>
+
+    <view wx:if="{{showSearchBar}}" class="search-row">
+      <input
+        class="search-input"
+        placeholder="搜索店内商品"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="onSearchConfirm"
+      />
+    </view>
+
+    <view class="stat-row">
+      <view class="stat-inline">
+        <text>{{ratingDisplay}}分</text>
+        <text class="stat-dot">·</text>
+        <text>{{metrics.followers}}人关注</text>
+        <text class="stat-dot">·</text>
+        <text>{{metrics.onSaleCount}}件在售</text>
+      </view>
+      <button
+        class="follow-btn {{followed ? 'follow-btn--on' : ''}}"
+        size="mini"
+        loading="{{followLoading}}"
+        disabled="{{followLoading || followDisabled}}"
+        bindtap="onFollowTap"
+      >{{followDisabled ? '店主' : (followed ? '已关注' : '关注')}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{announcement}}" class="notice-compact">
+    <text class="notice-compact__label">公告</text>
+    <text class="notice-compact__text">{{announcement}}</text>
+  </view>
+
+  <view class="goods-panel" id="goods-anchor">
+    <view class="toolbar">
+      <scroll-view class="toolbar-tabs" scroll-x enable-flex>
+        <view class="tab-row">
+          <text
+            wx:for="{{tabList}}"
+            wx:key="id"
+            class="tab {{activeTab===item.id ? 'tab--active' : ''}}"
+            data-tab="{{item.id}}"
+            bindtap="onTabTap"
+          >{{item.name}}</text>
+        </view>
+      </scroll-view>
+      <picker mode="selector" range="{{sortOptions}}" range-key="label" value="{{sortIndex}}" bindchange="onSortChange">
+        <view class="sort-trigger">
+          <text class="sort-trigger__text">{{sortLabelText}}</text>
+          <text class="sort-trigger__caret">▼</text>
+        </view>
+      </picker>
+      <view class="filter-btn" bindtap="onFilterTap">
+        <van-icon name="filter-o" size="18px" color="#333333" />
+      </view>
+    </view>
+
+    <view class="grid" wx:if="{{displayedList.length>0}}">
+      <view class="card" wx:for="{{displayedList}}" wx:key="_id" data-id="{{item._id}}" bindtap="onGoodsTap">
+        <view class="cover-wrap">
+          <image class="cover" src="{{item.image}}" mode="aspectFill" />
+          <view class="cover-tags">
+            <text
+              wx:for="{{item.imageTags}}"
+              wx:for-item="tg"
+              wx:for-index="ti"
+              wx:key="ti"
+              class="img-tag img-tag--{{tg.type}}"
+            >{{tg.text}}</text>
+          </view>
+        </view>
+        <text class="title">{{item.name}}</text>
+        <view class="price-row">
+          <text class="price">¥{{item.priceText}}</text>
+          <text class="sold">已售{{item.soldText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>{{loading ? '加载中...' : '该店铺暂无商品'}}</view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <view wx:if="{{showBackTop}}" class="fab fab-top" bindtap="onBackToTopTap">
+    <text class="fab-top__arrow">↑</text>
+  </view>
+  <view class="fab fab-service" bindtap="onMerchantContactTap">
+    <van-icon name="service-o" size="22px" color="#07c160" />
+  </view>
+</view>

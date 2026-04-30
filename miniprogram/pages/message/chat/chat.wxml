@@ -1,0 +1,131 @@
+<view class="page {{blockedReason ? 'page--blocked' : ''}}" style="--nav-total: {{navTotalHeight}}px;">
+  <view
+    class="header-wrap {{blockedReason ? 'header-wrap--plain' : (!conversationMetaLoaded ? '' : (viewerIsMerchant ? '' : 'header-wrap--buyer'))}}"
+    style="padding-top: {{statusBarHeight}}px;"
+  >
+    <view
+      class="header {{blockedReason ? 'header--plain' : (!conversationMetaLoaded ? 'header--meta-pending' : (viewerIsMerchant ? 'header--merchant' : 'header--buyer'))}}"
+      style="height: {{navContentHeight}}px; padding-right: {{menuButtonWidth}}px;"
+    >
+      <block wx:if="{{blockedReason}}">
+        <text class="icon-btn icon-btn--plain-left" bindtap="onBackTap">‹</text>
+        <text class="header-plain-title">暂无法聊天</text>
+      </block>
+      <block wx:elif="{{!conversationMetaLoaded}}">
+        <text class="icon-btn" bindtap="onBackTap">‹</text>
+      </block>
+      <block wx:elif="{{!viewerIsMerchant}}">
+        <view class="header-buyer-brand" hover-class="header-buyer-brand-hover" bindtap="onPeerShopHeaderTap">
+          <image
+            class="header-buyer-avatar"
+            src="{{headerPeerAvatarFailed ? peerAvatarPlaceholder : (conversation.avatar || peerAvatarPlaceholder)}}"
+            mode="aspectFill"
+            binderror="onHeaderPeerAvatarError"
+          />
+          <view class="header-buyer-text">
+            <text class="header-buyer-name">{{conversation.name}}</text>
+            <text class="header-buyer-online" wx:if="{{conversation.online}}">在线</text>
+          </view>
+        </view>
+        <text class="icon-btn icon-btn--on-green icon-btn--nav-top" bindtap="onBackTap">‹</text>
+      </block>
+      <block wx:else>
+        <view
+          class="header-merchant-brand"
+          hover-class="header-merchant-brand-hover"
+          bindtap="onPeerShopHeaderTap"
+        >
+          <image
+            class="header-merchant-avatar"
+            src="{{headerPeerAvatarFailed ? peerAvatarPlaceholder : (conversation.avatar || peerAvatarPlaceholder)}}"
+            mode="aspectFill"
+            binderror="onHeaderPeerAvatarError"
+          />
+          <view class="header-merchant-text">
+            <text class="header-merchant-name">{{conversation.name}}</text>
+            <text class="header-merchant-online" wx:if="{{conversation.online}}">在线</text>
+          </view>
+        </view>
+        <text class="icon-btn icon-btn--merchant-back icon-btn--nav-top" bindtap="onBackTap">‹</text>
+        <text class="header-order-btn" catchtap="onOrderTap">订单</text>
+      </block>
+    </view>
+  </view>
+  <view class="blocked-panel" wx:if="{{blockedReason}}">
+    <text class="blocked-title">暂无法聊天</text>
+    <text class="blocked-text">{{blockedHint}}</text>
+    <button class="blocked-btn" bindtap="onBackTap">返回上一页</button>
+  </view>
+  <block wx:else>
+    <scroll-view
+      class="chat-scroll"
+      scroll-y
+      scroll-into-view="{{scrollIntoView}}"
+      scroll-with-animation="{{true}}"
+      upper-threshold="100"
+      bindscroll="onChatScroll"
+      bindscrolltoupper="onScrollToUpper"
+    >
+      <view class="load-older" wx:if="{{loadingOlder}}">
+        <text class="load-older-text">加载更早消息…</text>
+      </view>
+      <view class="load-older load-older--hint" wx:elif="{{hasMoreOlder}}">
+        <text class="load-older-text">继续上滑加载更早消息</text>
+      </view>
+      <view
+        class="msg-row {{item.side==='right' ? 'msg-row--right' : ''}}"
+        wx:for="{{conversation.messages || []}}"
+        wx:key="id"
+        id="msg-{{item.id}}"
+      >
+        <image
+          wx:if="{{item.side==='left'}}"
+          class="msg-avatar {{viewerIsMerchant ? '' : 'msg-avatar--peer-shop'}}"
+          src="{{conversation.avatar}}"
+          mode="aspectFill"
+          catchtap="onPeerShopAvatarTap"
+        />
+        <view class="msg-content">
+          <view wx:if="{{item.type==='text'}}" class="bubble {{item.side==='right' ? 'bubble--right' : ''}}">{{item.text}}</view>
+          <image wx:elif="{{item.type==='image'}}" class="bubble-img" src="{{item.imageUrl}}" mode="widthFix" />
+          <view wx:elif="{{item.type==='goods'}}" class="goods-msg">
+            <image class="goods-cover" src="{{item.goods.cover}}" mode="aspectFill" />
+            <view class="goods-body">
+              <text class="goods-title">{{item.goods.title}}</text>
+              <view class="goods-meta">
+                <text class="goods-price">￥{{item.goods.price}}</text>
+                <text class="goods-shop">{{item.goods.shop}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <image
+          wx:if="{{item.side==='right'}}"
+          class="msg-avatar"
+          src="{{myAvatar}}"
+          mode="aspectFill"
+          binderror="onMyAvatarImageError"
+        />
+      </view>
+    </scroll-view>
+
+    <view class="input-bar">
+      <view class="input-plus-wrap" hover-class="input-tool-hover" bindtap="onChooseImageTap">
+        <text class="input-plus">+</text>
+      </view>
+      <input
+        class="input-field"
+        placeholder-class="input-field-ph"
+        value="{{inputText}}"
+        placeholder="说点什么..."
+        bindinput="onInputChange"
+        confirm-type="send"
+        bindconfirm="onSendTap"
+      />
+      <view class="send-btn-wrap" hover-class="input-tool-hover" bindtap="onSendTap">
+        <image class="send-icon-img" src="/images/icon-send-green.png" mode="aspectFit" />
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,47 @@
+<view class="page">
+  <!-- 顶部状态区：成功 / 失败 -->
+  <view class="status-wrap">
+    <view class="status-icon {{status==='success' ? 'status-icon--success' : 'status-icon--fail'}}">
+      <text class="status-icon-text">{{status==='success' ? '✓' : '!'}}</text>
+    </view>
+    <text class="status-title">{{status==='success' ? '支付成功!' : '支付失败'}}</text>
+    <text class="status-sub">{{status==='success' ? '订单已提交，请等待卖家确认' : reasonText}}</text>
+  </view>
+
+  <!-- 成功：订单明细卡片 -->
+  <view class="card card--detail" wx:if="{{status==='success'}}">
+    <view class="row row-top">
+      <text class="label">实付金额</text>
+      <text class="amount">¥ {{amountText}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="row"><text class="label">订单编号</text><text class="value">{{noText}}</text></view>
+    <view class="row"><text class="label">{{bizType==='booking' ? '服务名称' : '商品名称'}}</text><text class="value">{{itemName}}</text></view>
+    <view class="row"><text class="label">支付方式</text><text class="value">{{paymentMethodText}}</text></view>
+    <view class="row"><text class="label">{{bizType==='booking' ? '提交时间' : '下单时间'}}</text><text class="value">{{createTimeText}}</text></view>
+  </view>
+
+  <!-- 失败：解决方案卡片 -->
+  <view class="card card--solution" wx:else>
+    <text class="solution-title">解决方案</text>
+    <view class="solution-item" wx:for="{{solutionList}}" wx:key="index">
+      <view class="solution-dot"></view>
+      <text class="solution-text">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 成功页提示（浅灰底） -->
+  <view class="tip" wx:if="{{status==='success'}}">
+    您可以随时在“我的订单”中查看订单状态。如有疑问，请及时联系卖家。
+  </view>
+
+  <!-- 底部操作：左主流程 / 右返回 -->
+  <view class="actions">
+    <button class="btn {{status==='success' ? 'btn-outline' : 'btn-primary'}}" bindtap="onPrimaryTap">
+      {{status==='success' ? '查看订单' : '重新支付'}}
+    </button>
+    <button class="btn {{status==='success' ? 'btn-primary' : 'btn-back'}}" bindtap="onSecondaryTap">
+      {{status==='success' ? '返回首页' : '返回上一步'}}
+    </button>
+  </view>
+</view>

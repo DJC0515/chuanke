@@ -1,0 +1,37 @@
+<view class="page" wx:if="{{order}}">
+  <view class="panel status-panel">
+    <view class="status-header">
+      <text class="status-label {{order.isUrgent ? 'status-urgent' : (order.isPending ? 'status-pending' : 'status-done')}}">
+        {{order.isUrgent ? '紧急（即将超时）' : (order.statusConfig ? order.statusConfig.badge : (order.refundApplyStatus || '未知'))}}
+      </text>
+    </view>
+    <text class="status-sub" wx:if="{{order.isPending}}">剩余处理时间：{{order.hoursRemaining}} 小时</text>
+  </view>
+
+  <view class="panel">
+    <text class="title">订单信息</text>
+    <view class="row"><text class="label">订单号</text><text class="value">{{order.orderNo}}</text></view>
+    <view class="row"><text class="label">申请时间</text><text class="value">{{order.applyTimeText}}</text></view>
+    <view class="row"><text class="label">仲裁时间</text><text class="value">{{order.arbitrationTimeText || '-'}}</text></view>
+    <view class="row" wx:if="{{order.deadlineText}}"><text class="label">处理截止</text><text class="value value-urgent">{{order.deadlineText}}</text></view>
+  </view>
+
+  <view class="panel">
+    <text class="title">退款详情</text>
+    <view class="row"><text class="label">退款金额</text><text class="value value-amount">¥{{order.refundAmountText}}</text></view>
+    <view class="row"><text class="label">退款原因</text><text class="value">{{order.refundReasonText}}</text></view>
+    <view class="row"><text class="label">争议说明</text><text class="value">{{order.arbitrationReasonText}}</text></view>
+    <view class="row" wx:if="{{order.resultText}}"><text class="label">仲裁结果</text><text class="value" style="color:#FF4D4F">{{order.resultText}}</text></view>
+  </view>
+
+  <view class="panel action-panel" wx:if="{{order.isPending}}">
+    <button class="btn btn-approve" loading="{{arbitrating}}" bindtap="onApproveUserTap">支持买家退款</button>
+    <button class="btn btn-reject" loading="{{arbitrating}}" bindtap="onApproveMerchantTap">驳回买家申请（支持商家）</button>
+  </view>
+</view>
+
+<view wx:elif="{{loadFailed}}" class="fail-wrap">
+  <text>加载失败</text>
+  <button size="mini" bindtap="onRetryTap">重试</button>
+</view>
+<view wx:else class="loading-text">加载中...</view>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card">
+    <text class="title">联系客服</text>
+    <view class="loading-tip" wx:if="{{loadingConfig}}">正在读取最新客服信息...</view>
+    <view class="row"><text>在线时间</text><text>{{serviceHours}}</text></view>
+    <view class="row">
+      <text>客服微信</text>
+      <view class="value-actions">
+        <text>{{supportWechat}}</text>
+        <button size="mini" bindtap="onCopyWechatTap">复制</button>
+      </view>
+    </view>
+    <view class="row">
+      <text>客服邮箱</text>
+      <view class="value-actions">
+        <text>{{supportEmail}}</text>
+        <button size="mini" bindtap="onCopyEmailTap">复制</button>
+      </view>
+    </view>
+  </view>
+</view>

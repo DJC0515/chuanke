@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="card card--context" wx:if="{{purchaseLine || remainingText}}">
+    <text class="context-line" wx:if="{{purchaseLine}}">{{purchaseLine}}</text>
+    <text class="context-rem" wx:if="{{remainingText}}">{{remainingText}}</text>
+  </view>
+
+  <view class="card">
+    <text class="label">整体评分</text>
+    <view class="stars">
+      <text
+        wx:for="{{[1,2,3,4,5]}}"
+        wx:key="*this"
+        class="star {{rating >= item ? 'star--on' : ''}}"
+        data-rating="{{item}}"
+        bindtap="onStarTap"
+      >★</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="label">评价内容（5～500 字）</text>
+    <textarea
+      class="textarea"
+      maxlength="500"
+      placeholder="说说商品或服务体验，帮助更多同学～"
+      placeholder-class="textarea-ph"
+      value="{{content}}"
+      bindinput="onContentInput"
+    />
+    <text class="count">{{content.length}}/500</text>
+  </view>
+
+  <view class="card">
+    <text class="label">晒图（选填，最多 3 张）</text>
+    <view class="img-row">
+      <view class="img-item" wx:for="{{tempImages}}" wx:key="*this">
+        <image class="img-preview" src="{{item}}" mode="aspectFill" />
+        <text class="img-del" data-index="{{index}}" bindtap="onRemoveImage">×</text>
+      </view>
+      <view class="img-add" wx:if="{{tempImages.length < 3}}" bindtap="onChooseImage">
+        <text class="img-add-plus">+</text>
+      </view>
+    </view>
+  </view>
+
+  <button
+    class="submit-btn"
+    type="primary"
+    loading="{{submitting}}"
+    disabled="{{submitting || canSubmitContext === false}}"
+    bindtap="onSubmit"
+  >
+    提交评价
+  </button>
+</view>

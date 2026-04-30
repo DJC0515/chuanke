@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="head-card" wx:if="{{serviceName || ratingText}}">
+    <text class="head-name">{{serviceName || '服务评价'}}</text>
+    <view class="head-meta">
+      <text class="head-score">综合 {{ratingText}} 分</text>
+      <text class="head-count">共 {{reviewCountText}} 条评价</text>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length > 0}}" class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="body">
+        <view class="row-top">
+          <text class="nick">{{item.nick}}</text>
+          <text class="time">{{item.dateText}}</text>
+        </view>
+        <text class="stars">{{item.starsText}}</text>
+        <text class="purchase-line" wx:if="{{item.purchaseLine}}">{{item.purchaseLine}}</text>
+        <text class="content">{{item.content}}</text>
+        <view class="review-imgs" wx:if="{{item.images && item.images.length}}">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            class="review-thumb"
+            src="{{img}}"
+            mode="aspectFill"
+          />
+        </view>
+        <view class="merchant-reply" wx:if="{{item.hasMerchantReply}}">
+          <text class="merchant-reply-label">店铺回复 · {{item.merchantReplyTimeText}}</text>
+          <text class="merchant-reply-text">{{item.merchantReplyContent}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="load-tip" wx:if="{{hasMore}}">上拉加载更多</view>
+    <view class="load-tip" wx:else>没有更多了</view>
+  </view>
+
+  <view wx:elif="{{loadFailed}}" class="fail-wrap">
+    <text class="fail-text">评价加载失败</text>
+    <button size="mini" class="retry" bindtap="onRetryTap">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!loading && empty}}" class="empty-wrap">
+    <text class="empty-text">暂无评价</text>
+  </view>
+
+  <view wx:elif="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+</view>

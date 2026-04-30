@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "admin-preview-bar": "/components/admin-preview-bar/admin-preview-bar"
+  }
+}

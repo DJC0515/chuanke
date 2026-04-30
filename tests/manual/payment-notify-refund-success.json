@@ -1,0 +1,22 @@
+{
+  "id": "EV-20260417-REFUND-SUCCESS-001",
+  "create_time": "2026-04-17T10:10:00+08:00",
+  "event_type": "REFUND.SUCCESS",
+  "resource_type": "encrypt-resource",
+  "summary": "退款成功",
+  "plaintext": {
+    "refund_id": "5030070950202604170000000001",
+    "out_refund_no": "RFO202604170001",
+    "out_trade_no": "HY202604170001",
+    "transaction_id": "4200002404202604170000000001",
+    "refund_status": "SUCCESS",
+    "success_time": "2026-04-17T10:10:01+08:00",
+    "amount": {
+      "total": 100,
+      "refund": 100,
+      "payer_total": 100,
+      "payer_refund": 100,
+      "currency": "CNY"
+    }
+  }
+}

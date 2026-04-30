@@ -1,0 +1,134 @@
+<view class="page">
+  <scroll-view class="main" scroll-y bindscrolltolower="onScrollToLower" lower-threshold="120">
+    <!-- 顶部操作区 -->
+    <view class="toolbar">
+      <view class="search-row">
+        <input
+          class="search-input"
+          type="text"
+          placeholder="搜索评价内容或用户..."
+          confirm-type="search"
+          value="{{keywordInput}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+      </view>
+      <view class="toolbar-row">
+        <scroll-view class="filter-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+          <view class="filter-inner">
+            <text
+              class="f-tab {{statusFilter === 'all' ? 'is-on' : ''}}"
+              data-f="all"
+              bindtap="onFilterTap"
+            >全部</text>
+            <text
+              class="f-tab {{statusFilter === 'visible' ? 'is-on' : ''}}"
+              data-f="visible"
+              bindtap="onFilterTap"
+            >展示中</text>
+            <text
+              class="f-tab {{statusFilter === 'hidden' ? 'is-on' : ''}}"
+              data-f="hidden"
+              bindtap="onFilterTap"
+            >已隐藏</text>
+            <text
+              class="f-tab {{statusFilter === 'pending' ? 'is-on' : ''}}"
+              data-f="pending"
+              bindtap="onFilterTap"
+            >待审核</text>
+          </view>
+        </scroll-view>
+        <view class="batch-col">
+          <block wx:if="{{selectedCount === 0}}">
+            <text class="batch-placeholder">批量操作</text>
+          </block>
+          <block wx:else>
+            <view class="batch-active">
+              <text class="batch-count">已选{{selectedCount}}项</text>
+              <view class="batch-btns">
+                <button class="batch-mini" size="mini" bindtap="onBatchHideTap">批量隐藏</button>
+                <button class="batch-mini" size="mini" bindtap="onBatchRestoreTap">批量恢复</button>
+                <button class="batch-mini batch-mini--danger" size="mini" bindtap="onBatchDeleteTap">批量删除</button>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel intro-panel">
+      <view class="title-row">
+        <text class="title">全平台用户评价</text>
+        <text class="badge">管理员</text>
+      </view>
+      <text class="tip">「隐藏/恢复」仅控制前台展示；「删除」将永久移除记录并重算评分。待审核：需云端将评价标记为 moderationStatus=pending 后在此筛选。</text>
+      <text class="meta" wx:if="{{total > 0}}">共 {{total}} 条（当前筛选）</text>
+    </view>
+
+    <view wx:if="{{list.length > 0}}" class="list">
+      <view class="card {{item._checked ? 'card--checked' : ''}}" wx:for="{{list}}" wx:key="id">
+        <view class="card-inner">
+          <view class="check-cell" catchtap="onToggleSelect" data-id="{{item.id}}">
+            <view class="checkbox {{item._checked ? 'checkbox--on' : ''}}" />
+          </view>
+          <view class="card-body">
+            <view class="card-head">
+              <text class="nick">{{item.nick}}</text>
+              <text class="stars">{{item.starsText}}</text>
+              <text class="date">{{item.dateText}}</text>
+              <view class="pill-wrap">
+                <text class="pill pill--pending" wx:if="{{item.isPendingModeration}}">待审核</text>
+                <block wx:else>
+                  <text class="pill {{item.hiddenFromPublic ? 'pill--off' : ''}}">{{item.hiddenFromPublic ? '已隐藏' : '展示中'}}</text>
+                </block>
+              </view>
+            </view>
+            <text class="biz-line">{{item.bizTag}} · {{item.merchantName}}</text>
+            <text class="content-text">{{item._contentDisplay}}</text>
+            <text
+              wx:if="{{item._contentNeedExpand}}"
+              class="expand-link"
+              catchtap="onExpandContentTap"
+              data-id="{{item.id}}"
+            >展开</text>
+            <view class="img-row" wx:if="{{item.images && item.images.length}}">
+              <image
+                wx:for="{{item.images}}"
+                wx:for-item="imgUrl"
+                wx:key="*this"
+                class="thumb"
+                src="{{imgUrl}}"
+                mode="aspectFill"
+                data-urls="{{item.images}}"
+                data-current="{{imgUrl}}"
+                bindtap="onPreviewImageTap"
+              />
+            </view>
+            <view class="card-foot">
+              <button
+                class="op-btn"
+                size="mini"
+                loading="{{item._busy}}"
+                disabled="{{item._busy}}"
+                data-id="{{item.id}}"
+                bindtap="onRowActionTap"
+              >操作</button>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="load-more" wx:if="{{hasMore}}">
+        <text wx:if="{{loadingMore}}">加载中…</text>
+        <text wx:else class="load-more-tip">上拉加载更多</text>
+      </view>
+      <view class="end-tip" wx:if="{{!hasMore && list.length > 0}}">已加载全部</view>
+    </view>
+
+    <view wx:else class="empty-wrap">
+      <empty-state wx:if="{{!loading}}" text="暂无评价数据" />
+      <text wx:if="{{loading}}" class="loading-text">加载中…</text>
+    </view>
+
+    <view class="bottom-safe-space"></view>
+  </scroll-view>
+</view>

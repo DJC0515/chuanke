@@ -1,0 +1,521 @@
+/* 环院创客帮 · 服务详情 — 校园绿主色 #07c160 */
+
+page {
+  background: #f5f6f8;
+  color: #1a1a1a;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.page--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx;
+}
+
+.loading-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.main {
+  padding: 20rpx 24rpx 0;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.06);
+}
+
+/* 核心信息 */
+.card--hero {
+  padding-top: 32rpx;
+}
+
+.svc-title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.35;
+}
+
+.price-line {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6rpx;
+}
+
+.price-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #07c160;
+}
+
+.price-unit {
+  font-size: 28rpx;
+  color: #07c160;
+  font-weight: 600;
+}
+
+.tag-line {
+  margin-top: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.pill {
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  line-height: 1.2;
+}
+
+.pill--fill {
+  background: rgba(7, 193, 96, 0.12);
+  color: #07c160;
+  font-weight: 600;
+}
+
+.pill--line {
+  border: 1rpx solid rgba(7, 193, 96, 0.45);
+  color: #06a050;
+  background: #fff;
+}
+
+/* 服务商卡片 */
+.card--merchant {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+}
+
+.m-logo {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #f0f4f8;
+  flex-shrink: 0;
+}
+
+.m-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+}
+
+.m-row {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.m-cert {
+  font-size: 20rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #07c160, #06b35a);
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.m-rate {
+  font-size: 24rpx;
+  color: #07c160;
+  font-weight: 600;
+}
+
+.m-arrow {
+  font-size: 40rpx;
+  color: #c8cdd4;
+  flex-shrink: 0;
+}
+
+/* 服务详情折叠 */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sec-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+}
+
+.sec-title--mb {
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.sec-toggle {
+  font-size: 24rpx;
+  color: #07c160;
+}
+
+.desc-preview {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.55;
+}
+
+.desc-block {
+  margin-top: 16rpx;
+}
+
+.desc-text {
+  display: block;
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.65;
+  margin-bottom: 12rpx;
+}
+
+.desc-text--muted {
+  color: #888;
+  font-size: 24rpx;
+}
+
+/* 日期横向条 */
+.date-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.date-inner {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 4rpx 0 8rpx;
+}
+
+.date-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 112rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: #f3f5f7;
+  border: 2rpx solid transparent;
+  flex-shrink: 0;
+}
+
+.date-chip--on {
+  background: rgba(7, 193, 96, 0.12);
+  border-color: #07c160;
+}
+
+.date-mmdd {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.date-chip--on .date-mmdd {
+  color: #07c160;
+}
+
+.date-week {
+  font-size: 20rpx;
+  color: #8a94a3;
+  margin-top: 6rpx;
+}
+
+.date-chip--on .date-week {
+  color: #06a050;
+  font-weight: 500;
+}
+
+/* 时段网格 */
+.hint {
+  font-size: 26rpx;
+  color: #999;
+  padding: 24rpx 0;
+  text-align: center;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.slot-tile {
+  position: relative;
+  border-radius: 16rpx;
+  padding: 22rpx 16rpx;
+  font-size: 26rpx;
+  color: #07c160;
+  font-weight: 600;
+  background: #fff;
+  border: 2rpx solid rgba(7, 193, 96, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.slot-tile--full {
+  color: #bbb;
+  background: #f5f5f5;
+  border-color: #e8e8e8;
+  font-weight: 500;
+}
+
+.slot-tile--pick {
+  background: #07c160;
+  border-color: #07c160;
+  color: #fff;
+}
+
+.slot-tile--pick .slot-flag {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.slot-range {
+  font-size: 28rpx;
+}
+
+.slot-flag {
+  font-size: 20rpx;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+.slot-sub {
+  font-size: 20rpx;
+  opacity: 0.78;
+}
+
+/* 评价（与商品详情页结构一致） */
+.card--review {
+  margin-bottom: 0;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.review-head-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.review-sub {
+  font-size: 22rpx;
+  color: #8899aa;
+}
+
+.review-more {
+  font-size: 22rpx;
+  color: #07c160;
+  flex-shrink: 0;
+}
+
+.review-empty {
+  display: block;
+  font-size: 24rpx;
+  color: #8899aa;
+  margin-bottom: 8rpx;
+  line-height: 1.45;
+}
+
+.review-list {
+  margin-top: 12rpx;
+}
+
+.review-block {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.review-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.review-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.review-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.review-nick {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.review-stars {
+  font-size: 22rpx;
+  color: #f5a623;
+}
+
+.review-date {
+  font-size: 22rpx;
+  color: #aab4c0;
+  flex-shrink: 0;
+}
+
+.review-purchase {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8899aa;
+  line-height: 1.45;
+}
+
+.review-content {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #444;
+  line-height: 1.5;
+}
+
+.review-imgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.review-thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #eef1f5;
+}
+
+.review-merchant-reply {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #f5faf7;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #07c160;
+}
+
+.review-merchant-label {
+  display: block;
+  font-size: 22rpx;
+  color: #07c160;
+  margin-bottom: 8rpx;
+}
+
+.review-merchant-text {
+  font-size: 24rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.footer-spacer {
+  height: 24rpx;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #eceff2;
+  box-shadow: 0 -8rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 88rpx;
+  padding: 8rpx 12rpx;
+}
+
+.tool-btn--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tool-label {
+  font-size: 20rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+.btn-book {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #07c160, #06b35a);
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.35);
+}
+
+.btn-book::after {
+  border: none;
+}

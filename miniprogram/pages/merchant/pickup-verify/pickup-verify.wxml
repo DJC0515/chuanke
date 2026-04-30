@@ -1,0 +1,133 @@
+<view class="container">
+  <!-- 导航栏 -->
+  <van-nav-bar
+    title="取货核销"
+    left-arrow
+    bind:click-left="onBack"
+  />
+
+  <!-- 核销方式选择 -->
+  <view class="mode-selector">
+    <van-radio-group value="{{ verificationMode }}" bind:change="onModeChange">
+      <van-radio name="scan">扫码核销</van-radio>
+      <van-radio name="manual">手动输入</van-radio>
+    </van-radio-group>
+  </view>
+
+  <!-- 扫码核销 -->
+  <view class="scan-section" wx:if="{{ verificationMode === 'scan' }}">
+    <view class="scan-hint">
+      <van-icon name="scan" size="48" color="#07c160" />
+      <text>请点击下方按钮扫描取货码</text>
+    </view>
+    <van-button
+      type="primary"
+      icon="scan"
+      block
+      bind:click="onScanCode"
+      loading="{{ scanning }}"
+    >
+      扫描二维码
+    </van-button>
+  </view>
+
+  <!-- 手动输入 -->
+  <view class="manual-section" wx:if="{{ verificationMode === 'manual' }}">
+    <van-field
+      value="{{ pickupCode }}"
+      label="取货码"
+      placeholder="请输入6位取货码"
+      maxlength="6"
+      type="number"
+      border="{{ false }}"
+      bind:input="onPickupCodeInput"
+    />
+    <van-field
+      value="{{ merchantId }}"
+      label="商户ID"
+      placeholder="请输入商户ID"
+      border="{{ false }}"
+      bind:input="onMerchantIdInput"
+    />
+    <van-button
+      type="primary"
+      block
+      bind:click="onValidateCode"
+      loading="{{ validating }}"
+      disabled="{{ !pickupCode || !merchantId }}"
+    >
+      验证取货码
+    </van-button>
+  </view>
+
+  <!-- 订单信息确认 -->
+  <view class="order-confirm" wx:if="{{ orderInfo }}">
+    <van-cell-group title="订单信息" inset>
+      <van-cell title="订单号" value="{{ orderInfo.orderNo }}" />
+      <van-cell title="订单金额" value="{{ formatAmount(orderInfo.totalAmount) }}" />
+      <van-cell title="取货码" value="{{ orderInfo.pickupCode }}" />
+      <van-cell title="有效期至" value="{{ formatTime(orderInfo.pickupDeadlineAt) }}" />
+    </van-cell-group>
+
+    <!-- 商品列表 -->
+    <van-cell-group title="商品清单" inset wx:if="{{ orderInfo.items && orderInfo.items.length > 0 }}">
+      <van-cell
+        wx:for="{{ orderInfo.items }}"
+        wx:key="index"
+        title="{{ item.productName }}"
+        label="规格：{{ item.specName || '默认' }}"
+        value="x{{ item.quantity }}"
+      />
+    </van-cell-group>
+
+    <!-- 核销地点 -->
+    <view class="location-section">
+      <van-cell-group title="核销地点" inset>
+        <van-cell
+          title="当前位置"
+          value="{{ location.address || '未获取' }}"
+          is-link
+          bind:click="getLocation"
+        />
+      </van-cell-group>
+    </view>
+
+    <!-- 确认核销按钮 -->
+    <view class="verify-actions">
+      <van-button
+        type="success"
+        block
+        bind:click="onConfirmVerify"
+        loading="{{ verifying }}"
+      >
+        确认核销
+      </van-button>
+      <van-button
+        type="default"
+        block
+        bind:click="onCancel"
+        style="margin-top: 12rpx;"
+      >
+        取消
+      </van-button>
+    </view>
+  </view>
+
+  <!-- 核销结果 -->
+  <view class="result-section" wx:if="{{ verifyResult }}">
+    <van-notice-bar
+      wx:if="{{ verifyResult.success }}"
+      color="#07c160"
+      background="#f0f9eb"
+      left-icon="success"
+      text="核销成功"
+    />
+    <van-notice-bar
+      wx:else
+      color="#ee0a24"
+      background="#fff1f0"
+      left-icon="warning"
+      text="{{ verifyResult.message }}"
+    />
+  </view>
+</view>

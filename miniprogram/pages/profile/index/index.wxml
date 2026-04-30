@@ -1,0 +1,164 @@
+<view class="page">
+
+  <admin-preview-bar />
+
+  <!-- 与 currentRole 解耦：非管理员在「我的」均展示用户端主界面；商户入口见宫格「商户工作台」 -->
+  <block wx:if="{{accountRole!=='admin' || adminUserPreviewMode}}">
+
+    <!-- 已登录：展示微信头像与昵称，右侧可编辑资料 -->
+    <view class="user-header" wx:if="{{loggedIn}}">
+      <image class="user-avatar" src="{{userAvatarUrl}}" mode="aspectFill" />
+      <view class="user-meta">
+        <text class="user-name">{{userNickName}}</text>
+        <text class="user-sub">环院创客帮</text>
+      </view>
+      <view class="user-edit" bindtap="onEditProfileOpen">编辑</view>
+    </view>
+
+    <!-- 未登录：与登录页一致 — 勾选后点击按钮，wx.getUserProfile 自动获取头像昵称 -->
+    <view class="login-wrap" wx:if="{{!loggedIn}}">
+      <view class="login-form">
+        <text class="login-tip">请先勾选下方「同意授权」，再点击「同意并登录」。点击后将调起微信授权，自动获取您的头像与昵称。</text>
+        <button class="login-btn login-btn--block" type="primary" loading="{{loginLoading}}" disabled="{{loginLoading || !agreedConsent}}" bindtap="onWechatLoginTap">同意并登录</button>
+        <checkbox-group class="pf-consent-group" bindchange="onConsentChange">
+          <label class="pf-consent-label">
+            <checkbox class="pf-consent-box" value="agree" color="#07c160" />
+            <text class="pf-consent-text">我已知晓并同意：授权微信头像与昵称给本小程序，用于登录身份识别与个人中心展示。</text>
+          </label>
+        </checkbox-group>
+        <text class="login-hint" wx:if="{{!agreedConsent}}">请先勾选同意授权</text>
+      </view>
+    </view>
+
+
+
+    <view class="shortcut-grid">
+
+      <view class="shortcut-item" wx:for="{{displayShortcuts}}" wx:key="key" data-path="{{item.path}}" bindtap="onShortcutTap">
+
+        <image class="shortcut-icon-img" src="{{item.iconSrc}}" mode="aspectFit" />
+
+        <text class="shortcut-name">{{item.name}}</text>
+
+      </view>
+
+    </view>
+
+
+
+    <!-- 商品+服务混合预览，与「我的订单」页同源 -->
+
+    <view class="order-panel">
+
+      <view class="panel-head">
+
+        <text class="panel-title">我的订单</text>
+
+        <text class="view-all" bindtap="onViewAllOrdersTap">查看全部 ></text>
+
+      </view>
+
+      <view class="order-tabs">
+
+        <text wx:for="{{orderTabs}}" wx:key="id" class="order-tab {{activeMixedOrderTab===item.id?'order-tab--active':''}}" data-tab="{{item.id}}" bindtap="onMixedOrderTabTap">{{item.name}}</text>
+
+      </view>
+
+      <view class="order-list">
+
+        <view class="order-card" wx:for="{{displayedMixedOrders}}" wx:key="id" data-id="{{item.id}}" bindtap="onOrderDetailTap">
+
+          <view class="order-top">
+
+            <view class="order-top-main">
+
+              <text class="order-type-tag order-type-tag--{{item.bizType==='order'?'product':'service'}}">{{item.typeLabel}}</text>
+
+              <text class="merchant-name">{{item.merchantName}}</text>
+
+            </view>
+
+            <text class="order-status">{{item.statusText}}</text>
+
+          </view>
+
+          <text class="order-time">{{item.createTime}}</text>
+
+          <view class="order-item-row">
+
+            <image class="order-item-image" src="{{item.itemImage}}" mode="aspectFill" />
+
+            <text class="order-item-name">{{item.itemName}}</text>
+
+          </view>
+
+          <view class="order-bottom">
+
+            <text class="pay-text">{{item.payLabel}} ￥{{item.totalText}}</text>
+
+            <view class="order-actions">
+
+              <button wx:if="{{item.showContactSeller}}" size="mini" class="btn-light" data-id="{{item.id}}" data-biz="{{item.bizType}}" catchtap="onContactSellerTap">联系卖家</button>
+
+              <button wx:if="{{item.showReorder}}" size="mini" class="btn-light" data-id="{{item.id}}" catchtap="onReorderTap">{{item.actionText}}</button>
+
+              <button size="mini" class="btn-primary" data-id="{{item.id}}" catchtap="onOrderDetailTap">查看详情</button>
+
+            </view>
+
+          </view>
+
+        </view>
+
+        <view class="order-empty" wx:if="{{displayedMixedOrders.length===0}}">当前分类暂无订单</view>
+
+      </view>
+
+    </view>
+
+  </block>
+
+
+
+  <view class="logout-wrap" wx:if="{{loggedIn && (accountRole!=='admin' || adminUserPreviewMode)}}">
+
+    <button type="warn" loading="{{loggingOut}}" bindtap="onLogoutTap">退出登录</button>
+
+  </view>
+
+  <!-- 编辑头像与昵称（微信头像昵称填写能力） -->
+  <view class="edit-mask" wx:if="{{editProfileVisible}}" catchtap="onEditProfileClose">
+    <view class="edit-sheet" catchtap="noop">
+      <view class="edit-sheet-head">
+        <text class="edit-sheet-title">编辑资料</text>
+        <text class="edit-sheet-sub">更换头像与昵称，将同步到个人中心</text>
+      </view>
+
+      <view class="edit-avatar-block">
+        <button class="edit-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onEditChooseAvatar">
+          <image class="edit-avatar-img" src="{{editAvatarTemp || userAvatarUrl}}" mode="aspectFill" />
+        </button>
+        <text class="edit-avatar-hint">轻触更换头像</text>
+      </view>
+
+      <view class="edit-field">
+        <text class="edit-field-label">昵称</text>
+        <input
+          class="edit-field-input"
+          type="nickname"
+          placeholder="输入昵称"
+          placeholder-class="edit-field-ph"
+          value="{{editNickName}}"
+          bindinput="onEditNickInput"
+        />
+      </view>
+
+      <view class="edit-actions">
+        <button class="edit-btn edit-btn--cancel" disabled="{{editProfileSaving}}" bindtap="onEditProfileClose">取消</button>
+        <button class="edit-btn edit-btn--save" loading="{{editProfileSaving}}" disabled="{{editProfileSaving}}" bindtap="onEditProfileSave">保存</button>
+      </view>
+    </view>
+  </view>
+
+</view>
+

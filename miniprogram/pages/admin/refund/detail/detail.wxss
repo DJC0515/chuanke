@@ -1,0 +1,24 @@
+.page { padding: 20rpx; min-height: 100vh; box-sizing: border-box; background: #f5f5f5; }
+.panel { background: #fff; border-radius: 16rpx; padding: 22rpx; margin-bottom: 16rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.title { display: block; font-size: 32rpx; font-weight: 600; color: #222; margin-bottom: 14rpx; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 8rpx 0; }
+.label { color: #999; font-size: 28rpx; }
+.value { color: #333; font-size: 28rpx; max-width: 400rpx; text-align: right; word-break: break-all; }
+.value-urgent { color: #FF4D4F; font-weight: 600; }
+.value-amount { color: #FF4D4F; font-weight: 700; font-size: 32rpx; }
+
+.status-panel { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 32rpx 22rpx; }
+.status-label { font-size: 30rpx; font-weight: 700; padding: 12rpx 28rpx; border-radius: 12rpx; color: #fff; }
+.status-urgent { background: #FF3B30; }
+.status-pending { background: #FF9500; }
+.status-done { background: #8E8E93; }
+.status-sub { font-size: 26rpx; color: #FF4D4F; margin-top: 10rpx; font-weight: 500; }
+
+.action-panel { display: flex; gap: 16rpx; }
+.btn { flex: 1; height: 80rpx; line-height: 80rpx; border-radius: 16rpx; font-size: 28rpx; font-weight: 600; border: none; }
+.btn::after { border: none; }
+.btn-approve { background: #34C759; color: #fff; }
+.btn-reject { background: #FF3B30; color: #fff; }
+
+.fail-wrap { text-align: center; padding: 80rpx 0; }
+.loading-text { text-align: center; color: #999; padding: 80rpx 0; }

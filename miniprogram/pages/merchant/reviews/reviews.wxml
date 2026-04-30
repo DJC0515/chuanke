@@ -1,0 +1,79 @@
+<view class="page">
+  <text class="hint">展示本店收到的商品与服务评价，可与用户公开互动。前台隐藏的评价也会列出（标注「用户端已隐藏」便于排查）。</text>
+
+  <view wx:if="{{list.length > 0}}" class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-head">
+        <text class="biz-tag">{{item.bizTag}}</text>
+        <text class="time">{{item.dateText}}</text>
+      </view>
+      <text class="hidden-flag" wx:if="{{item.hiddenFromPublic}}">用户端已隐藏 · 仅本店/管理员可见</text>
+      <view class="row-user">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="body">
+          <text class="nick">{{item.nick}}</text>
+          <text class="stars">{{item.starsText}}</text>
+        </view>
+      </view>
+      <text class="purchase" wx:if="{{item.purchaseLine}}">{{item.purchaseLine}}</text>
+      <text class="content">{{item.content}}</text>
+      <view class="review-imgs" wx:if="{{item.images && item.images.length}}">
+        <image
+          wx:for="{{item.images}}"
+          wx:for-item="img"
+          wx:key="*this"
+          class="thumb"
+          src="{{img}}"
+          mode="aspectFill"
+          data-urls="{{item.images}}"
+          data-current="{{img}}"
+          bindtap="onPreviewImageTap"
+        />
+      </view>
+      <view class="reply-box" wx:if="{{item.hasMerchantReply}}">
+        <text class="reply-label">店铺回复 · {{item.merchantReplyTimeText}}</text>
+        <text class="reply-text">{{item.merchantReplyContent}}</text>
+      </view>
+      <button
+        class="btn-reply"
+        size="mini"
+        plain
+        data-id="{{item.id}}"
+        bindtap="onOpenReplyTap"
+      >{{item.hasMerchantReply ? '修改回复' : '回复'}}</button>
+    </view>
+    <view class="load-tip" wx:if="{{hasMore}}">上拉加载更多</view>
+    <view class="load-tip" wx:elif="{{!loading}}">没有更多了</view>
+  </view>
+
+  <view wx:elif="{{loadFailed}}" class="fail-wrap">
+    <text class="fail-text">加载失败</text>
+    <button size="mini" class="retry" bindtap="onRetryTap">重试</button>
+  </view>
+
+  <view wx:elif="{{!loading && empty}}" class="empty-wrap">
+    <text class="empty-text">暂无评价</text>
+  </view>
+
+  <view wx:if="{{loading && list.length === 0}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 回复弹层 -->
+  <view class="reply-mask" wx:if="{{replyVisible}}" catchtouchmove="noop">
+    <view class="reply-panel">
+      <text class="reply-title">店铺回复（1～500 字）</text>
+      <textarea
+        class="reply-input"
+        maxlength="{{500}}"
+        placeholder="真诚回复有助于建立信任"
+        value="{{replyDraft}}"
+        bindinput="onReplyInput"
+      />
+      <view class="reply-actions">
+        <button size="mini" bindtap="onCloseReplyTap" disabled="{{replyBusy}}">取消</button>
+        <button size="mini" type="primary" loading="{{replyBusy}}" disabled="{{replyBusy}}" bindtap="onConfirmReplyTap">发送</button>
+      </view>
+    </view>
+  </view>
+</view>

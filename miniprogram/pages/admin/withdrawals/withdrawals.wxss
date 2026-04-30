@@ -1,0 +1,149 @@
+.page {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.content {
+  height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 56, 88, 0.08);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  color: #333;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.badge {
+  color: #2f7de1;
+  background: #edf4ff;
+  border: 1rpx solid #bfd6ff;
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+  font-size: 20rpx;
+}
+
+.tip {
+  display: block;
+  margin-top: 12rpx;
+  color: #8a93a3;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 8rpx 0 20rpx;
+  flex-wrap: wrap;
+}
+
+.toolbar-title {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.filter-pill {
+  padding: 8rpx 20rpx;
+  background: #fff;
+  border-radius: 999rpx;
+  border: 1rpx solid #dce4f0;
+  font-size: 24rpx;
+  color: #4a5568;
+}
+
+.btn-ghost {
+  margin: 0;
+}
+
+.empty {
+  text-align: center;
+  color: #9aa4b3;
+  font-size: 26rpx;
+  padding: 48rpx 0;
+}
+
+.list-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(31, 56, 88, 0.07);
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.list-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3340;
+  flex: 1;
+}
+
+.list-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a93a3;
+  font-size: 22rpx;
+  word-break: break-all;
+}
+
+.text-danger {
+  color: #c45c4a;
+}
+
+.tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.tag-on {
+  color: #0a8f55;
+  background: #e8f8f0;
+}
+
+.tag-off {
+  color: #c45c4a;
+  background: #fceee9;
+}
+
+.tag-wait {
+  color: #a56a00;
+  background: #fff4d6;
+}
+
+.list-actions {
+  margin-top: 16rpx;
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.bottom-safe-space {
+  height: 48rpx;
+}

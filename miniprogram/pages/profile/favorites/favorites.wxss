@@ -1,0 +1,20 @@
+.page { background: var(--color-bg); min-height: 100vh; padding: 0 16rpx 18rpx; box-sizing: border-box; }
+.header { height: 94rpx; display: flex; align-items: center; justify-content: space-between; }
+.header-back { width: 56rpx; text-align: center; font-size: 38rpx; color: #5e6f84; }
+.header-title { font-size: 36rpx; color: var(--color-text); font-weight: 600; }
+.header-right { width: 56rpx; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx; }
+.card { background: var(--color-surface); border-radius: 14rpx; overflow: hidden; border: 1rpx solid #e9edf2; box-shadow: var(--shadow-card); }
+.cover-wrap { position: relative; }
+.cover { width: 100%; height: 230rpx; background: #edf1f4; }
+.cover-empty { display: flex; align-items: center; justify-content: center; color: #a3acb9; font-size: 22rpx; }
+.heart { position: absolute; right: 10rpx; top: 10rpx; width: 40rpx; height: 40rpx; border-radius: 50%; background: rgba(255, 255, 255, 0.82); color: #ff4d5d; display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
+.heart--loading { opacity: 0.55; }
+.body { padding: 12rpx; }
+.name { display: block; font-size: 24rpx; color: var(--color-text); font-weight: 600; line-height: 1.45; min-height: 64rpx; overflow: hidden; }
+.merchant { display: block; margin-top: 6rpx; font-size: 20rpx; color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.price { display: block; margin-top: 8rpx; font-size: 40rpx; color: var(--color-primary); font-weight: 700; line-height: 1; }
+.tags { margin-top: 8rpx; display: flex; gap: 8rpx; flex-wrap: wrap; }
+.tag { font-size: 20rpx; color: #8c97a8; background: #f2f4f7; border-radius: 8rpx; padding: 2rpx 8rpx; }
+.tag--primary { color: #fff; background: var(--color-primary); }
+.loading { text-align: center; color: #9da7b6; font-size: 24rpx; padding: 60rpx 0; }

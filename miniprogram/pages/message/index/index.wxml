@@ -1,0 +1,31 @@
+<view class="page">
+  <admin-preview-bar embedded="{{true}}" />
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="header-row" style="height: {{navContentHeight}}px;">
+      <text class="header-title">消息</text>
+      <text class="header-search" bindtap="onSearchTap">{{searching ? '关' : '搜'}}</text>
+    </view>
+  </view>
+
+  <view class="search-wrap" wx:if="{{searching}}">
+    <input class="search-input" placeholder="搜索会话/消息" value="{{keywordInput}}" bindinput="onKeywordInput" />
+  </view>
+
+  <view class="list">
+    <view class="item" wx:for="{{displayedList}}" wx:key="id" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onConversationTap">
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <text class="unread" wx:if="{{item.unread>0}}">{{item.unread}}</text>
+      </view>
+      <view class="main">
+        <view class="row">
+          <text class="title">{{item.name}}</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <text class="content">{{item.preview}}</text>
+        <text class="related" wx:if="{{item.relatedText}}">{{item.relatedText}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{displayedList.length===0}}">暂无匹配会话</view>
+  </view>
+</view>

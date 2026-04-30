@@ -1,0 +1,163 @@
+page {
+  /* 全局设计 token：颜色 */
+  --color-primary: #07c160;
+  --color-primary-soft: rgba(7, 193, 96, 0.14);
+  --color-link: #2f7de1;
+  --color-danger: #ff5b4d;
+  --color-text: #1f2c3d;
+  --color-text-secondary: #697588;
+  --color-text-muted: #9aa4b3;
+  --color-border: #e4e8ee;
+  /* 页面画布底色：浅灰，缓和纯白刺眼；各页 .page 与 page 共用 */
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-input-bg: #eef1f4;
+  /* 圆角与阴影 token */
+  --radius-sm: 10rpx;
+  --radius-md: 14rpx;
+  --radius-lg: 16rpx;
+  --radius-pill: 999rpx;
+  --shadow-card: 0 6rpx 18rpx rgba(20, 40, 70, 0.05);
+  --shadow-strong: 0 8rpx 24rpx rgba(20, 40, 70, 0.09);
+  /* 兼容旧变量 */
+  --primary-color: var(--color-link);
+  --text-color: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --border-color: var(--color-border);
+  --bg-color: var(--color-bg);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-size: 28rpx;
+}
+
+@font-face {
+  /* Vant Icon 字体本地化：避免开发工具/真机请求 at.alicdn.com 失败 */
+  font-display: auto;
+  font-family: 'vant-icon';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/vant-icon.woff2') format('woff2'),
+    url('/assets/fonts/vant-icon.woff') format('woff');
+}
+
+/* 图一：首页/商城共用顶栏（左品牌 + 胶囊搜索 + 右铃铛，自定义导航 navigationStyle:custom） */
+.app-topnav {
+  background: #ffffff;
+  box-sizing: border-box;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+
+.app-topnav-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 16rpx;
+  gap: 14rpx;
+  box-sizing: border-box;
+}
+
+/* 图一：左区品牌名 + Logo */
+.app-topnav-brand-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10rpx;
+  max-width: 280rpx;
+}
+
+.app-topnav-brand {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* 顶栏品牌 Logo：约 27px 物理宽，与胶囊、铃铛视觉平衡 */
+.app-topnav-logo {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  display: block;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.app-topnav-search {
+  flex: 1;
+  min-width: 0;
+  height: 68rpx;
+  border-radius: 999rpx;
+  background: #f2f2f2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 22rpx 0 18rpx;
+  box-sizing: border-box;
+}
+
+.app-topnav-search-mag {
+  width: 34rpx;
+  height: 34rpx;
+  flex-shrink: 0;
+  margin-right: 10rpx;
+  display: block;
+}
+
+.app-topnav-ph {
+  flex: 1;
+  font-size: 26rpx;
+  color: #999999;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-topnav-input {
+  flex: 1;
+  min-width: 0;
+  height: 68rpx;
+  line-height: 68rpx;
+  font-size: 26rpx;
+  color: #1f2329;
+}
+
+.app-topnav-clear {
+  flex-shrink: 0;
+  margin-left: 8rpx;
+  font-size: 24rpx;
+  color: #07c160;
+}
+
+.app-topnav-bell {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.app-topnav-bell--hover {
+  opacity: 0.75;
+}
+
+.app-topnav-bell-icon {
+  width: 40rpx;
+  height: 40rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40rpx 40rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307C160' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E");
+}
+
+.app-topnav-search--tap {
+  opacity: 0.92;
+}

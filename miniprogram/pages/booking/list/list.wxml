@@ -1,0 +1,83 @@
+<view class="page">
+  <view class="search">
+    <van-search
+      custom-class="list-van-search"
+      value="{{keywordInput}}"
+      placeholder="搜索预约（编号/服务/商户）"
+      shape="round"
+      background="#ffffff"
+      use-action-slot
+      clearable
+      bind:change="onSearchChange"
+      bind:search="onSearchConfirm"
+      bind:clear="onClearSearchTap"
+    >
+      <view
+        slot="action"
+        class="search-action {{loading ? 'search-action--disabled' : ''}}"
+        bindtap="onSearchButtonTap"
+      >
+        {{loading ? '加载中' : '搜索'}}
+      </view>
+    </van-search>
+    <view class="search__meta">
+      <text class="search__summary" wx:if="{{searchSummary}}">{{searchSummary}}</text>
+      <text class="search__clear" wx:if="{{keyword || keywordInput}}" bindtap="onClearSearchTap">清空搜索</text>
+    </view>
+  </view>
+  <scroll-view class="tabs" scroll-x>
+    <view
+      wx:for="{{statusTabs}}"
+      wx:key="value"
+      class="tab {{status===item.value ? 'tab--active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onStatusChange"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{displayedList.length > 0}}">
+    <view class="card" wx:for="{{displayedList}}" wx:key="_id" data-id="{{item._id}}" bindtap="onDetailTap">
+      <view class="row">
+        <view class="booking-no-wrap">
+          <text class="booking-no">{{item.bookingNo}}</text>
+          <button size="mini" plain="true" data-no="{{item.bookingNo}}" catchtap="onCopyBookingNoTap">复制编号</button>
+        </view>
+        <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="line">{{item.serviceName}}</view>
+      <view class="line">商户：{{item.merchantName || '未知商户'}}</view>
+      <view class="line">预约：{{item.bookingDate}} {{item.bookingSlot.start}}-{{item.bookingSlot.end}}</view>
+      <view class="row">
+        <text class="price">¥{{item.priceText}}</text>
+        <text class="pay">微信支付</text>
+      </view>
+      <view class="row action-row" wx:if="{{item.canCancel}}">
+        <text class="action-tip">可取消预约</text>
+        <button size="mini" type="warn" data-id="{{item._id}}" loading="{{cancellingId===item._id}}" disabled="{{cancellingId!==''}}" catchtap="onCancelTap">取消预约</button>
+      </view>
+    </view>
+    <view class="load-text">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </view>
+
+  <view wx:elif="{{loadFailed}}" class="fail-wrap">
+    <empty-state text="预约列表加载失败" />
+    <button size="mini" loading="{{loading}}" disabled="{{loading}}" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <empty-state wx:elif="{{loaded}}" text="{{keyword || keywordInput ? '没有匹配的预约' : '暂无预约记录'}}" />
+  <view wx:else class="loading-text">加载中...</view>
+
+  <van-dialog
+    show="{{ cancelDialogVisible }}"
+    title="确认取消预约"
+    message="取消后需要重新选择时段预约，是否继续？"
+    show-cancel-button
+    confirm-button-text="确认取消"
+    cancel-button-text="点错了"
+    bind:confirm="onCancelDialogConfirm"
+    bind:cancel="onCancelDialogCancel"
+    bind:close="onCancelDialogClose"
+  />
+</view>

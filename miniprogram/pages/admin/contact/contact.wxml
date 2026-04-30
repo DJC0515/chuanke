@@ -1,0 +1,56 @@
+<view class="page">
+  <scroll-view class="content" scroll-y>
+    <view class="panel">
+      <view class="title-row">
+        <text class="title">客服信息设置</text>
+        <text class="badge">管理员</text>
+      </view>
+      <text class="tip">保存后，用户端“联系客服”页面会同步展示最新信息。</text>
+      <text class="last-saved" wx:if="{{lastSavedText}}">最近保存：{{lastSavedText}}</text>
+    </view>
+
+    <view class="panel">
+      <view class="field-card">
+        <view class="field">
+        <text class="label">在线时间</text>
+        <input
+          class="input"
+          value="{{form.serviceHours}}"
+          placeholder="如：周一至周日 09:00-21:00"
+          bindinput="onServiceHoursInput"
+        />
+        </view>
+      </view>
+
+      <view class="field-card">
+        <view class="field">
+        <text class="label">客服微信</text>
+        <input
+          class="input"
+          value="{{form.supportWechat}}"
+          placeholder="请输入客服微信号"
+          bindinput="onSupportWechatInput"
+        />
+        </view>
+      </view>
+
+      <view class="field-card">
+        <view class="field">
+        <text class="label">客服邮箱</text>
+        <input
+          class="input"
+          value="{{form.supportEmail}}"
+          placeholder="请输入客服邮箱"
+          bindinput="onSupportEmailInput"
+        />
+        </view>
+      </view>
+    </view>
+    <view class="bottom-safe-space"></view>
+  </scroll-view>
+
+  <view class="actions">
+    <button class="btn-secondary" loading="{{loading}}" disabled="{{saving}}" bindtap="onReloadTap">重新加载</button>
+    <button class="btn-primary" loading="{{saving}}" disabled="{{loading}}" bindtap="onSaveTap">保存配置</button>
+  </view>
+</view>

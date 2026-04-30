@@ -1,0 +1,113 @@
+<view class="page">
+  <scroll-view class="content" scroll-y>
+    <view class="panel">
+      <view class="title-row">
+        <text class="title">线下审核通过 → 线上开通</text>
+        <text class="badge">管理员</text>
+      </view>
+      <text class="tip">请确认线下材料已审核完毕。填写店铺资料与店主身份（微信 openid 或 users 文档 ID）。店主须至少登录过一次小程序以便存在 users 档案。</text>
+    </view>
+
+    <view class="panel form-panel">
+      <text class="section-title">店铺资料</text>
+      <view class="field">
+        <text class="label">店铺名称 *</text>
+        <input class="input" placeholder="与对外展示名称一致" value="{{form.name}}" data-key="name" bindinput="onFieldInput" />
+      </view>
+      <view class="field">
+        <text class="label">店铺简介</text>
+        <textarea class="textarea" placeholder="选填" value="{{form.description}}" data-key="description" bindinput="onFieldInput" maxlength="2000" />
+      </view>
+      <view class="field">
+        <text class="label">取货/自提点</text>
+        <input class="input" placeholder="选填" value="{{form.pickupPoint}}" data-key="pickupPoint" bindinput="onFieldInput" />
+      </view>
+      <view class="field">
+        <text class="label">对外联系电话</text>
+        <input class="input" type="number" placeholder="选填 11 位" value="{{form.contactPhone}}" data-key="contactPhone" bindinput="onFieldInput" />
+      </view>
+      <view class="field">
+        <text class="label">对外微信号</text>
+        <input class="input" placeholder="选填" value="{{form.contactWechat}}" data-key="contactWechat" bindinput="onFieldInput" />
+      </view>
+      <view class="field">
+        <text class="label">经营范围</text>
+        <input class="input" placeholder="多个用逗号分隔，如 文创,百货" value="{{form.businessScopeText}}" data-key="businessScopeText" bindinput="onFieldInput" />
+      </view>
+
+      <text class="section-title">店主绑定（必填其一）</text>
+      <view class="field">
+        <text class="label">店主微信 openid</text>
+        <input class="input" placeholder="示例：oA1b2C3d4E5f6G7h8I9j" value="{{form.ownerOpenid}}" data-key="ownerOpenid" bindinput="onFieldInput" />
+        <text class="field-tip">适合已能准确拿到微信 openid 的场景。请从云开发控制台、登录日志或已验证渠道复制，避免手输。</text>
+      </view>
+      <view class="field">
+        <text class="label">或 users 文档 _id</text>
+        <input class="input" placeholder="示例：a1b2c3d4e5f6g7h8i9j0" value="{{form.ownerUserDocId}}" data-key="ownerUserDocId" bindinput="onFieldInput" />
+        <text class="field-tip">适合在云开发数据库中已定位到用户记录的场景。填写 `users` 集合里该用户文档的 `_id`。</text>
+      </view>
+      <view class="bind-note">
+        <text class="bind-note-text">说明：店主需先登录过一次小程序，系统里存在 `users` 档案后才能完成绑定。</text>
+      </view>
+
+      <button class="submit-btn" type="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">
+        创建并开通店铺
+      </button>
+    </view>
+
+    <view class="toolbar">
+      <text class="toolbar-title">近期店铺</text>
+      <picker mode="selector" range="{{statusLabels}}" range-key="label" value="{{statusPickerIndex}}" bindchange="onStatusFilterChange">
+        <view class="filter-pill">{{statusLabels[statusPickerIndex].label}}</view>
+      </picker>
+      <button class="btn-ghost" size="mini" loading="{{loading}}" bindtap="loadList">刷新</button>
+    </view>
+
+    <view wx:if="{{!list.length && !loading}}" class="empty">暂无数据</view>
+
+    <view wx:for="{{list}}" wx:key="merchantId" class="list-card">
+      <view class="list-row">
+        <text class="list-name">{{item.name}}</text>
+        <text class="tag {{item.status === 'suspended' ? 'tag-off' : 'tag-on'}}">{{item.status === 'suspended' ? '已停用' : '营业中'}}</text>
+      </view>
+      <text class="list-meta">ID {{item.merchantId}}</text>
+      <text class="list-meta">店主 {{item.ownerMasked}}</text>
+      <text wx:if="{{item.pickupPoint}}" class="list-meta">{{item.pickupPoint}}</text>
+      <view class="list-actions">
+        <button
+          size="mini"
+          data-id="{{item.merchantId}}"
+          bindtap="onCopyMerchantIdTap"
+        >
+          复制店铺ID
+        </button>
+        <button
+          wx:if="{{item.status !== 'suspended'}}"
+          size="mini"
+          type="warn"
+          data-id="{{item.merchantId}}"
+          data-name="{{item.name}}"
+          loading="{{suspendingId === item.merchantId}}"
+          disabled="{{!!suspendingId}}"
+          bindtap="onSuspendTap"
+        >
+          停用店铺
+        </button>
+        <button
+          wx:if="{{item.status === 'suspended'}}"
+          size="mini"
+          type="primary"
+          data-id="{{item.merchantId}}"
+          data-name="{{item.name}}"
+          loading="{{resumingId === item.merchantId}}"
+          disabled="{{!!resumingId}}"
+          bindtap="onResumeTap"
+        >
+          恢复营业
+        </button>
+      </view>
+    </view>
+
+    <view class="bottom-safe-space"></view>
+  </scroll-view>
+</view>

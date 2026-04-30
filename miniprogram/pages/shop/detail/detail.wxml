@@ -1,0 +1,120 @@
+<!-- 店铺主页：横幅、信息卡、公告、指标；商品/服务 Tab + 双列网格（对接云函数真实数据） -->
+<view class="page">
+  <view class="banner-wrap">
+    <image class="banner-img" src="{{merchantBanner || defaultBannerSrc}}" mode="aspectFill" />
+    <view class="nav-overlay" style="padding-top: {{statusBarHeight}}px;">
+      <view class="nav__inner">
+        <view class="nav__left" bindtap="onBackTap">
+          <text class="nav__icon">‹</text>
+        </view>
+        <text class="nav__title">{{merchantName}}</text>
+        <view class="nav__right">
+          <view class="nav__icon-wrap" bindtap="onFavoriteTap">
+            <text class="nav__heart {{followed ? 'nav__heart--on' : ''}}">{{followed ? '♥' : '♡'}}</text>
+          </view>
+          <button class="nav__share-btn" open-type="share">
+            <text class="nav__share-txt">↗</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="shop-card">
+    <view class="head-row">
+      <image class="avatar" src="{{merchantLogo}}" mode="aspectFill" />
+      <view class="meta">
+        <view class="name-row">
+          <text class="shop-name">{{merchantName}}</text>
+        </view>
+        <view class="sub-stats">
+          <text class="sub-stats__item">⭐ {{ratingDisplay}}分（{{reviewCountText}}条评价）</text>
+          <text class="sub-stats__dot">·</text>
+          <text class="sub-stats__item">{{metrics.followers}}人关注</text>
+        </view>
+        <text class="desc">{{merchantDesc || '暂无店铺简介，欢迎到店自提选购。'}}</text>
+      </view>
+      <button
+        size="mini"
+        class="follow-btn {{followed ? 'follow-btn--on' : ''}}"
+        loading="{{followLoading}}"
+        disabled="{{followLoading || followDisabled}}"
+        bindtap="onFollowTap"
+      >{{followDisabled ? '店主' : (followed ? '已关注' : '关注')}}</button>
+    </view>
+
+    <view wx:if="{{announcement}}" class="notice-bar">
+      <text class="notice-bar__label">公告</text>
+      <text class="notice-bar__text">{{announcement}}</text>
+    </view>
+
+    <view class="metric-row">
+      <view class="metric-item">
+        <text class="metric-value">{{metrics.onSaleCount}}</text>
+        <text class="metric-label">在售商品</text>
+      </view>
+      <view class="metric-item">
+        <text class="metric-value">{{metrics.followers}}</text>
+        <text class="metric-label">关注</text>
+      </view>
+      <view class="metric-item">
+        <text class="metric-value">{{ratingDisplay}}</text>
+        <text class="metric-label">评分</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="goods-panel" id="goods-anchor">
+    <view class="main-tabs">
+      <view
+        class="main-tab {{mainTab === 'product' ? 'main-tab--active' : ''}}"
+        data-main="product"
+        bindtap="onMainTabTap"
+      >
+        商品
+      </view>
+      <view
+        class="main-tab {{mainTab === 'service' ? 'main-tab--active' : ''}}"
+        data-main="service"
+        bindtap="onMainTabTap"
+      >
+        服务
+      </view>
+    </view>
+
+    <block wx:if="{{mainTab === 'product'}}">
+      <view class="grid" wx:if="{{list.length > 0}}">
+        <view class="card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="onGoodsTap">
+          <image class="cover" src="{{item.image}}" mode="aspectFill" />
+          <text class="title">{{item.name}}</text>
+          <view class="card-footer">
+            <text class="price">¥{{item.priceText}}</text>
+            <text class="pickup">到店自提</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:else>{{loading ? '加载中…' : '该店铺暂无商品'}}</view>
+    </block>
+
+    <block wx:else>
+      <view class="grid" wx:if="{{serviceList.length > 0}}">
+        <view class="card" wx:for="{{serviceList}}" wx:key="_id" data-id="{{item._id}}" bindtap="onServiceTap">
+          <image class="cover" src="{{item.coverImage}}" mode="aspectFill" />
+          <text class="title">{{item.name}}</text>
+          <view class="card-footer">
+            <text class="price">¥{{item.priceText}}/{{item.unitText}}</text>
+            <text class="pickup">需预约</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:else>{{loading ? '加载中…' : '该店铺暂无服务'}}</view>
+    </block>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <view class="action-bar">
+    <button class="btn btn-light" plain bindtap="onMerchantContactTap">联系卖家</button>
+    <view class="btn btn-primary" hover-class="btn-primary--hover" bindtap="onEnterShopTap">进店逛逛</view>
+  </view>
+</view>

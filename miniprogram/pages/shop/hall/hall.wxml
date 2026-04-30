@@ -1,0 +1,21 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+  <view wx:elif="{{!list.length}}" class="state">暂无店铺</view>
+  <scroll-view wx:else scroll-y class="scroll" enable-back-to-top>
+    <view
+      wx:for="{{list}}"
+      wx:key="merchantId"
+      class="shop-row"
+      data-merchant-id="{{item.merchantId}}"
+      data-name="{{item.name}}"
+      bindtap="onShopTap"
+    >
+      <image class="shop-row__avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="shop-row__main">
+        <text class="shop-row__name">{{item.name}}</text>
+        <text wx:if="{{item.isCertified}}" class="shop-row__cert">学院认证</text>
+      </view>
+      <text class="shop-row__chev">›</text>
+    </view>
+  </scroll-view>
+</view>

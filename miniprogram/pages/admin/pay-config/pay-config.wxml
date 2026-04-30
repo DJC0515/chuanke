@@ -1,0 +1,108 @@
+<view class="page">
+  <scroll-view class="content" scroll-y>
+    <view class="panel">
+      <view class="title-row">
+        <text class="title">微信支付服务商接入设置</text>
+        <text class="badge">管理员</text>
+      </view>
+      <text class="tip">当前先用于接入准备与能力开关管理。服务商商户号、证书、密钥到位后，可直接切换正式模式。</text>
+      <text class="last-saved" wx:if="{{lastSavedText}}">最近保存：{{lastSavedText}}</text>
+    </view>
+
+    <view class="panel readiness-panel">
+      <text class="section-title">接入就绪度</text>
+      <text class="readiness">{{readinessText}}</text>
+      <text class="missing">缺少项：{{missingItemsText}}</text>
+    </view>
+
+    <view class="panel">
+      <text class="section-title">基础配置</text>
+      <view class="field-card">
+        <text class="label">支付模式</text>
+        <picker mode="selector" range="{{payModeOptions}}" range-key="label" value="{{payModeIndex}}" bindchange="onModeChange">
+          <view class="picker">{{payModeOptions[payModeIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field-card">
+        <text class="label">服务商申请状态</text>
+        <picker mode="selector" range="{{applyStatusOptions}}" range-key="label" value="{{applyStatusIndex}}" bindchange="onApplyStatusChange">
+          <view class="picker">{{applyStatusOptions[applyStatusIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field-card">
+        <text class="label">小程序 AppId</text>
+        <input class="input" value="{{form.appId}}" placeholder="用于 JSAPI 支付" data-key="appId" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">服务商商户号</text>
+        <input class="input" value="{{form.serviceProviderMchId}}" placeholder="申请通过后填写" data-key="serviceProviderMchId" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">商户证书序列号</text>
+        <input class="input" value="{{form.merchantSerialNo}}" placeholder="用于微信支付请求签名" data-key="merchantSerialNo" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">支付通知地址</text>
+        <input class="input" value="{{form.notifyUrl}}" placeholder="如 https://xxx/pay/notify" data-key="notifyUrl" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">接入备注</text>
+        <textarea class="textarea" value="{{form.onboardingNote}}" placeholder="记录当前申请进度、注意事项" data-key="onboardingNote" bindinput="onFieldInput" maxlength="300" />
+      </view>
+    </view>
+
+    <view class="panel">
+      <text class="section-title">证书与密钥</text>
+      <view class="field-card">
+        <text class="label">APIv3 密钥</text>
+        <input class="input" password value="{{form.apiV3Key}}" placeholder="32 位 APIv3 Key" data-key="apiV3Key" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">商户 API 证书路径</text>
+        <input class="input" value="{{form.apiClientCertPath}}" placeholder="如 /data/certs/apiclient_cert.pem" data-key="apiClientCertPath" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">商户 API 私钥路径</text>
+        <input class="input" value="{{form.apiClientKeyPath}}" placeholder="如 /data/certs/apiclient_key.pem" data-key="apiClientKeyPath" bindinput="onFieldInput" />
+      </view>
+      <view class="field-card">
+        <text class="label">微信支付平台证书路径</text>
+        <input class="input" value="{{form.platformCertPath}}" placeholder="如 /data/certs/wechatpay_platform_cert.pem" data-key="platformCertPath" bindinput="onFieldInput" />
+      </view>
+    </view>
+
+    <view class="panel">
+      <text class="section-title">能力开关</text>
+      <view class="switch-row"><text class="label">已启用退款能力</text><switch checked="{{form.refundEnabled}}" data-key="refundEnabled" bindchange="onBooleanChange" /></view>
+      <view class="switch-row"><text class="label">已启用分账能力</text><switch checked="{{form.profitSharingEnabled}}" data-key="profitSharingEnabled" bindchange="onBooleanChange" /></view>
+      <view class="switch-row"><text class="label">已启用转账能力</text><switch checked="{{form.transferEnabled}}" data-key="transferEnabled" bindchange="onBooleanChange" /></view>
+    </view>
+
+    <view class="panel">
+      <text class="section-title">子商户与结算预设</text>
+      <view class="field-card">
+        <text class="label">默认结算模式</text>
+        <picker mode="selector" range="{{settlementModeOptions}}" range-key="label" value="{{settlementModeIndex}}" bindchange="onSettlementModeChange">
+          <view class="picker">{{settlementModeOptions[settlementModeIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field-card">
+        <text class="label">子商户号来源</text>
+        <picker mode="selector" range="{{subMerchantSourceOptions}}" range-key="label" value="{{subMerchantSourceIndex}}" bindchange="onSubMerchantSourceChange">
+          <view class="picker">{{subMerchantSourceOptions[subMerchantSourceIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field-card">
+        <text class="label">子商户号字段名</text>
+        <input class="input" value="{{form.subMerchantFieldName}}" placeholder="默认 wechatSubMchId" data-key="subMerchantFieldName" bindinput="onFieldInput" />
+      </view>
+    </view>
+
+    <view class="bottom-safe-space"></view>
+  </scroll-view>
+
+  <view class="actions">
+    <button class="btn-secondary" loading="{{loading}}" disabled="{{saving}}" bindtap="loadConfig">重新加载</button>
+    <button class="btn-primary" loading="{{saving}}" disabled="{{loading}}" bindtap="onSaveTap">保存配置</button>
+  </view>
+</view>

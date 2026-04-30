@@ -1,0 +1,11 @@
+{
+  "name": "chuanke",
+  "private": true,
+  "description": "根目录仅用于本地脚本与单元测试（node:test）",
+  "scripts": {
+    "test": "node --test tests/merchantAccess.test.js tests/orderStateRules.test.js tests/price.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

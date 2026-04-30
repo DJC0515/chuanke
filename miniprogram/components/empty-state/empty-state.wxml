@@ -1,0 +1,3 @@
+<view class="empty">
+  <text class="empty__text">{{text}}</text>
+</view>

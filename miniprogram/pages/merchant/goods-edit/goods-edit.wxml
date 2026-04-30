@@ -1,0 +1,469 @@
+<wxs module="sku">
+function tplSelected(arr, id) {
+  if (!arr || !arr.length) return false
+  var s = id + ''
+  var i = 0
+  for (i = 0; i < arr.length; i++) {
+    if ((arr[i] + '') === s) return true
+  }
+  return false
+}
+module.exports.tplSelected = tplSelected
+</wxs>
+
+<wxs module="sched">
+function dayIn(arr, v) {
+  var i = 0
+  if (!arr) return false
+  for (i = 0; i < arr.length; i++) {
+    if (arr[i] === v) return true
+  }
+  return false
+}
+module.exports.dayIn = dayIn
+</wxs>
+
+<view class="page">
+  <view wx:if="{{loadingDetail}}" class="loading-bar">加载中…</view>
+
+  <view wx:if="{{!editMode}}" class="mode-row">
+    <view
+      class="mode-item {{mode == 'product' ? 'mode-item--on' : ''}}"
+      data-mode="product"
+      bindtap="onModeTap"
+    >实物商品</view>
+    <view
+      class="mode-item {{mode == 'service' ? 'mode-item--on' : ''}}"
+      data-mode="service"
+      bindtap="onModeTap"
+    >服务预约</view>
+  </view>
+
+  <!-- 步骤一：基础信息（轻量、线性） -->
+  <view class="panel">
+    <text class="label"><text class="req">*</text>{{mode == 'service' ? '服务名称' : '商品名称'}}</text>
+    <input
+      class="input"
+      value="{{name}}"
+      maxlength="40"
+      placeholder="至少2个字，例如：校园文创马克杯"
+      bindinput="onNameInput"
+    />
+  </view>
+
+  <view wx:if="{{mode == 'product'}}" class="panel">
+    <text class="label">分类</text>
+    <view class="picker-row" bindtap="onCategoryTap" hover-class="picker-row--hover">
+      <text class="picker-value">{{productCategoryOptions[categoryIndex].label}}</text>
+      <text class="picker-chev">›</text>
+    </view>
+    <text class="hint">可先选大类，后续再支持自定义。</text>
+  </view>
+
+  <view wx:if="{{mode == 'service'}}" class="panel">
+    <text class="label">分类</text>
+    <view class="picker-row picker-row--locked">
+      <text class="picker-value">预约</text>
+    </view>
+    <text class="hint">服务预约类目固定为「预约」。</text>
+  </view>
+
+  <view class="panel">
+    <text class="label">一句话介绍（选填）</text>
+    <input
+      class="input"
+      value="{{subtitle}}"
+      maxlength="60"
+      placeholder="选填，默认与名称相同"
+      bindinput="onSubtitleInput"
+    />
+  </view>
+
+  <view class="panel">
+    <text class="label"><text class="req">*</text>{{mode == 'service' ? '服务展示图' : '商品图'}}（最多9张）</text>
+    <text class="hint">清晰实拍更受欢迎；第一张会作为列表封面。</text>
+    <view class="img-grid">
+      <view class="img-cell" wx:for="{{images}}" wx:for-index="idx" wx:key="idx">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="img-del" data-index="{{idx}}" catchtap="onRemoveImage">×</view>
+      </view>
+      <view
+        wx:if="{{images.length < 9}}"
+        class="img-add"
+        bindtap="onChooseImages"
+      >+</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="label"><text class="req">*</text>价格（元）</text>
+    <input
+      class="input"
+      type="digit"
+      value="{{priceYuan}}"
+      placeholder="例如 9.9"
+      bindinput="onPriceInput"
+    />
+    <view wx:if="{{mode == 'service'}}" class="row-2" style="margin-top: 16rpx;">
+      <view class="col">
+        <text class="label">计价单位</text>
+        <input
+          class="input"
+          value="{{priceUnit}}"
+          maxlength="4"
+          placeholder="次"
+          bindinput="onPriceUnitInput"
+        />
+      </view>
+      <view class="col">
+        <text class="label">时长（分钟）</text>
+        <input
+          class="input"
+          type="number"
+          value="{{duration}}"
+          bindinput="onDurationInput"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 实物：库存 + 温和入口 -->
+  <view wx:if="{{mode == 'product'}}" class="panel">
+    <view class="row-2">
+      <view class="col">
+        <text class="label">{{skuEnabled ? '总库存（自动）' : '库存'}}</text>
+        <input
+          wx:if="{{!skuEnabled}}"
+          class="input"
+          type="number"
+          value="{{stock}}"
+          bindinput="onStockInput"
+        />
+        <view wx:else class="input input--readonly">
+          共 {{computedTotalStockText || 0}} 件
+        </view>
+      </view>
+      <view class="col">
+        <text class="label">自提点</text>
+        <input
+          class="input"
+          value="{{pickupPoint}}"
+          maxlength="40"
+          placeholder="到店自提"
+          bindinput="onPickupInput"
+        />
+      </view>
+    </view>
+    <view wx:if="{{skuEnabled && computedTotalStockText}}" class="stock-auto-hint">
+      总库存：系统将自动为您累加所有型号的库存（当前共 {{computedTotalStockText}} 件）
+    </view>
+    <view class="gentle-link-row">
+      <text class="gentle-link" bindtap="openSpecSheet">有多种规格或套餐？点此设置</text>
+    </view>
+    <view wx:if="{{skuEnabled && skuRows.length}}" class="spec-done-tag">
+      已设置 {{skuRows.length}} 种型号，点击上方可修改
+    </view>
+    <text class="hint scene-hint">适合有多种颜色、尺码、配置或套餐的商品。例如：手机壳选颜色/型号，手作饰品选款式，摄影选套餐与时长。</text>
+  </view>
+
+  <view wx:if="{{mode == 'service'}}" class="panel">
+    <text class="label">服务者简介</text>
+    <input
+      class="input"
+      value="{{providerIntro}}"
+      maxlength="80"
+      placeholder="选填"
+      bindinput="onProviderIntroInput"
+    />
+  </view>
+
+  <view wx:if="{{mode == 'service'}}" class="panel">
+    <text class="label"><text class="req">*</text>可预约星期</text>
+    <text class="hint">买家预约时，只会在你勾选的星期里出现可约日期。</text>
+    <view class="week-row">
+      <view
+        wx:for="{{weekDayOptions}}"
+        wx:key="v"
+        class="week-chip {{sched.dayIn(selectedWeekDays, item.v) ? 'week-chip--on' : ''}}"
+        data-v="{{item.v}}"
+        bindtap="onWeekDayTap"
+      >{{item.label}}</view>
+    </view>
+
+    <text class="label"><text class="req">*</text>可预约时段</text>
+    <text class="hint">请用 24 小时制，如 09:00（与买家端展示一致）。</text>
+    <view class="slot-edit" wx:for="{{slotRows}}" wx:for-index="slotIdx" wx:key="slotIdx">
+      <view class="slot-edit-row">
+        <input
+          class="input input--time"
+          value="{{item.start}}"
+          placeholder="09:00"
+          data-index="{{slotIdx}}"
+          data-field="start"
+          bindinput="onSlotFieldInput"
+        />
+        <text class="slot-sep">~</text>
+        <input
+          class="input input--time"
+          value="{{item.end}}"
+          placeholder="12:00"
+          data-index="{{slotIdx}}"
+          data-field="end"
+          bindinput="onSlotFieldInput"
+        />
+        <input
+          class="input input--cap"
+          value="{{item.maxBookings}}"
+          placeholder="人数"
+          type="number"
+          data-index="{{slotIdx}}"
+          data-field="maxBookings"
+          bindinput="onSlotFieldInput"
+        />
+        <text wx:if="{{slotRows.length > 1}}" class="slot-remove" data-index="{{slotIdx}}" catchtap="onRemoveSlot">删除</text>
+      </view>
+    </view>
+    <button class="btn-add-slot" size="mini" bindtap="onAddSlot">添加时段</button>
+  </view>
+
+  <view class="panel">
+    <text class="label">详情描述</text>
+    <textarea
+      class="textarea"
+      value="{{description}}"
+      maxlength="2000"
+      placeholder="选填，写写材质、尺寸、使用场景，同学更爱下单～"
+      bindinput="onDescInput"
+    />
+  </view>
+
+  <view class="publish-hint">
+    <text wx:if="{{mode == 'product' && skuEnabled}}">发布前请确认各型号价格与库存；总库存已自动汇总。</text>
+    <text wx:elif="{{mode == 'product'}}">填写完整后点下方发布即可上架。</text>
+    <text wx:else>填写完整后点下方发布即可上架。</text>
+  </view>
+
+  <button
+    class="btn-submit"
+    loading="{{submitting}}"
+    disabled="{{submitting || loadingDetail}}"
+    bindtap="onSubmit"
+  >{{editMode ? '保存' : '发布'}}</button>
+
+  <!-- 分类：底部选择面板（实物 8 类，不含预约 + 取消） -->
+  <view
+    wx:if="{{categorySheetVisible && mode == 'product'}}"
+    class="category-sheet-mask"
+    bindtap="onCategorySheetClose"
+    catchtouchmove="onCategorySheetPanelCatch"
+  >
+    <view class="category-sheet" catchtap="onCategorySheetPanelCatch">
+      <view class="category-sheet-list">
+        <view
+          wx:for="{{productCategoryOptions}}"
+          wx:for-index="idx"
+          wx:key="id"
+          class="category-sheet-item"
+          data-index="{{idx}}"
+          bindtap="onCategorySheetPick"
+          hover-class="category-sheet-item--hover"
+        >
+          <text class="category-sheet-item-text">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="category-sheet-gap"></view>
+      <view class="category-sheet-cancel" bindtap="onCategorySheetClose" hover-class="category-sheet-item--hover">取消</view>
+    </view>
+  </view>
+
+  <!-- 全屏：规格/套餐设置（渐进披露） -->
+  <view wx:if="{{specSheetVisible}}" class="spec-sheet">
+    <view class="spec-sheet-top">
+      <text class="spec-sheet-back" bindtap="closeSpecSheet">‹ 返回</text>
+      <text class="spec-sheet-title">设置商品选项</text>
+      <view class="spec-sheet-placeholder"></view>
+    </view>
+    <scroll-view scroll-y class="spec-sheet-scroll" enhanced show-scrollbar="{{false}}">
+      <text class="spec-sheet-lead">请告诉我们买家下单时可以选什么（如颜色、尺寸、套餐）。校园常见：手机壳颜色、手作款式、摄影套餐等。</text>
+
+      <view class="spec-card">
+        <text class="spec-card-title">① 您的商品有不同选项吗？</text>
+        <view
+          class="spec-radio-row {{specChoice === 'none' ? 'spec-radio-row--on' : ''}}"
+          data-choice="none"
+          bindtap="onPickSpecChoice"
+        >
+          <view class="spec-radio-dot {{specChoice === 'none' ? 'spec-radio-dot--on' : ''}}" />
+          <text class="spec-radio-text">没有，只有一种标准款</text>
+        </view>
+        <view
+          class="spec-radio-row {{specChoice === 'multi' ? 'spec-radio-row--on' : ''}}"
+          data-choice="multi"
+          bindtap="onPickSpecChoice"
+        >
+          <view class="spec-radio-dot {{specChoice === 'multi' ? 'spec-radio-dot--on' : ''}}" />
+          <text class="spec-radio-text">有，需要让买家选择（例如不同颜色、尺寸、服务套餐）</text>
+        </view>
+      </view>
+
+      <block wx:if="{{specChoice === 'multi'}}">
+        <view class="spec-card">
+          <text class="spec-card-title">② 管理我的常用选项</text>
+          <text class="spec-card-desc">把常用的选项类型存起来，下次发商品可以直接勾选，省时间。</text>
+          <view class="template-chips" wx:if="{{specTemplates.length}}">
+            <view class="template-chip" wx:for="{{specTemplates}}" wx:key="_id">
+              <text class="template-name">{{item.name}}</text>
+              <text class="template-edit" data-id="{{item._id}}" catchtap="openSpecModal">编辑</text>
+              <text class="template-del" data-id="{{item._id}}" catchtap="deleteSpecTemplate">删除</text>
+            </view>
+          </view>
+          <text class="spec-card-desc" wx:else>还没有常用选项，可先添加「颜色」「尺寸」等。</text>
+
+          <button class="btn-add-option" size="mini" bindtap="startAddOption">+ 添加一个选项类型</button>
+
+          <view wx:if="{{showInlineAddOption}}" class="inline-add-box">
+            <text class="label">这个选项叫什么？</text>
+            <input
+              class="input"
+              value="{{templateFormName}}"
+              maxlength="20"
+              placeholder="颜色、尺寸、内存容量、服务套餐等"
+              bindinput="onTemplateNameInput"
+            />
+            <text class="label" style="margin-top:16rpx;">具体的选项有哪些？</text>
+            <textarea
+              class="textarea textarea--template"
+              value="{{templateFormValuesText}}"
+              maxlength="500"
+              placeholder="每行写一个，例如：黑色"
+              bindinput="onTemplateValuesInput"
+            />
+            <view class="inline-add-actions">
+              <button size="mini" bindtap="toggleInlineAddOption">收起</button>
+              <button size="mini" type="primary" bindtap="saveSpecTemplate">保存这个选项</button>
+            </view>
+          </view>
+        </view>
+
+        <view class="spec-card">
+          <text class="spec-card-title">③ 本商品要用哪些选项？（最多 3 种）</text>
+          <text class="spec-card-desc">勾选后，系统会帮你列出所有组合，只需填价格和库存。</text>
+          <view class="template-pick-row">
+            <view
+              wx:for="{{specTemplates}}"
+              wx:key="_id"
+              class="pick-pill {{sku.tplSelected(selectedTemplateIds, item._id) ? 'pick-pill--on' : ''}}"
+              data-id="{{item._id}}"
+              bindtap="onTemplateCheckTap"
+            >{{item.name}}</view>
+          </view>
+          <button class="btn-confirm-matrix" size="mini" bindtap="buildSkuMatrix">确认并填写各型号详情</button>
+        </view>
+
+        <view class="spec-card" wx:if="{{skuRows.length}}">
+          <block wx:if="{{skuSpecOrder.length === 1}}">
+            <text class="spec-card-title">请为每个「{{skuSpecOrder[0]}}」填写信息</text>
+            <text class="spec-card-desc">价格不填则使用你在上一页填的统一价格；库存请按实际填写。</text>
+            <view class="sku-card {{skuRowErrors[skuIdx] ? 'sku-card--warn' : ''}}" wx:for="{{skuRows}}" wx:key="index" wx:for-index="skuIdx">
+              <text class="sku-card-title">{{item.specs[0].specValue}}</text>
+              <view class="sku-card-row">
+                <text class="sku-card-label">价格（元）</text>
+                <input
+                  class="input sku-card-input"
+                  type="digit"
+                  placeholder="不填则用基础价"
+                  value="{{item.priceYuan}}"
+                  data-index="{{skuIdx}}"
+                  bindinput="onSkuRowPriceInput"
+                />
+              </view>
+              <view class="sku-card-row">
+                <text class="sku-card-label">库存（件）</text>
+                <input
+                  class="input sku-card-input"
+                  type="number"
+                  value="{{item.stock}}"
+                  data-index="{{skuIdx}}"
+                  bindinput="onSkuRowStockInput"
+                />
+              </view>
+            </view>
+          </block>
+          <block wx:else>
+            <text class="spec-card-title">请为每种组合填写信息</text>
+            <text class="spec-card-desc">以下是根据你设置的选项自动生成的全部型号，请分别填写。价格不填则沿用基础价。</text>
+            <view class="sku-table-wrap">
+              <view class="sku-tr sku-tr--hd">
+                <text class="sku-cell sku-cell--spec">型号</text>
+                <text class="sku-cell">单价(元)</text>
+                <text class="sku-cell">库存</text>
+                <text class="sku-cell sku-cell--code">备注</text>
+              </view>
+              <view class="sku-tr {{skuRowErrors[skuIdx] ? 'sku-tr--warn' : ''}}" wx:for="{{skuRows}}" wx:key="index" wx:for-index="skuIdx">
+                <view class="sku-cell sku-cell--spec">
+                  <text wx:for="{{item.specs}}" wx:for-item="sp" wx:key="specName" class="sku-spec-line">{{sp.specName}}:{{sp.specValue}}</text>
+                </view>
+                <input
+                  class="sku-cell sku-input"
+                  type="digit"
+                  placeholder="基础价"
+                  value="{{item.priceYuan}}"
+                  data-index="{{skuIdx}}"
+                  bindinput="onSkuRowPriceInput"
+                />
+                <input
+                  class="sku-cell sku-input"
+                  type="number"
+                  value="{{item.stock}}"
+                  data-index="{{skuIdx}}"
+                  bindinput="onSkuRowStockInput"
+                />
+                <input
+                  class="sku-cell sku-input sku-cell--code"
+                  value="{{item.code}}"
+                  placeholder="选填"
+                  data-index="{{skuIdx}}"
+                  bindinput="onSkuRowCodeInput"
+                />
+              </view>
+            </view>
+          </block>
+          <view class="total-stock-bar">
+            <text class="total-stock-text">总库存将自动计算：共 {{computedTotalStockText || 0}} 件</text>
+          </view>
+        </view>
+      </block>
+
+      <view class="spec-sheet-footer-space"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 编辑常用选项（小弹窗，叠在引导层之上） -->
+  <view wx:if="{{specModalVisible}}" class="spec-mask spec-mask--high" catchtap="closeSpecModal">
+    <view class="spec-dialog" catchtap="noop">
+      <text class="spec-dialog-title">{{templateFormId ? '编辑常用选项' : '添加常用选项'}}</text>
+      <text class="label">选项名称</text>
+      <input
+        class="input"
+        value="{{templateFormName}}"
+        maxlength="20"
+        placeholder="颜色、尺寸、套餐名…"
+        bindinput="onTemplateNameInput"
+      />
+      <text class="label" style="margin-top:16rpx;">可选项（每行一个）</text>
+      <textarea
+        class="textarea textarea--template"
+        value="{{templateFormValuesText}}"
+        maxlength="500"
+        placeholder="每行一个，例如：黑色"
+        bindinput="onTemplateValuesInput"
+      />
+      <view class="spec-dialog-actions">
+        <button size="mini" bindtap="closeSpecModal">取消</button>
+        <button size="mini" type="primary" bindtap="saveSpecTemplate">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <merchant-tab-bar active="product" merchant-id="{{merchantId}}" message-badge="{{merchantMessageBadge}}" />
+</view>

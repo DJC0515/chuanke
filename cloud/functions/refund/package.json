@@ -1,0 +1,9 @@
+{
+  "name": "refund",
+  "version": "1.0.0",
+  "description": "退款服务云函数 - 企业级标准实现",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

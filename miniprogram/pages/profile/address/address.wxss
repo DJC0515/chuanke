@@ -1,0 +1,40 @@
+.page { padding: 24rpx; }
+.tip-card { background:#fff8e8; border:1rpx solid #f2dfb6; border-radius:12rpx; padding:16rpx 18rpx; margin-bottom:16rpx; }
+.tip-title { display:block; color:#8a5a00; font-size:24rpx; font-weight:600; }
+.tip-text { display:block; margin-top:6rpx; color:#7a5c22; font-size:22rpx; line-height:1.6; }
+.card { background:#fff; border-radius:12rpx; padding:20rpx; margin-top:16rpx; }
+.row { display:flex; align-items:center; gap:10rpx; }
+.name { font-size:30rpx; font-weight:600; color:#333; }
+.phone { font-size:24rpx; color:#666; }
+.default { font-size:20rpx; color:#fff; background:#4a90e2; padding:2rpx 10rpx; border-radius:999rpx; }
+.detail { display:block; margin-top:10rpx; color:#444; font-size:24rpx; line-height:1.6; }
+.actions { margin-top:10rpx; display:flex; gap:16rpx; }
+.link { color:#4a90e2; font-size:24rpx; }
+.mask { position:fixed; inset:0; background:rgba(0,0,0,0.35); display:flex; justify-content:center; align-items:center; z-index:999; }
+.form-card { width:640rpx; background:#fff; border-radius:16rpx; padding:24rpx; box-sizing:border-box; }
+.title { display:block; font-size:30rpx; font-weight:600; margin-bottom:14rpx; }
+.input {
+  background: #f7f7f7;
+  border-radius: 10rpx;
+  padding: 14rpx;
+  margin-top: 10rpx;
+  min-height: 76rpx;
+  line-height: 48rpx;
+  font-size: 30rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+.textarea {
+  background: #f7f7f7;
+  border-radius: 10rpx;
+  padding: 14rpx;
+  min-height: 150rpx;
+  line-height: 1.6;
+  margin-top: 10rpx;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  color: #333;
+}
+.checkbox-line { margin-top:12rpx; display:flex; align-items:center; gap:8rpx; color:#666; font-size:24rpx; }
+.btn-row { margin-top:16rpx; display:flex; justify-content:flex-end; gap:12rpx; }

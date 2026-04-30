@@ -1,0 +1,104 @@
+{
+  "pages": [
+    "pages/auth/login/login",
+    "pages/index/index",
+    "pages/search/search",
+    "pages/product/list/list",
+    "pages/shop/detail/detail",
+    "pages/shop/browse/browse",
+    "pages/shop/hall/hall",
+    "pages/news/list/list",
+    "pages/message/index/index",
+    "pages/message/chat/chat",
+    "pages/product/detail/detail",
+    "pages/review/submit/submit",
+    "pages/service/list/list",
+    "pages/service/detail/detail",
+    "pages/service/reviews/reviews",
+    "pages/booking/confirm/confirm",
+    "pages/booking/list/list",
+    "pages/booking/detail/detail",
+    "pages/merchant/dashboard/dashboard",
+    "pages/merchant/buyer-messages/buyer-messages",
+    "pages/merchant/products/products",
+    "pages/merchant/goods-edit/goods-edit",
+    "pages/merchant/guide/guide",
+    "pages/merchant/mine/mine",
+    "pages/merchant/booking/booking",
+    "pages/merchant/booking-detail/detail",
+    "pages/merchant/order/order",
+    "pages/merchant/order-detail/detail",
+    "pages/merchant/refund/detail/detail",
+    "pages/merchant/pickup-verify/pickup-verify",
+    "pages/merchant/settings/settings",
+    "pages/merchant/finance/finance",
+    "pages/merchant/shop-settings/shop-settings",
+    "pages/order/confirm/confirm",
+    "pages/payment/result/result",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/merchant/reviews/reviews",
+    "pages/merchant/verify-order/verify-order",
+    "pages/admin/dashboard/dashboard",
+    "pages/profile/favorites/favorites",
+    "pages/profile/follows/follows",
+    "pages/profile/address/address",
+    "pages/support/contact/contact",
+    "pages/admin/notice/notice",
+    "pages/admin/banners/banners",
+    "pages/admin/shop-open/shop-open",
+    "pages/admin/withdrawals/withdrawals",
+    "pages/admin/pay-config/pay-config",
+    "pages/admin/contact/contact",
+    "pages/admin/reviews/reviews",
+    "pages/admin/refund/list/list",
+    "pages/admin/refund/detail/detail",
+    "pages/profile/index/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "环院创客帮",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "goods-card": "/components/goods-card/goods-card",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/product/list/list",
+        "text": "商城",
+        "iconPath": "images/tabbar/mall.png",
+        "selectedIconPath": "images/tabbar/mall-active.png"
+      },
+      {
+        "pagePath": "pages/message/index/index",
+        "text": "消息",
+        "iconPath": "images/tabbar/message.png",
+        "selectedIconPath": "images/tabbar/message-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index/index",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine-active.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+<view class="page">
+  <!-- 扫码录入区（主要操作） -->
+  <view class="scan-hero">
+    <view class="scan-hero-icon">
+      <image class="scan-icon-img" src="/assets/merchant-order/actions/verify.png" mode="aspectFit" wx:if="{{false}}" />
+      <text class="scan-icon-text">📷</text>
+    </view>
+    <text class="scan-hero-title">扫码核销</text>
+    <text class="scan-hero-desc">扫描用户出示的核销二维码，自动识别6位核销码</text>
+    <button class="scan-hero-btn" loading="{{scanning}}" disabled="{{scanning || verifying}}" bindtap="onScanPickupCodeTap">
+      扫码录入核销码
+    </button>
+    <view wx:if="{{scanResultText}}" class="scan-result">
+      <text class="scan-result-label">扫码结果：</text>
+      <text class="scan-result-code">{{scanResultText}}</text>
+    </view>
+  </view>
+
+  <!-- 手动输入区（次要操作） -->
+  <view class="panel manual-panel">
+    <view class="manual-header">
+      <view class="manual-dot"></view>
+      <text class="manual-title">或手动输入</text>
+    </view>
+    <view class="input-row">
+      <text class="input-label">商户ID</text>
+      <input class="input-field" value="{{merchantId}}" bindinput="onMerchantIdInput" bindconfirm="onManualSearch" confirm-type="search" placeholder="请输入商户ID" />
+    </view>
+    <view class="input-row">
+      <text class="input-label">核销码</text>
+      <input class="input-field" type="number" maxlength="6" value="{{pickupCode}}" bindinput="onPickupCodeInput" bindconfirm="onManualSearch" confirm-type="search" placeholder="6位数字" />
+    </view>
+    <view class="scan-tip">手输/粘贴自动保留前6位数字，建议优先扫码</view>
+    <button class="btn-query" loading="{{querying}}" disabled="{{querying || verifying}}" bindtap="onQueryTap">查询核销订单</button>
+    <view wx:if="{{queryAttempted}}" class="query-msg">{{queryMessage}}</view>
+  </view>
+
+  <!-- 查询结果 -->
+  <view wx:if="{{currentOrder}}" class="panel result-panel">
+    <text class="title">订单信息</text>
+    <view class="row">
+      <text class="row-label">订单号</text>
+      <view class="order-no-wrap">
+        <text class="row-value">{{currentOrder.orderNo}}</text>
+        <button size="mini" class="btn-copy" plain="true" bindtap="onCopyOrderNoTap">复制</button>
+      </view>
+    </view>
+    <view class="row"><text class="row-label">状态</text><text class="row-value {{currentOrder.statusClass}}">{{currentOrder.statusText || currentOrder.status}}</text></view>
+    <view class="row"><text class="row-label">金额</text><text class="row-value">¥{{currentOrder.totalText}}</text></view>
+    <view class="row"><text class="row-label">买家</text><text class="row-value">{{currentOrder.buyerMasked}}</text></view>
+    <view class="row"><text class="row-label">商品</text><text class="row-value">{{currentOrder.itemName}}</text></view>
+    <button wx:if="{{currentOrder.status==='pending_pickup'}}" class="btn-verify" loading="{{verifying}}" disabled="{{verifying}}" bindtap="onVerifyTap">确认核销</button>
+    <view wx:else class="verify-tip">当前订单状态不可核销</view>
+  </view>
+
+  <van-dialog
+    show="{{verifyDialogVisible}}"
+    title="确认核销"
+    message="{{verifyDialogMessage}}"
+    show-cancel-button
+    confirm-button-text="确认核销"
+    cancel-button-text="取消"
+    bind:confirm="onVerifyDialogConfirm"
+    bind:cancel="onVerifyDialogCancel"
+    bind:close="onVerifyDialogClose"
+  />
+</view>

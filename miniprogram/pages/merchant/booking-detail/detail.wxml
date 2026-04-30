@@ -1,0 +1,71 @@
+<view class="page" wx:if="{{detail}}">
+  <view class="card">
+    <text class="title">基础信息</text>
+    <view class="row">
+      <text class="label">预约编号</text>
+      <view class="value code-value">
+        <text class="strong">{{detail.bookingNo}}</text>
+        <button size="mini" plain="true" bindtap="onCopyBookingNoTap">复制编号</button>
+      </view>
+    </view>
+    <view class="row"><text class="label">当前状态</text><text class="value status {{detail.statusClass}}">{{detail.statusText}}</text></view>
+    <view class="row"><text class="label">买家标识</text><text class="value">{{detail.buyerMasked}}</text></view>
+  </view>
+
+  <view class="card">
+    <text class="title">预约信息</text>
+    <view class="row"><text class="label">服务名称</text><text class="value">{{detail.serviceName}}</text></view>
+    <view class="row"><text class="label">预约时间</text><text class="value">{{detail.bookingDate}} {{detail.bookingSlotText}}</text></view>
+    <view class="row"><text class="label">金额</text><text class="value">¥{{detail.priceText}}</text></view>
+    <view class="row"><text class="label">支付方式</text><text class="value">{{detail.paymentMethodText}}</text></view>
+    <view class="row"><text class="label">支付状态</text><text class="value">{{detail.paymentStatusText}}</text></view>
+    <view class="row"><text class="label">备注</text><text class="value">{{detail.remark || '无'}}</text></view>
+  </view>
+
+  <view class="card card--actions">
+    <text class="title">商户操作</text>
+    <view class="action-btns">
+      <button wx:if="{{detail.canConfirm}}" class="btn-confirm" loading="{{actionSubmitting}}" disabled="{{actionSubmitting}}" bindtap="onConfirmTap">确认预约</button>
+      <button wx:if="{{detail.canReject}}" class="btn-reject" loading="{{actionSubmitting}}" disabled="{{actionSubmitting}}" bindtap="onRejectTap">拒绝预约</button>
+      <button wx:if="{{detail.canComplete}}" class="btn-confirm" loading="{{actionSubmitting}}" disabled="{{actionSubmitting}}" bindtap="onCompleteTap">通知买家确认完成</button>
+    </view>
+    <text wx:if="{{detail.rejectReason}}" class="reject-reason">拒绝原因：{{detail.rejectReason}}</text>
+  </view>
+
+  <view class="card card--actions" wx:if="{{detail.canMerchantRefund || detail.paymentStatus==='refund_processing'}}">
+    <text class="title">退款操作</text>
+    <button wx:if="{{detail.canMerchantRefund}}" type="warn" loading="{{refunding}}" disabled="{{refunding}}" bindtap="onRefundTap">发起退款</button>
+    <view wx:if="{{detail.paymentStatus==='refund_processing'}}" class="muted-tip">退款已发起，处理完成后支付状态将自动更新</view>
+  </view>
+
+  <view class="card">
+    <text class="title">状态与记录</text>
+    <view class="row"><text class="label">创建时间</text><text class="value">{{detail.createTime || '-'}}</text></view>
+    <view class="row"><text class="label">更新时间</text><text class="value">{{detail.updateTime || '-'}}</text></view>
+    <view class="row" wx:if="{{detail.merchantConfirmTime}}"><text class="label">确认时间</text><text class="value">{{detail.merchantConfirmTime}}</text></view>
+    <view class="row" wx:if="{{detail.completeTime}}"><text class="label">完成时间</text><text class="value">{{detail.completeTime}}</text></view>
+    <view class="row" wx:if="{{detail.cancelTime}}"><text class="label">取消时间</text><text class="value">{{detail.cancelTime}}</text></view>
+    <view class="row" wx:if="{{detail.refundTime}}"><text class="label">退款时间</text><text class="value">{{detail.refundTime}}</text></view>
+    <view class="line" wx:if="{{detail.cancelReason}}">取消原因：{{detail.cancelReason}}</view>
+    <view class="line" wx:if="{{detail.refundReason}}">退款原因：{{detail.refundReason}}</view>
+  </view>
+
+  <view class="card">
+    <text class="title">操作日志</text>
+    <view wx:if="{{detail.operationLogs && detail.operationLogs.length>0}}">
+      <view class="log-item" wx:for="{{detail.operationLogs}}" wx:key="time">
+        <view class="log-main">{{item.action}}（{{item.operator}}）</view>
+        <view class="log-note">{{item.note || '无备注'}}</view>
+        <view class="log-time">{{item.time}}</view>
+      </view>
+    </view>
+    <view wx:else class="empty">暂无日志</view>
+  </view>
+</view>
+
+<view wx:elif="{{loadFailed}}" class="page fail-wrap">
+  <empty-state text="预约详情加载失败，请重试" />
+  <button size="mini" loading="{{loadingDetail}}" disabled="{{loadingDetail}}" bindtap="onRetryTap">重新加载</button>
+</view>
+
+<view wx:else class="page loading-text">加载中...</view>

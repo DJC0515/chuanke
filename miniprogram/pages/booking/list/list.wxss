@@ -1,0 +1,153 @@
+.page {
+  padding: 24rpx;
+  background: #f6f8fc;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.search {
+  margin-bottom: 12rpx;
+  background: #ffffff;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.list-van-search {
+  padding: 0 !important;
+}
+
+.search-action {
+  padding: 0 8rpx 0 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4a90e2;
+  line-height: 64rpx;
+}
+
+.search-action--disabled {
+  color: #b3c9f0;
+}
+
+.search__meta {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32rpx;
+}
+
+.search__summary {
+  color: #999;
+  font-size: 22rpx;
+}
+
+.search__clear {
+  color: #4a90e2;
+  font-size: 22rpx;
+}
+
+.tabs {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  display: inline-block;
+  margin-right: 14rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #f0f0f0;
+  color: #666666;
+  font-size: 24rpx;
+}
+
+.tab--active {
+  background: #4a90e2;
+  color: #ffffff;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 56, 88, 0.08);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.row + .row {
+  margin-top: 2rpx;
+}
+
+.line {
+  margin-top: 10rpx;
+  color: #666666;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.booking-no {
+  color: #333333;
+  font-weight: 600;
+  font-size: 26rpx;
+}
+.booking-no-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.status {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid transparent;
+}
+.status-default { color: #4a90e2; background: #edf4ff; border-color: #cfe2ff; }
+.status-unpaid { color: #d48806; background: #fff7e8; border-color: #ffd591; }
+.status-pending { color: #4a90e2; background: #edf4ff; border-color: #cfe2ff; }
+.status-confirmed { color: #08979c; background: #e6fffb; border-color: #87e8de; }
+.status-completed { color: #389e0d; background: #f6ffed; border-color: #b7eb8f; }
+.status-cancelled { color: #8c8c8c; background: #fafafa; border-color: #d9d9d9; }
+.status-refunded { color: #722ed1; background: #f9f0ff; border-color: #d3adf7; }
+
+.price {
+  margin-top: 12rpx;
+  color: #4a90e2;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.pay {
+  margin-top: 12rpx;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.action-row {
+  margin-top: 14rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #eef2f7;
+}
+
+.action-tip {
+  color: #999999;
+  font-size: 22rpx;
+}
+
+.load-text,
+.loading-text {
+  text-align: center;
+  color: #999999;
+  font-size: 24rpx;
+  padding: 20rpx 0 30rpx;
+}
+
+.fail-wrap {
+  text-align: center;
+}

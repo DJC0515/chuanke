@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "订单管理",
+  "navigationBarBackgroundColor": "#4C662B",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F9FAEF",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "merchant-tab-bar": "/components/merchant-tab-bar/merchant-tab-bar",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-image": "@vant/weapp/image/index"
+  }
+}

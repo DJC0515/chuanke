@@ -1,0 +1,25 @@
+【云开发数据库】IM 相关索引与安全规则提示（部署前在控制台核对）
+
+一、建议索引（集合 conversations / messages）
+1. messages：conversationId + createTime（升序/降序按查询需要）
+2. conversations：buyerOpenid + updateTime（降序）
+3. conversations：merchantOpenid + updateTime（降序）
+4. conversations：merchantId + updateTime（降序）（listMerchantConversations、getMerchantUnreadTotal 的 match(merchantId) 可走该复合索引前缀）
+5. 使用 listMessages 的 mode=older / mode=newer 时，需 conversationId + createTime 复合索引
+6. getMerchantUnreadTotal：云函数内 aggregate $match(merchantId) + $sum(unreadMerchant)，权限为 canOpenidManageMerchant（与 listMerchantConversations 一致）
+
+二、安全规则（示例思路，按环境调整）
+- messages：read 仅当 doc.senderOpenid == auth.openid || doc.receiverOpenid == auth.openid；write 建议 false（仅云函数写）
+  （若客户端使用 db.collection('messages').where({ conversationId }).watch，须保证上述 read 规则对当前用户成立，否则可能报错。聊天页默认已改为轮询拉新，可不依赖 watch。）
+- conversations：read 仅当 auth.openid 在 participants 或等于 buyerOpenid / merchantOpenid，或结合业务用云函数收口
+- 具体 JSON 以微信云开发「数据库 > 权限设置」为准
+
+三、conversations.lastMessage
+- 新建会话勿写入 lastMessage: null；历史数据若存在 null，发消息时已用 command.set 整体替换 lastMessage，避免「Cannot create field 'createTime' in element {lastMessage: null}」
+
+四、云存储
+- 聊天图片路径前缀 im/ ，需在存储权限中允许小程序端 uploadFile（或仅云函数上传则改由云函数传图）
+
+五、merchantAccess.js
+- 源文件：cloud/functions/common/merchantAccess.js
+- 修改后运行：node scripts/sync-merchant-access.js ，再分别上传各云函数

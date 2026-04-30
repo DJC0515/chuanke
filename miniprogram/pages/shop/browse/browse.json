@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "店铺商品",
+  "backgroundColor": "#f5f6f8",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index"
+  }
+}

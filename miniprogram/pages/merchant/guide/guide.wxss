@@ -1,0 +1,50 @@
+.page {
+  height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(7, 193, 96, 0.06);
+}
+
+.h1 {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2329;
+  margin-bottom: 16rpx;
+}
+
+.h2 {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #07c160;
+  margin-bottom: 12rpx;
+}
+
+.p,
+.li {
+  display: block;
+  font-size: 26rpx;
+  color: #3d4a5c;
+  line-height: 1.65;
+  margin-bottom: 12rpx;
+}
+
+.em {
+  color: #07c160;
+  font-weight: 600;
+}
+
+.foot {
+  text-align: center;
+  font-size: 22rpx;
+  color: #bbb;
+  padding: 32rpx 0 48rpx;
+}

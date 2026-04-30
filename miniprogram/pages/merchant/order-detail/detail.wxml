@@ -1,0 +1,112 @@
+<view class="page" wx:if="{{detail}}">
+  <view class="card">
+    <text class="title">基础信息</text>
+    <view class="row"><text class="label">订单编号</text><text class="value strong">{{detail.orderNo}}</text></view>
+    <view class="row"><text class="label">当前状态</text><text class="value status {{detail.statusClass}}">{{detail.statusText}}</text></view>
+    <view class="row"><text class="label">买家标识</text><text class="value">{{detail.buyerMasked}}</text></view>
+  </view>
+
+  <view class="card">
+    <text class="title">订单信息</text>
+    <view class="row"><text class="label">商品名称</text><text class="value">{{detail.itemName}}</text></view>
+    <view class="row">
+      <text class="label">核销码</text>
+      <view class="value code-value">
+        <text>{{detail.pickupCode || '-'}}</text>
+        <button wx:if="{{detail.pickupCode}}" size="mini" plain="true" bindtap="onCopyPickupCodeTap">复制</button>
+      </view>
+    </view>
+    <view class="row"><text class="label">金额</text><text class="value">¥{{detail.totalText}}</text></view>
+    <view class="row"><text class="label">配送费</text><text class="value">¥{{detail.deliveryFeeText}}</text></view>
+    <view class="row"><text class="label">支付方式</text><text class="value">{{detail.paymentMethodText}}</text></view>
+    <view class="row"><text class="label">支付状态</text><text class="value">{{detail.paymentStatusText}}</text></view>
+    <view class="row" wx:if="{{detail.refundApplyStatusText}}"><text class="label">退款申请状态</text><text class="value">{{detail.refundApplyStatusText}}</text></view>
+    <view class="row" wx:if="{{detail.refundRequestedAmountText}}"><text class="label">申请退款金额</text><text class="value">¥{{detail.refundRequestedAmountText}}</text></view>
+    <view class="row" wx:if="{{detail.refundDeductionFeeText}}"><text class="label">备货费扣除</text><text class="value">¥{{detail.refundDeductionFeeText}}</text></view>
+    <view class="row" wx:if="{{detail.refundAmountText}}"><text class="label">预计退款金额</text><text class="value">¥{{detail.refundAmountText}}</text></view>
+    <view class="row"><text class="label">自提点</text><text class="value">{{detail.pickupPoint || '-'}}</text></view>
+    <view class="row"><text class="label">备注</text><text class="value">{{detail.remark || '无'}}</text></view>
+  </view>
+
+  <!-- 商户操作提前展示，避免退款入口被压在长日志下方不易发现 -->
+  <view
+    class="card card--actions"
+    wx:if="{{detail.status==='pending_prepare' || detail.status==='pending_pickup' || detail.canMerchantRefund || detail.paymentStatus==='refund_processing'}}"
+  >
+    <text class="title">商户操作</text>
+    <button
+      wx:if="{{detail.status==='pending_prepare'}}"
+      type="primary"
+      loading="{{markingStock}}"
+      disabled="{{markingStock}}"
+      bindtap="onMarkStockReadyTap"
+    >备货完成</button>
+    <button
+      wx:if="{{detail.status==='pending_pickup'}}"
+      type="warn"
+      loading="{{navigating}}"
+      disabled="{{navigating}}"
+      bindtap="onVerifyTap"
+    >去核销</button>
+    <button
+      wx:if="{{detail.canReviewRefund}}"
+      type="primary"
+      loading="{{reviewingRefund}}"
+      disabled="{{reviewingRefund}}"
+      bindtap="onApproveRefundTap"
+    >审核通过退款</button>
+    <button
+      wx:if="{{detail.canReviewRefund}}"
+      type="default"
+      loading="{{reviewingRefund}}"
+      disabled="{{reviewingRefund}}"
+      bindtap="onRejectRefundTap"
+    >驳回退款申请</button>
+    <button
+      wx:if="{{detail.canExecuteRefund}}"
+      type="warn"
+      loading="{{executingRefund}}"
+      disabled="{{executingRefund}}"
+      bindtap="onExecuteRefundTap"
+    >执行退款</button>
+    <button wx:if="{{detail.canMerchantRefund}}" type="warn" loading="{{refunding}}" disabled="{{refunding}}" bindtap="onRefundTap">发起退款</button>
+    <view wx:if="{{detail.paymentStatus==='refund_processing'}}" class="muted-tip">退款已发起，处理完成后支付状态将自动更新</view>
+  </view>
+
+  <view class="card">
+    <text class="title">状态与记录</text>
+    <view class="row"><text class="label">创建时间</text><text class="value">{{detail.createTime || '-'}}</text></view>
+    <view class="row" wx:if="{{detail.payExpireAt}}"><text class="label">支付截止</text><text class="value">{{detail.payExpireAt}}</text></view>
+    <view class="row" wx:if="{{detail.pickupReadyTime}}"><text class="label">备货完成时间</text><text class="value">{{detail.pickupReadyTime}}</text></view>
+    <view class="row" wx:if="{{detail.pickupDeadlineAt}}"><text class="label">最晚自提时间</text><text class="value">{{detail.pickupDeadlineAt}}</text></view>
+    <view class="row"><text class="label">更新时间</text><text class="value">{{detail.updateTime || '-'}}</text></view>
+    <view class="row" wx:if="{{detail.cancelTime}}"><text class="label">取消时间</text><text class="value">{{detail.cancelTime}}</text></view>
+    <view class="row" wx:if="{{detail.pickupOverdueAt}}"><text class="label">超时标记时间</text><text class="value">{{detail.pickupOverdueAt}}</text></view>
+    <view class="row" wx:if="{{detail.pickupTime}}"><text class="label">核销时间</text><text class="value">{{detail.pickupTime}}</text></view>
+    <view class="row" wx:if="{{detail.refundTime}}"><text class="label">退款时间</text><text class="value">{{detail.refundTime}}</text></view>
+    <view class="line" wx:if="{{detail.cancelReason}}">取消原因：{{detail.cancelReason}}</view>
+    <view class="line line--warn" wx:if="{{detail.payExpired && detail.status==='unpaid'}}">系统提示：该订单已超过支付时限，建议尽快关闭避免占用资源。</view>
+    <view class="line line--warn" wx:if="{{detail.pickupOverdue}}">系统提示：该订单已超出自提时限，请优先联系用户确认是否继续履约或申请退款。</view>
+    <view class="line line--warn" wx:if="{{detail.pickupDeadlineExpired && detail.status==='pending_pickup' && !detail.pickupOverdue}}">系统提示：该订单已超过最晚自提时间，等待定时任务补标记。</view>
+    <view class="line" wx:if="{{detail.refundReason}}">退款原因：{{detail.refundReason}}</view>
+  </view>
+
+  <view class="card">
+    <text class="title">操作日志</text>
+    <view wx:if="{{detail.operationLogs && detail.operationLogs.length>0}}">
+      <view class="log-item" wx:for="{{detail.operationLogs}}" wx:key="time">
+        <view class="log-main">{{item.action}}（{{item.operator}}）</view>
+        <view class="log-note">{{item.note || '无备注'}}</view>
+        <view class="log-time">{{item.time}}</view>
+      </view>
+    </view>
+    <view wx:else class="empty">暂无日志</view>
+  </view>
+</view>
+
+<view wx:elif="{{loadFailed}}" class="page fail-wrap">
+  <empty-state text="订单详情加载失败，请重试" />
+  <button size="mini" loading="{{loadingDetail}}" disabled="{{loadingDetail}}" bindtap="onRetryTap">重新加载</button>
+</view>
+
+<view wx:else class="page loading-text">加载中...</view>

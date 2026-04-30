@@ -1,0 +1,49 @@
+.page { padding: 24rpx; }
+.card { background:#fff; border-radius:12rpx; padding:20rpx; margin-bottom:16rpx; }
+.row { display:flex; justify-content:space-between; align-items:flex-start; padding:8rpx 0; }
+.label { color:#666; font-size:24rpx; margin-right:12rpx; }
+.value { color:#333; font-size:24rpx; text-align:right; word-break:break-all; }
+.code-value { display:flex; align-items:center; justify-content:flex-end; gap:12rpx; }
+.strong { font-weight:600; }
+.status {}
+.status-default { color:#4a90e2; }
+.status-unpaid { color:#faad14; }
+.status-prepare { color:#d46b08; }
+.status-pending { color:#4a90e2; }
+.status-completed { color:#52c41a; }
+.status-cancelled { color:#999999; }
+.status-refunded { color:#722ed1; }
+.value.status-default,
+.value.status-unpaid,
+.value.status-prepare,
+.value.status-pending,
+.value.status-completed,
+.value.status-cancelled,
+.value.status-refunded {
+  display: inline-block;
+  text-align: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid transparent;
+}
+.value.status-default { background: #edf4ff; border-color: #cfe2ff; }
+.value.status-unpaid { color:#d48806; background: #fff7e8; border-color: #ffd591; }
+.value.status-prepare { color:#d46b08; background: #fff2e8; border-color: #ffbb96; }
+.value.status-pending { background: #edf4ff; border-color: #cfe2ff; }
+.value.status-completed { color:#389e0d; background: #f6ffed; border-color: #b7eb8f; }
+.value.status-cancelled { color:#8c8c8c; background: #fafafa; border-color: #d9d9d9; }
+.value.status-refunded { background: #f9f0ff; border-color: #d3adf7; }
+.title { display:block; font-size:26rpx; font-weight:600; margin-bottom:10rpx; }
+.card--actions button { width: 100%; }
+.card--actions button + button { margin-top: 16rpx; }
+.muted-tip { color: #888; font-size: 24rpx; margin-top: 12rpx; line-height: 1.5; }
+.line--warn { color: #d46b08; background: #fff7e8; border-radius: 8rpx; padding: 8rpx 10rpx; margin-top: 8rpx; }
+.log-item { padding:10rpx 0; border-bottom:1rpx solid #f0f0f0; }
+.log-main { color:#333; font-size:24rpx; }
+.log-note { color:#666; font-size:22rpx; margin-top:4rpx; }
+.log-time { color:#999; font-size:22rpx; margin-top:4rpx; }
+.empty { color:#999; font-size:24rpx; }
+.fail-wrap { text-align: center; }
+.loading-text { text-align: center; color: #999; font-size: 24rpx; padding: 60rpx 0; }

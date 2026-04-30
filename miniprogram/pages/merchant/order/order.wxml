@@ -1,0 +1,324 @@
+<view class="page page--with-tab">
+  <!-- 顶部导航栏 -->
+  <view class="topbar">
+    <text class="topbar-title">订单管理</text>
+    <view wx:if="{{merchantId}}" class="topbar-msg" bindtap="onMessageTap">
+      <image class="topbar-msg-icon" src="/assets/merchant-order/actions/message.png" mode="aspectFit" />
+      <view wx:if="{{merchantMessageBadge > 0}}" class="msg-badge"></view>
+    </view>
+  </view>
+
+  <!-- 实物/服务切换Tab -->
+  <view class="kind-tabs-container">
+    <view class="kind-tabs">
+      <view 
+        class="kind-tab {{listKind === 'product' ? 'kind-tab--active' : ''}}"
+        data-kind="product"
+        bindtap="onKindTap"
+      >
+        <text>实物订单</text>
+      </view>
+      <view 
+        class="kind-tab {{listKind === 'service' ? 'kind-tab--active' : ''}}"
+        data-kind="service"
+        bindtap="onKindTap"
+      >
+        <text>服务预约</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 状态筛选 -->
+  <scroll-view class="status-scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="status-tabs">
+      <block wx:for="{{statusTabs}}" wx:key="value">
+        <view 
+          class="status-tab {{status === item.value ? 'status-tab--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onStatusChange"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 订单列表 -->
+  <view wx:if="{{list.length > 0}}" class="order-list">
+    <block wx:for="{{list}}" wx:key="rowKey">
+      <!-- 实物订单卡片 -->
+      <view class="order-card" wx:if="{{item.rowKind === 'product'}}">
+        <!-- 订单头部 -->
+        <view class="card-header">
+          <text class="order-no">#{{item.orderNo}}</text>
+          <view class="order-time" wx:if="{{item.timeAgoText}}">
+            <image class="time-icon" src="/assets/merchant-order/actions/time.png" mode="aspectFit" />
+            <text>{{item.timeAgoText}}</text>
+          </view>
+        </view>
+
+        <!-- 用户信息 -->
+        <view class="buyer-info">
+          <view class="avatar-placeholder" wx:if="{{!item.buyerAvatarUrl}}"></view>
+          <van-image
+            wx:else
+            round
+            width="64rpx"
+            height="64rpx"
+            src="{{item.buyerAvatarUrl}}"
+          />
+          <text class="buyer-name">{{item.buyerName || '买家'}}</text>
+        </view>
+
+        <!-- 商品信息 -->
+        <view class="goods-info">
+          <image 
+            wx:if="{{item.itemCover}}"
+            class="goods-image" 
+            src="{{item.itemCover}}" 
+            mode="aspectFill"
+          />
+          <view wx:else class="goods-image-placeholder"></view>
+          <view class="goods-detail">
+            <text class="goods-title">{{item.itemTitle}}</text>
+            <text class="goods-quantity">×{{item.quantity || 1}}</text>
+            <text class="goods-price">¥{{item.totalText}}</text>
+          </view>
+        </view>
+
+        <!-- 标签区域 -->
+        <view class="tags-row">
+          <view class="tag-group">
+            <view class="tag tag--pickup">
+              <text>自提</text>
+            </view>
+            <view class="tag tag--status tag--status-{{item.status}}">
+              <text>{{item.statusText}}</text>
+            </view>
+            <view wx:if="{{item.refundTagText}}" class="tag tag--refund">
+              <text>{{item.refundTagText}}</text>
+            </view>
+          </view>
+          <view 
+            wx:if="{{item.pickupCode}}"
+            class="copy-btn {{copiedOrderId===item._id ? 'copy-btn--copied' : ''}}"
+            data-code="{{item.pickupCode}}"
+            data-id="{{item._id}}"
+            bindtap="onCopyPickupCodeTap"
+          >
+            <image class="copy-icon" src="/assets/merchant-order/actions/copy.png" mode="aspectFit" />
+            <text>{{copiedOrderId===item._id ? '已复制' : '复制核销码'}}</text>
+          </view>
+        </view>
+        
+        <!-- 退款原因显示（审核中时） -->
+        <view wx:if="{{item.isRefundReviewing && item.refundReason}}" class="refund-reason-card">
+          <view class="refund-reason-header">
+            <text class="refund-reason-title">退款原因</text>
+          </view>
+          <text class="refund-reason-content">{{item.refundReason}}</text>
+          <view class="refund-reason-actions">
+            <button 
+              class="refund-reply-btn"
+              size="mini"
+              data-id="{{item._id}}"
+              data-merchant-id="{{merchantId}}"
+              bindtap="onReplyRefundTap"
+            >
+              回复用户
+            </button>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-btn-wrapper">
+          <button 
+            wx:if="{{item.canStockReady}}"
+            class="action-btn action-btn--primary"
+            loading="{{markingStockOrderId===item._id}}"
+            disabled="{{markingStockOrderId!==''}}"
+            data-id="{{item._id}}"
+            bindtap="onMarkStockReadyTap"
+          >
+            备货完成
+          </button>
+          <button 
+            wx:elif="{{item.canReviewRefund}}"
+            class="action-btn action-btn--warn"
+            data-id="{{item._id}}"
+            data-merchant-id="{{merchantId}}"
+            bindtap="onRefundDetailTap"
+          >
+            审核退款
+          </button>
+          <button 
+            wx:elif="{{item.canVerify}}"
+            class="action-btn action-btn--primary"
+            loading="{{verifyingOrderId===item._id}}"
+            disabled="{{verifyingOrderId!==''}}"
+            data-id="{{item._id}}"
+            data-pickup="{{item.pickupCode}}"
+            bindtap="onVerifyTap"
+          >
+            核销订单
+          </button>
+          <button 
+            wx:else
+            class="action-btn action-btn--primary"
+            data-id="{{item._id}}"
+            data-row-kind="{{item.rowKind}}"
+            bindtap="onDetailTap"
+          >
+            查看详情
+          </button>
+        </view>
+      </view>
+
+      <!-- 服务预约卡片 -->
+      <view class="order-card" wx:else>
+        <!-- 订单头部 -->
+        <view class="card-header">
+          <text class="order-no">#{{item.bookingNo}}</text>
+          <view class="order-time" wx:if="{{item.timeAgoText}}">
+            <image class="time-icon" src="/assets/merchant-order/actions/time.png" mode="aspectFit" />
+            <text>{{item.timeAgoText}}</text>
+          </view>
+        </view>
+
+        <!-- 用户信息 -->
+        <view class="buyer-info">
+          <view class="avatar-placeholder" wx:if="{{!item.buyerAvatarUrl}}"></view>
+          <van-image
+            wx:else
+            round
+            width="64rpx"
+            height="64rpx"
+            src="{{item.buyerAvatarUrl}}"
+          />
+          <text class="buyer-name">{{item.buyerName || '买家'}}</text>
+        </view>
+
+        <!-- 服务信息 -->
+        <view class="goods-info">
+          <view class="goods-image-placeholder"></view>
+          <view class="goods-detail">
+            <text class="goods-title">{{item.itemTitle}}</text>
+            <text class="goods-quantity">×1</text>
+            <text class="goods-price">¥{{item.totalText}}</text>
+          </view>
+        </view>
+
+        <!-- 标签区域 -->
+        <view class="tags-row">
+          <view class="tag-group">
+            <view class="tag tag--pickup">
+              <text>预约到店</text>
+            </view>
+            <view class="tag tag--status tag--status-{{item.status}}">
+              <text>{{item.statusText}}</text>
+            </view>
+          </view>
+          <view 
+            wx:if="{{item.bookingNo}}"
+            class="copy-btn {{copiedBookingId===item._id ? 'copy-btn--copied' : ''}}"
+            data-no="{{item.bookingNo}}"
+            data-id="{{item._id}}"
+            bindtap="onCopyBookingNoTap"
+          >
+            <image class="copy-icon" src="/assets/merchant-order/actions/copy.png" mode="aspectFit" />
+            <text>{{copiedBookingId===item._id ? '已复制' : '复制预约编号'}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-btn-wrapper">
+          <button 
+            wx:if="{{item.canConfirm}}"
+            class="action-btn action-btn--primary"
+            loading="{{actionSubmittingKey==='confirm:' + item._id}}"
+            disabled="{{actionSubmittingKey!==''}}"
+            data-id="{{item._id}}"
+            bindtap="onConfirmBookingTap"
+          >
+            确认预约
+          </button>
+          <button 
+            wx:if="{{item.canReject}}"
+            class="action-btn action-btn--danger"
+            loading="{{actionSubmittingKey==='reject:' + item._id}}"
+            disabled="{{actionSubmittingKey!==''}}"
+            data-id="{{item._id}}"
+            bindtap="onRejectBookingTap"
+          >
+            拒绝
+          </button>
+          <button 
+            wx:elif="{{item.canComplete}}"
+            class="action-btn action-btn--primary"
+            loading="{{actionSubmittingKey==='complete:' + item._id}}"
+            disabled="{{actionSubmittingKey!==''}}"
+            data-id="{{item._id}}"
+            bindtap="onCompleteBookingTap"
+          >
+            通知买家确认完成
+          </button>
+          <button 
+            wx:elif="{{item.canShowPendingCompletion}}"
+            class="action-btn action-btn--secondary"
+            disabled
+          >
+            待买家确认…
+          </button>
+          <button 
+            wx:else
+            class="action-btn action-btn--primary"
+            data-id="{{item._id}}"
+            data-row-kind="{{item.rowKind}}"
+            bindtap="onDetailTap"
+          >
+            查看详情
+          </button>
+        </view>
+      </view>
+    </block>
+    <view class="load-more">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </view>
+
+  <view wx:else class="empty-wrap">
+    <empty-state text="{{listKind==='service' ? (status==='pending_confirm' ? '暂无待确认预约' : '暂无服务预约') : (status == 'pending_prepare' ? '当前没有待处理订单，休息一下吧！' : '暂无订单数据')}}" />
+  </view>
+
+  <view wx:if="{{showRejectDialog && currentBooking}}" class="popup-mask" catchtap="closeRejectDialog">
+    <view class="popup-card" catchtap="noop">
+      <view class="popup-header">
+        <text class="popup-title">填写拒绝原因</text>
+        <view class="popup-close" bindtap="closeRejectDialog" catchtap="noop">
+          <image class="popup-close-icon" src="/assets/merchant-order/actions/close.png" mode="aspectFit" />
+        </view>
+      </view>
+      <view class="popup-line">预约编号：{{currentBooking.bookingNo}}</view>
+      <textarea
+        class="reject-textarea"
+        maxlength="120"
+        placeholder="请输入拒绝原因（必填）"
+        value="{{rejectReason}}"
+        bindinput="onRejectReasonInput"
+      />
+      <button class="btn-danger-full" loading="{{actionSubmittingKey==='reject:' + currentBooking._id}}" disabled="{{actionSubmittingKey!==''}}" bindtap="submitReject">提交拒绝</button>
+    </view>
+  </view>
+
+  <van-dialog
+    show="{{ actionDialogVisible }}"
+    title="{{ actionDialogTitle }}"
+    message="{{ actionDialogMessage }}"
+    show-cancel-button
+    confirm-button-text="确认"
+    cancel-button-text="取消"
+    bind:confirm="onActionDialogConfirm"
+    bind:cancel="onActionDialogCancel"
+    bind:close="onActionDialogClose"
+  />
+
+  <merchant-tab-bar active="order" merchant-id="{{merchantId}}" message-badge="{{merchantMessageBadge}}" />
+</view>

@@ -1,0 +1,59 @@
+.goods-card {
+  display: flex;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 56, 88, 0.08);
+}
+
+.goods-card__image {
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+}
+
+.goods-card__content {
+  margin-left: 16rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.goods-card__name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.goods-card__merchant {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.goods-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goods-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.goods-card__price {
+  font-size: 30rpx;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.goods-card__sales {
+  font-size: 22rpx;
+  color: #999999;
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "创客风采",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "van-search": "@vant/weapp/search/index"
+  }
+}

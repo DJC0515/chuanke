@@ -1,0 +1,26 @@
+{
+  "id": "EV-20260417-PAY-SUCCESS-001",
+  "create_time": "2026-04-17T10:00:00+08:00",
+  "event_type": "TRANSACTION.SUCCESS",
+  "resource_type": "encrypt-resource",
+  "summary": "支付成功",
+  "plaintext": {
+    "mchid": "1900000001",
+    "sp_mchid": "1900000001",
+    "sub_mchid": "1900009999",
+    "appid": "wx1234567890abcdef",
+    "out_trade_no": "HY202604170001",
+    "transaction_id": "4200002404202604170000000001",
+    "trade_state": "SUCCESS",
+    "success_time": "2026-04-17T10:00:01+08:00",
+    "amount": {
+      "total": 100,
+      "payer_total": 100,
+      "currency": "CNY",
+      "payer_currency": "CNY"
+    },
+    "payer": {
+      "sp_openid": "oUpF8uMuAJO_M2pxb1Q9zNjWeS6o"
+    }
+  }
+}

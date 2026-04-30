@@ -1,0 +1,289 @@
+<view class="page">
+  <scroll-view class="content" scroll-y>
+    <view class="panel">
+      <view class="title-row">
+        <text class="title">首页轮播</text>
+        <text class="badge">管理员</text>
+      </view>
+      <text class="tip">配置图片、主副标题与跳转；保存后用户端首页通过云函数拉取（优先 system 的 getHomeBanners）。跳转目标请用搜索选择，无需填写 ID。</text>
+    </view>
+
+    <view class="toolbar">
+      <button class="btn-add" size="mini" type="primary" bindtap="onAddTap">新增轮播</button>
+      <button class="btn-ghost" size="mini" loading="{{loading}}" bindtap="loadList">刷新</button>
+    </view>
+
+    <view wx:if="{{!list.length && !loading}}" class="empty">暂无数据，请点击「新增轮播」</view>
+
+    <view wx:for="{{list}}" wx:key="_id" class="card">
+      <image class="card-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="card-body">
+        <text class="card-title">{{item.title || '（无标题）'}}</text>
+        <text class="card-sub">{{item.subTitle || ' '}}</text>
+        <view class="card-meta">
+          <text class="tag {{item.enabled ? 'tag-on' : 'tag-off'}}">{{item.enabled ? '上架' : '下架'}}</text>
+          <text class="meta-text">排序 {{item.sortOrder}}</text>
+          <text class="meta-text">{{item.targetTypeLabel || item.targetType}}</text>
+        </view>
+        <view class="card-actions">
+          <button size="mini" data-id="{{item._id}}" bindtap="onEditTap">编辑</button>
+          <button size="mini" type="warn" data-id="{{item._id}}" bindtap="onDeleteTap">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-safe-space"></view>
+  </scroll-view>
+
+  <view wx:if="{{editorVisible}}" class="drawer-mask" catchtouchmove="noop" bindtap="onCloseEditor">
+    <view class="drawer" catchtap="noop">
+      <view class="drawer-head">
+        <text class="drawer-title">{{form._id ? '编辑轮播' : '新增轮播'}}</text>
+        <text class="drawer-close" bindtap="onCloseEditor">关闭</text>
+      </view>
+      <scroll-view class="drawer-body" scroll-y>
+        <view class="field field-banner">
+          <text class="label">轮播图 *</text>
+          <view
+            class="upload-zone {{form.imageUrl ? 'upload-zone--filled' : ''}}"
+            hover-class="upload-zone--hover"
+            bindtap="onChooseImageTap"
+          >
+            <block wx:if="{{!form.imageUrl}}">
+              <view wx:if="{{uploading}}" class="upload-inner upload-inner--loading">
+                <text class="upload-loading-text">上传中…</text>
+              </view>
+              <view wx:else class="upload-inner">
+                <text class="upload-icon">+</text>
+                <text class="upload-main">点击上传轮播图</text>
+                <text class="upload-sub">支持 JPG / PNG，建议尺寸 750×360</text>
+              </view>
+            </block>
+            <block wx:else>
+              <image class="upload-preview-img" src="{{form.imageUrl}}" mode="aspectFill" />
+              <view class="upload-reupload-mask">
+                <text class="upload-reupload-text">{{uploading ? '上传中…' : '重新上传'}}</text>
+              </view>
+            </block>
+          </view>
+          <text class="upload-footnote">图片将自动保存至平台图库</text>
+          <view class="advanced-link" catchtap="onToggleAdvancedUrl">
+            <text>{{showAdvancedUrl ? '收起链接输入' : '或使用已有图片链接'}}</text>
+          </view>
+          <view wx:if="{{showAdvancedUrl}}" class="advanced-panel">
+            <input
+              class="input input-advanced"
+              placeholder="若已有图片的网络地址，可在此粘贴（https 或云存储地址）"
+              value="{{form.imageUrl}}"
+              data-field="imageUrl"
+              bindinput="onFormInput"
+            />
+          </view>
+        </view>
+
+        <view class="field">
+          <text class="label">主标题</text>
+          <input class="input" value="{{form.title}}" placeholder="如：校园创业节" data-field="title" bindinput="onFormInput" />
+        </view>
+        <view class="field">
+          <text class="label">副标题</text>
+          <input class="input" value="{{form.subTitle}}" placeholder="如：创客市集" data-field="subTitle" bindinput="onFormInput" />
+        </view>
+
+        <!-- 步骤一：跳转意图 -->
+        <view class="field">
+          <text class="label">跳转类型</text>
+          <picker mode="selector" range="{{targetTypeLabels}}" value="{{targetTypeIndex}}" bindchange="onTargetTypePick">
+            <view class="picker-val">{{targetTypeLabels[targetTypeIndex]}}</view>
+          </picker>
+          <text class="field-hint">选择用户点击轮播图后要做什么</text>
+        </view>
+
+        <!-- 步骤二：商品 -->
+        <view wx:if="{{targetTypeIndex === 1}}" class="jump-panel">
+          <text class="sub-label">选择商品</text>
+          <input
+            class="input search-input"
+            value="{{pickerKeyword}}"
+            placeholder="输入商品名称搜索"
+            confirm-type="search"
+            bindinput="onPickerKeywordInput"
+            bindconfirm="onPickerSearchConfirm"
+          />
+          <view wx:if="{{pickerSearching}}" class="search-status">搜索中…</view>
+          <view wx:for="{{pickerResults}}" wx:key="id" class="pick-row" catchtap="onPickResult" data-kind="product" data-id="{{item.id}}" data-title="{{item.title}}">
+            <view class="pick-row-main">
+              <text class="pick-title">{{item.title}}</text>
+              <text wx:if="{{item.sub}}" class="pick-sub">{{item.sub}}</text>
+            </view>
+            <text class="pick-arrow">选</text>
+          </view>
+          <view wx:if="{{form.targetValue && selectedTargetLabel}}" class="picked-bar">
+            <text class="picked-text">已选：{{selectedTargetLabel}}</text>
+            <text class="picked-clear" catchtap="onClearPickTarget">清除</text>
+          </view>
+        </view>
+
+        <!-- 服务 -->
+        <view wx:if="{{targetTypeIndex === 2}}" class="jump-panel">
+          <text class="sub-label">选择服务</text>
+          <input
+            class="input search-input"
+            value="{{pickerKeyword}}"
+            placeholder="输入服务名称搜索"
+            confirm-type="search"
+            bindinput="onPickerKeywordInput"
+            bindconfirm="onPickerSearchConfirm"
+          />
+          <view wx:if="{{pickerSearching}}" class="search-status">搜索中…</view>
+          <view wx:for="{{pickerResults}}" wx:key="id" class="pick-row" catchtap="onPickResult" data-kind="service" data-id="{{item.id}}" data-title="{{item.title}}">
+            <view class="pick-row-main">
+              <text class="pick-title">{{item.title}}</text>
+              <text wx:if="{{item.sub}}" class="pick-sub">{{item.sub}}</text>
+            </view>
+            <text class="pick-arrow">选</text>
+          </view>
+          <view wx:if="{{form.targetValue && selectedTargetLabel}}" class="picked-bar">
+            <text class="picked-text">已选：{{selectedTargetLabel}}</text>
+            <text class="picked-clear" catchtap="onClearPickTarget">清除</text>
+          </view>
+        </view>
+
+        <!-- 店铺 -->
+        <view wx:if="{{targetTypeIndex === 3}}" class="jump-panel">
+          <text class="sub-label">选择店铺</text>
+          <input
+            class="input search-input"
+            value="{{pickerKeyword}}"
+            placeholder="输入店铺名称搜索"
+            confirm-type="search"
+            bindinput="onPickerKeywordInput"
+            bindconfirm="onPickerSearchConfirm"
+          />
+          <view wx:if="{{pickerSearching}}" class="search-status">搜索中…</view>
+          <view wx:for="{{pickerResults}}" wx:key="id" class="pick-row" catchtap="onPickResult" data-kind="shop" data-id="{{item.id}}" data-title="{{item.title}}">
+            <view class="pick-row-main">
+              <text class="pick-title">{{item.title}}</text>
+              <text wx:if="{{item.sub}}" class="pick-sub">{{item.sub}}</text>
+            </view>
+            <text class="pick-arrow">选</text>
+          </view>
+          <view wx:if="{{form.targetValue && selectedTargetLabel}}" class="picked-bar">
+            <text class="picked-text">已选：{{selectedTargetLabel}}</text>
+            <text class="picked-clear" catchtap="onClearPickTarget">清除</text>
+          </view>
+        </view>
+
+        <!-- 小程序内页面 -->
+        <view wx:if="{{targetTypeIndex === 4}}" class="jump-panel">
+          <block wx:if="{{!pathIsCustom}}">
+            <text class="sub-label">选择小程序页面</text>
+            <picker mode="selector" range="{{internalPageLabels}}" value="{{internalPageIndex}}" bindchange="onInternalPagePick">
+              <view class="picker-val">{{internalPageLabels[internalPageIndex]}}</view>
+            </picker>
+            <view class="inline-link" catchtap="onUseCustomPathTap">
+              <text>找不到？输入自定义路径</text>
+            </view>
+          </block>
+          <block wx:else>
+            <text class="sub-label">自定义路径（需以 /pages/ 开头）</text>
+            <input
+              class="input"
+              value="{{pathCustomDraft}}"
+              placeholder="/pages/..."
+              bindinput="onPathCustomInput"
+            />
+            <view class="inline-link" catchtap="onBackToPresetPath">
+              <text>返回常用页面列表</text>
+            </view>
+          </block>
+        </view>
+
+        <view class="preview-bar" wx:if="{{jumpPreviewText}}">
+          <text class="preview-text">{{jumpPreviewText}}</text>
+        </view>
+
+        <view class="field">
+          <text class="label">展示顺序</text>
+          <view class="sort-row">
+            <text class="sort-prefix">第</text>
+            <input
+              class="input input-narrow"
+              type="number"
+              value="{{form.sortOrder}}"
+              data-field="sortOrder"
+              bindinput="onFormInput"
+            />
+            <text class="sort-suffix">位（数字越小越靠前）</text>
+          </view>
+        </view>
+
+        <view class="field field-switch-row">
+          <view class="switch-label-wrap">
+            <text class="label label-inline">启用展示</text>
+            <text class="switch-hint">{{enableHintText}}</text>
+          </view>
+          <switch checked="{{form.enabled}}" bindchange="onEnabledChange" />
+        </view>
+
+        <view class="field">
+          <text class="label">展示时段</text>
+          <view class="time-chips">
+            <text class="chip {{timeRangeMode === 'none' ? 'chip-on' : ''}}" catchtap="onTimePresetClear">不限时间</text>
+            <text class="chip {{timeRangeMode === 'range' ? 'chip-on' : ''}}" catchtap="onTimePresetRange">自定义时段</text>
+          </view>
+          <text class="field-hint">不限：立即展示且不限制结束；自定义：用下方选择器设置开始/结束（无需手打格式）</text>
+        </view>
+        <view wx:if="{{timeRangeMode === 'range'}}" class="time-fields">
+          <view class="field field-tight">
+            <text class="label">开始展示</text>
+            <view class="datetime-row">
+              <picker mode="date" value="{{timePick.startDate}}" start="2020-01-01" end="2035-12-31" bindchange="onStartDateChange">
+                <view class="picker-val picker-half">{{timePick.startDate || '选择日期'}}</view>
+              </picker>
+              <picker mode="time" value="{{timePick.startDate ? (timePick.startTime || '00:00') : '09:00'}}" bindchange="onStartTimeChange">
+                <view class="picker-val picker-half">{{timePick.startTime || '时间'}}</view>
+              </picker>
+            </view>
+            <text class="field-hint">先选日期再选时间；未选时间则按 00:00 开始</text>
+          </view>
+          <view class="field field-tight">
+            <text class="label">结束展示（可选）</text>
+            <view class="datetime-row">
+              <picker mode="date" value="{{timePick.endDate}}" start="2020-01-01" end="2035-12-31" bindchange="onEndDateChange">
+                <view class="picker-val picker-half">{{timePick.endDate || '选择日期'}}</view>
+              </picker>
+              <picker mode="time" value="{{timePick.endDate ? (timePick.endTime || '23:59') : '23:59'}}" bindchange="onEndTimeChange">
+                <view class="picker-val picker-half">{{timePick.endTime || '时间'}}</view>
+              </picker>
+            </view>
+            <view class="datetime-row-foot">
+              <text class="field-hint">留空结束表示「不限制何时结束」；默认结束时刻为当天 23:59</text>
+              <text class="link-clear" catchtap="onClearEndTime">清除结束时间</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="advanced-jump-head" catchtap="onToggleJumpAdvanced">
+          <text>{{showJumpAdvanced ? '收起高级设置' : '高级设置（备用路径等）'}}</text>
+        </view>
+        <view wx:if="{{showJumpAdvanced}}" class="advanced-jump-body">
+          <view class="field">
+            <text class="label">备用路径（一般留空）</text>
+            <input
+              class="input"
+              value="{{form.targetPath}}"
+              placeholder="兼容旧版跳转，通常无需填写"
+              data-field="targetPath"
+              bindinput="onFormInput"
+            />
+          </view>
+        </view>
+      </scroll-view>
+      <view class="drawer-actions">
+        <button class="btn-secondary" bindtap="onCloseEditor" disabled="{{saving}}">取消</button>
+        <button class="btn-primary" type="primary" loading="{{saving}}" disabled="{{uploading}}" bindtap="onSaveTap">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

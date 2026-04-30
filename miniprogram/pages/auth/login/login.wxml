@@ -1,0 +1,46 @@
+<view class="page">
+
+  <view class="card">
+
+    <text class="title">微信登录</text>
+
+    <text class="desc">请先勾选下方「同意授权」，再点击「同意并登录」。点击后将调起微信授权，自动获取您的头像与昵称，用于登录及个人中心展示。</text>
+
+
+
+    <button
+
+      class="login-btn"
+
+      type="primary"
+
+      loading="{{logging}}"
+
+      disabled="{{logging || !agreedConsent}}"
+
+      bindtap="onLoginTap"
+
+    >同意并登录</button>
+
+
+
+    <checkbox-group class="consent-group" bindchange="onConsentChange">
+
+      <label class="consent-label">
+
+        <checkbox class="consent-box" value="agree" color="#07c160" />
+
+        <text class="consent-text">我已知晓并同意：授权微信头像与昵称给本小程序，用于登录身份识别与个人中心展示。</text>
+
+      </label>
+
+    </checkbox-group>
+
+
+
+    <text class="hint" wx:if="{{!agreedConsent}}">请先勾选同意授权</text>
+
+  </view>
+
+</view>
+

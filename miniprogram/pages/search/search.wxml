@@ -1,0 +1,439 @@
+<view class="page">
+
+  <admin-preview-bar />
+
+  <view class="search-bar">
+
+    <text class="search-icon" aria-hidden="true">🔍</text>
+
+    <input
+
+      class="search-input"
+
+      value="{{keyword}}"
+
+      placeholder="请输入关键词..."
+
+      placeholder-class="search-placeholder"
+
+      bindinput="onSearchChange"
+
+      confirm-type="search"
+
+      bindconfirm="onSearch"
+
+    />
+
+    <text class="search-btn" bindtap="onSearchButtonTap">{{loading ? '搜索中' : '搜索'}}</text>
+    <text class="search-cancel" bindtap="onCancelTap">取消</text>
+
+  </view>
+
+
+
+  <!-- 前置范围：先选范围再搜，提高精准度 -->
+
+  <scroll-view class="scope-scroll" scroll-x="true" show-scrollbar="{{false}}">
+
+    <view class="scope-inner">
+
+      <view
+
+        wx:for="{{preScopeChips}}"
+
+        wx:key="id"
+
+        class="scope-chip {{preScope === item.id ? 'scope-chip--active' : ''}}"
+
+        data-id="{{item.id}}"
+
+        bindtap="onPreScopeTap"
+
+      >
+
+        {{item.label}}
+
+      </view>
+
+    </view>
+
+  </scroll-view>
+
+
+
+  <view wx:if="{{keywordApplied}}" class="hint-bar">
+
+    <text class="hint-text">关键词：{{keywordApplied}}</text>
+
+    <text class="hint-clear" bindtap="onClearSearch">清空</text>
+
+  </view>
+
+
+
+  <view wx:if="{{loading && !loaded}}" class="loading-text">加载中…</view>
+
+
+
+  <!-- 零搜索：搜索发现（热门 + 历史） -->
+
+  <view wx:elif="{{!keywordApplied}}" class="discovery">
+
+    <view class="discovery-block">
+
+      <text class="discovery-title">大家都在搜</text>
+
+      <view class="tag-cloud">
+
+        <view
+
+          wx:for="{{hotTags}}"
+
+          wx:key="text"
+
+          class="hot-tag"
+
+          data-kw="{{item.text}}"
+
+          bindtap="onHotTagTap"
+
+        >
+
+          <text class="hot-tag-fire" wx:if="{{item.hot}}">🔥</text>
+          {{item.text}}
+
+        </view>
+
+      </view>
+
+    </view>
+
+    <view class="discovery-block">
+
+      <view class="history-head">
+        <text class="discovery-title">历史搜索</text>
+        <text class="history-clear-link" wx:if="{{searchHistory.length}}" bindtap="onClearHistoryTap">清空历史</text>
+      </view>
+
+      <block wx:if="{{searchHistory.length}}">
+
+        <view class="history-cloud">
+          <view wx:for="{{searchHistory}}" wx:key="*this" class="history-chip">
+            <text class="history-chip-text" data-kw="{{item}}" bindtap="onHistoryTap">{{item}}</text>
+            <text class="history-chip-del" data-kw="{{item}}" catchtap="onHistoryDelete">×</text>
+          </view>
+        </view>
+
+      </block>
+
+      <text wx:else class="history-empty">暂无历史，试试上方热门词</text>
+
+    </view>
+
+  </view>
+
+
+
+  <!-- 有搜索关键词：结果区 -->
+
+  <block wx:elif="{{loaded && keywordApplied}}">
+
+    <view class="result-toolbar">
+
+      <text class="result-summary">{{summaryLine}}</text>
+
+      <scroll-view class="result-tab-scroll" scroll-x="true" show-scrollbar="{{false}}">
+
+        <view class="result-tab-inner">
+
+          <view
+
+            class="result-tab {{resultTab === 'all' ? 'result-tab--active' : ''}}"
+
+            data-tab="all"
+
+            bindtap="onResultTabTap"
+
+          >
+
+            全部({{totalAll}})
+
+          </view>
+
+          <view
+
+            class="result-tab {{resultTab === 'product' ? 'result-tab--active' : ''}}"
+
+            data-tab="product"
+
+            bindtap="onResultTabTap"
+
+          >
+
+            商品({{statsProduct}})
+
+          </view>
+
+          <view
+
+            class="result-tab {{resultTab === 'service' ? 'result-tab--active' : ''}}"
+
+            data-tab="service"
+
+            bindtap="onResultTabTap"
+
+          >
+
+            服务({{statsService}})
+
+          </view>
+
+          <view
+
+            class="result-tab {{resultTab === 'shop' ? 'result-tab--active' : ''}}"
+
+            data-tab="shop"
+
+            bindtap="onResultTabTap"
+
+          >
+
+            店铺({{statsShop}})
+
+          </view>
+
+        </view>
+
+      </scroll-view>
+
+      <view class="sort-row">
+
+        <picker mode="selector" range="{{sortPickerLabels}}" value="{{sortPickerIndex}}" bindchange="onSortPickerChange">
+
+          <view class="sort-picker">
+
+            <text>{{sortLabelDisplay}}</text>
+
+            <text class="sort-arrow">▼</text>
+
+          </view>
+
+        </picker>
+
+        <text class="sort-hint">排序主要作用于商品与服务</text>
+
+      </view>
+
+    </view>
+
+
+
+    <block wx:if="{{totalAll > 0}}">
+
+      <view wx:if="{{(resultTab === 'all' || resultTab === 'product') && productList.length}}" class="section">
+
+        <text wx:if="{{resultTab === 'all'}}" class="section-title">商品</text>
+
+        <view
+
+          class="card"
+
+          wx:for="{{productList}}"
+
+          wx:key="_id"
+
+          data-id="{{item._id}}"
+
+          bindtap="onProductTap"
+
+        >
+
+          <image class="card-img" src="{{item.image}}" mode="aspectFill" lazy-load />
+
+          <view class="card-body">
+
+            <text class="card-name">{{item.name}}</text>
+
+            <view class="card-row">
+
+              <text class="card-price">¥{{item.priceText}}</text>
+
+              <text class="card-sub">{{item.merchantName || '校园店铺'}}</text>
+
+            </view>
+
+          </view>
+
+        </view>
+
+      </view>
+
+
+
+      <view wx:if="{{(resultTab === 'all' || resultTab === 'service') && serviceList.length}}" class="section">
+
+        <text wx:if="{{resultTab === 'all'}}" class="section-title">服务</text>
+
+        <view
+
+          class="card"
+
+          wx:for="{{serviceList}}"
+
+          wx:key="_id"
+
+          data-id="{{item._id}}"
+
+          bindtap="onServiceTap"
+
+        >
+
+          <image class="card-img" src="{{item.coverImage}}" mode="aspectFill" lazy-load />
+
+          <view class="card-body">
+
+            <text class="card-name">{{item.name}}</text>
+
+            <view class="card-row">
+
+              <text class="card-price">¥{{item.priceText}} / {{item.priceUnit || '次'}}</text>
+
+              <text class="card-sub">{{item.merchantName || '校园创客'}}</text>
+
+            </view>
+
+          </view>
+
+        </view>
+
+      </view>
+
+
+
+      <view wx:if="{{(resultTab === 'all' || resultTab === 'shop') && shopList.length}}" class="section">
+
+        <text wx:if="{{resultTab === 'all'}}" class="section-title">店铺</text>
+
+        <view
+
+          class="shop-card"
+
+          wx:for="{{shopList}}"
+
+          wx:key="merchantId"
+
+          data-merchant-id="{{item.merchantId}}"
+
+          data-name="{{item.name}}"
+
+          bindtap="onShopTap"
+
+        >
+
+          <image class="shop-logo" src="{{item.logo}}" mode="aspectFill" />
+
+          <view class="shop-body">
+
+            <view class="shop-title-row">
+
+              <text class="shop-name">{{item.name}}</text>
+
+              <text wx:if="{{item.isCertified}}" class="shop-badge">学院认证</text>
+
+            </view>
+
+            <text class="shop-hint">进入店铺</text>
+
+          </view>
+
+          <text class="shop-arrow">›</text>
+
+        </view>
+
+      </view>
+
+      <view wx:if="{{totalAll > 0 && resultTab === 'product' && !productList.length}}" class="tab-empty">
+        <text class="tab-empty-text">暂无商品结果</text>
+      </view>
+      <view wx:if="{{totalAll > 0 && resultTab === 'service' && !serviceList.length}}" class="tab-empty">
+        <text class="tab-empty-text">暂无服务结果</text>
+      </view>
+      <view wx:if="{{totalAll > 0 && resultTab === 'shop' && !shopList.length}}" class="tab-empty">
+        <text class="tab-empty-text">暂无店铺结果</text>
+      </view>
+
+    </block>
+
+
+
+    <!-- 无结果：友好提示 + 热门推荐 -->
+
+    <view wx:else class="empty-result">
+
+      <view class="empty-illus" aria-hidden="true">🔍</view>
+
+      <text class="empty-title">暂无相关内容</text>
+
+      <text class="empty-desc">换个关键词，或从下方热门搜索试试</text>
+
+      <view class="empty-hot">
+
+        <text class="discovery-title">大家都在搜</text>
+
+        <view class="tag-cloud">
+
+          <view
+
+            wx:for="{{hotTags}}"
+
+            wx:key="text"
+
+            class="hot-tag"
+
+            data-kw="{{item.text}}"
+
+            bindtap="onHotTagTap"
+
+          >
+
+            <text class="hot-tag-fire" wx:if="{{item.hot}}">🔥</text>
+            {{item.text}}
+
+          </view>
+
+        </view>
+
+      </view>
+
+    </view>
+
+
+
+    <view
+
+      wx:if="{{keywordApplied && (productHasMore || serviceHasMore || shopHasMore)}}"
+
+      class="load-footer"
+
+    >
+
+      <text>{{loadingMore ? '正在加载更多…' : '上拉加载更多'}}</text>
+
+    </view>
+
+    <view
+
+      wx:if="{{keywordApplied && !productHasMore && !serviceHasMore && !shopHasMore && totalAll > 0}}"
+
+      class="load-footer load-footer--end"
+
+    >
+
+      <text>没有更多了</text>
+
+    </view>
+
+  </block>
+
+</view>
+

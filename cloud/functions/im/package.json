@@ -1,0 +1,9 @@
+{
+  "name": "im",
+  "version": "1.0.0",
+  "description": "买家-商户会话与消息",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

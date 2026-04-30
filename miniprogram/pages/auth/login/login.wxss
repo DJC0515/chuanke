@@ -1,0 +1,128 @@
+.page {
+
+  min-height: 100vh;
+
+  padding: 24rpx;
+
+  box-sizing: border-box;
+
+  background: var(--color-bg, #f5f6f8);
+
+}
+
+
+
+.card {
+
+  background: #fff;
+
+  border-radius: 16rpx;
+
+  padding: 28rpx;
+
+  margin-top: 80rpx;
+
+  box-shadow: var(--shadow-card, 0 6rpx 18rpx rgba(20, 40, 70, 0.05));
+
+}
+
+
+
+.title {
+
+  display: block;
+
+  font-size: 36rpx;
+
+  color: #1f2c3d;
+
+  font-weight: 600;
+
+}
+
+
+
+.desc {
+
+  display: block;
+
+  margin: 18rpx 0 36rpx;
+
+  color: #6c7a8e;
+
+  font-size: 26rpx;
+
+  line-height: 1.75;
+
+}
+
+
+
+.login-btn {
+
+  width: 100%;
+
+  margin-bottom: 28rpx;
+
+}
+
+
+
+.consent-group {
+
+  display: block;
+
+}
+
+
+
+.consent-label {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12rpx;
+
+}
+
+
+
+.consent-box {
+
+  margin-top: 4rpx;
+
+  flex-shrink: 0;
+
+}
+
+
+
+.consent-text {
+
+  flex: 1;
+
+  font-size: 24rpx;
+
+  color: #5c6d82;
+
+  line-height: 1.55;
+
+}
+
+
+
+.hint {
+
+  display: block;
+
+  margin-top: 16rpx;
+
+  text-align: center;
+
+  font-size: 22rpx;
+
+  color: #9aa4b3;
+
+}
+

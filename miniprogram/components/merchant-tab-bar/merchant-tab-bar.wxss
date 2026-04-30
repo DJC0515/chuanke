@@ -1,0 +1,67 @@
+.merchant-tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  box-shadow: 0 -4rpx 24rpx rgba(17, 24, 39, 0.06);
+  border-top: 1rpx solid #eef0f3;
+}
+
+.merchant-tab-bar__inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  height: 112rpx;
+  padding: 8rpx 12rpx 0;
+  box-sizing: border-box;
+}
+
+.merchant-tab-bar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8a93a3;
+  font-size: 22rpx;
+}
+
+.merchant-tab-bar__item--active {
+  color: #07c160;
+}
+
+.merchant-tab-bar__icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4rpx;
+}
+
+.merchant-tab-bar__icon {
+  font-size: 36rpx;
+  line-height: 1.1;
+}
+
+.merchant-tab-bar__badge {
+  position: absolute;
+  top: -6rpx;
+  right: -22rpx;
+  min-width: 28rpx;
+  padding: 0 6rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+  font-size: 18rpx;
+  color: #fff;
+  background: #fa5151;
+  border-radius: 14rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.merchant-tab-bar__text {
+  font-size: 22rpx;
+}

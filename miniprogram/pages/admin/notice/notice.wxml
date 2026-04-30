@@ -1,0 +1,157 @@
+<view class="page">
+  <view class="panel">
+    <view class="scope-row">
+      <button
+        size="mini"
+        class="scope-btn {{scope==='platform' ? 'scope-btn--active' : ''}}"
+        data-scope="platform"
+        disabled="{{loading || saving}}"
+        bindtap="onScopeChange"
+      >
+        平台公告
+      </button>
+      <button
+        size="mini"
+        class="scope-btn {{scope==='merchant' ? 'scope-btn--active' : ''}}"
+        data-scope="merchant"
+        disabled="{{loading || saving}}"
+        bindtap="onScopeChange"
+      >
+        商户公告
+      </button>
+    </view>
+
+    <view wx:if="{{scope==='merchant'}}" class="merchant-row">
+      <input
+        class="input"
+        value="{{merchantId}}"
+        placeholder="请输入 merchantId"
+        confirm-type="search"
+        bindinput="onMerchantIdInput"
+        bindconfirm="onMerchantIdConfirm"
+      />
+      <button size="mini" class="btn-secondary btn-mini" loading="{{loading}}" disabled="{{saving}}" bindtap="onLoadTap">加载</button>
+    </view>
+
+    <view class="switch-row">
+      <text class="switch-label">公告总开关</text>
+      <switch checked="{{enabled}}" disabled="{{saving}}" bindchange="onEnabledChange" />
+    </view>
+    <text class="switch-tip" wx:if="{{!enabled}}">当前总开关已关闭，商户工作台不会显示该类公告</text>
+  </view>
+
+  <view class="panel">
+    <view class="head-row">
+      <text class="panel-title">公告列表（{{noticeItems.length}}）</text>
+      <button size="mini" class="btn-primary btn-mini" disabled="{{saving}}" bindtap="onAddTap">新增公告</button>
+    </view>
+
+    <view wx:if="{{noticeItems.length > 0}}">
+      <view class="item" wx:for="{{noticeItems}}" wx:key="id">
+        <view class="item-row">
+          <text class="item-tag">{{item.tag || '通知'}}</text>
+          <text class="item-status {{item.enabled ? 'status-on' : 'status-off'}}">{{item.enabled ? '启用' : '停用'}}</text>
+        </view>
+        <text class="item-text">{{item.text}}</text>
+        <text class="item-meta">优先级：{{item.priority}}  发布时间：{{item.publishTime || '-'}}</text>
+        <text class="item-meta">生效：{{item.startTime || '-'}} ~ {{item.endTime || '-'}}</text>
+        <view class="item-actions">
+          <button size="mini" class="btn-secondary btn-mini" data-index="{{index}}" disabled="{{saving}}" bindtap="onEditTap">编辑</button>
+          <button size="mini" class="btn-secondary btn-mini" data-index="{{index}}" disabled="{{saving}}" bindtap="onToggleItemEnabledTap">{{item.enabled ? '停用' : '启用'}}</button>
+          <button size="mini" class="btn-danger btn-mini" data-index="{{index}}" disabled="{{saving}}" bindtap="onDeleteTap">删除</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-wrap">
+      <empty-state text="当前暂无公告，点击“新增公告”开始配置" />
+    </view>
+  </view>
+
+  <view class="save-row">
+    <button class="btn-primary" loading="{{saving}}" disabled="{{saving || loading}}" bindtap="onSaveTap">保存配置</button>
+  </view>
+
+  <view wx:if="{{editorVisible}}" class="modal-mask" bindtap="onEditorClose">
+    <view class="notice-popup-card" catchtap="noop">
+      <view class="popup-head">
+        <text class="popup-title">{{editingIndex >= 0 ? '编辑公告' : '新增公告'}}</text>
+        <text class="popup-close" bindtap="onEditorClose">关闭</text>
+      </view>
+      <scroll-view class="popup-form-scroll" scroll-y>
+        <view class="field-block">
+          <text class="field-label">公告内容（必填）</text>
+          <textarea
+            class="textarea"
+            maxlength="500"
+            value="{{form.text}}"
+            placeholder="请输入公告内容"
+            bindinput="onFormTextInput"
+          />
+        </view>
+        <view class="field-grid">
+          <view class="field-block field-block--half">
+            <text class="field-label">标签（可选）</text>
+            <view class="tag-select-row">
+              <text
+                class="tag-option {{form.tag==='' ? 'tag-option--active' : ''}}"
+                data-value=""
+                bindtap="onFormTagSelect"
+              >
+                不设置
+              </text>
+              <text
+                wx:for="{{tagOptions}}"
+                wx:key="item"
+                class="tag-option {{form.tag===item ? 'tag-option--active' : ''}}"
+                data-value="{{item}}"
+                bindtap="onFormTagSelect"
+              >
+                {{item}}
+              </text>
+            </view>
+          </view>
+          <view class="field-block field-block--half">
+            <text class="field-label">优先级（数字越大越靠前）</text>
+            <input class="popup-input" type="number" value="{{form.priority}}" placeholder="例如 100" bindinput="onFormPriorityInput" />
+          </view>
+        </view>
+        <view class="advanced-toggle" bindtap="onToggleAdvancedTap">
+          <text class="advanced-toggle__text">高级设置（时间范围）</text>
+          <text class="advanced-toggle__action">{{editorAdvanced ? '收起' : '展开'}}</text>
+        </view>
+        <view wx:if="{{editorAdvanced}}" class="advanced-wrap">
+          <view class="field-block">
+            <text class="field-label">发布时间（可选）</text>
+            <input class="popup-input" value="{{form.publishTime}}" placeholder="如 2026-04-07 09:30:00" bindinput="onFormPublishTimeInput" />
+          </view>
+          <view class="field-block">
+            <text class="field-label">生效开始时间（可选）</text>
+            <input class="popup-input" value="{{form.startTime}}" placeholder="如 2026-01-01 00:00:00" bindinput="onFormStartTimeInput" />
+          </view>
+          <view class="field-block">
+            <text class="field-label">生效结束时间（可选）</text>
+            <input class="popup-input" value="{{form.endTime}}" placeholder="如 2027-01-01 00:00:00" bindinput="onFormEndTimeInput" />
+          </view>
+        </view>
+        <view class="switch-row popup-switch-row">
+          <text class="switch-label">单条启用</text>
+          <switch checked="{{form.enabled}}" bindchange="onFormEnabledChange" />
+        </view>
+      </scroll-view>
+      <view class="popup-footer">
+        <button class="btn-primary" bindtap="onEditorSubmit">保存该条</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{deleteDialogVisible}}" class="modal-mask" bindtap="onDeleteDialogCancel">
+    <view class="confirm-dialog" catchtap="noop">
+      <view class="confirm-title">删除公告</view>
+      <view class="confirm-message">确认删除该条公告吗？删除后不可恢复。</view>
+      <view class="confirm-actions">
+        <button size="mini" class="btn-secondary btn-mini" bindtap="onDeleteDialogCancel">取消</button>
+        <button size="mini" class="btn-danger btn-mini" bindtap="onDeleteDialogConfirm">确认删除</button>
+      </view>
+    </view>
+  </view>
+</view>

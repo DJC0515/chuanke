@@ -1,0 +1,168 @@
+page {
+  background: #f5f6f8;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.head-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.06);
+}
+
+.head-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111;
+}
+
+.head-meta {
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  font-size: 24rpx;
+  color: #07c160;
+  font-weight: 600;
+}
+
+.head-count {
+  color: #888;
+  font-weight: 400;
+}
+
+.list {
+  padding-bottom: 24rpx;
+}
+
+.item {
+  display: flex;
+  gap: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.nick {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.time {
+  font-size: 22rpx;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+.stars {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #f5a623;
+  letter-spacing: 2rpx;
+}
+
+.purchase-line {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8899aa;
+  line-height: 1.45;
+}
+
+.content {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #444;
+  line-height: 1.55;
+}
+
+.review-imgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.review-thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #eef1f5;
+}
+
+.merchant-reply {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #f7faf8;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #07c160;
+}
+
+.merchant-reply-label {
+  display: block;
+  font-size: 22rpx;
+  color: #07c160;
+  margin-bottom: 8rpx;
+}
+
+.merchant-reply-text {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.load-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  padding: 20rpx 0;
+}
+
+.fail-wrap,
+.empty-wrap,
+.loading-wrap {
+  padding: 80rpx 24rpx;
+  text-align: center;
+}
+
+.fail-text,
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.retry {
+  margin-top: 20rpx;
+}

@@ -1,0 +1,37 @@
+<view class="page page--with-tab">
+  <view class="header-card">
+    <image class="header-avatar" src="{{shopLogo || userAvatarUrl}}" mode="aspectFill" />
+    <view class="header-meta">
+      <text class="header-name">{{shopName}}</text>
+      <text class="header-sub">{{userNickName}}</text>
+      <view class="header-link" bindtap="onManageShopTap">
+        <text>点击管理店铺信息</text>
+        <text class="chev">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <button class="user-home-btn" bindtap="onEnterUserHomeTap">进入用户端首页（浏览商城）</button>
+  </view>
+
+  <view class="menu-card">
+    <view
+      class="menu-item"
+      wx:for="{{menus}}"
+      wx:key="name"
+      data-path="{{item.path}}"
+      data-query="{{item.query}}"
+      bindtap="onMenuTap"
+    >
+      <text>{{item.name}}</text>
+      <text class="menu-chev">›</text>
+    </view>
+  </view>
+
+  <view class="logout-wrap">
+    <button type="warn" loading="{{loggingOut}}" bindtap="onLogoutTap">退出登录</button>
+  </view>
+
+  <merchant-tab-bar active="mine" merchant-id="{{merchantId}}" message-badge="{{merchantMessageBadge}}" />
+</view>

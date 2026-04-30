@@ -1,0 +1,10 @@
+<block wx:if="{{visible}}">
+  <view class="wrap {{embedded ? 'wrap--embed' : 'wrap--fixed'}}">
+    <view class="inner">
+      <text class="txt">管理员预览 · 当前为学生端界面</text>
+      <view class="btn" catchtap="onExitTap">返回管理后台</view>
+    </view>
+  </view>
+  <!-- 非嵌入：占位避免 fixed 条遮挡下方吸顶/内容 -->
+  <view wx:if="{{!embedded}}" class="spacer" />
+</block>

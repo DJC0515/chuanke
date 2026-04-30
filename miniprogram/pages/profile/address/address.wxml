@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="tip-card">
+    <text class="tip-title">提示</text>
+    <text class="tip-text">当前校内配送服务暂未开放，本页面地址仅用于资料维护与后续能力预留。</text>
+    <text class="tip-text">地址数量上限：10 条。</text>
+  </view>
+
+  <button type="primary" bindtap="onAddTap">新增地址</button>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="row">
+      <text class="name">{{item.name}}</text>
+      <text class="phone">{{item.displayPhone || item.phone}}</text>
+      <text class="default" wx:if="{{item.isDefault}}">默认</text>
+    </view>
+    <text class="detail">{{item.detail}}</text>
+    <view class="actions">
+      <text class="link" data-id="{{item.id}}" bindtap="onCopyTap">复制</text>
+      <text class="link" data-id="{{item.id}}" bindtap="onEditTap">编辑</text>
+      <text class="link" data-id="{{item.id}}" bindtap="onDeleteTap">删除</text>
+      <text class="link" wx:if="{{!item.isDefault}}" data-id="{{item.id}}" bindtap="onSetDefaultTap">设为默认</text>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{loaded && list.length === 0}}" text="暂无地址，点击上方新增" />
+
+  <view wx:if="{{showForm}}" class="mask" bindtap="onCloseForm">
+    <view class="form-card" catchtap="onFormContainerTap">
+      <text class="title">{{editingId ? '编辑地址' : '新增地址'}}</text>
+      <input class="input" placeholder="联系人" value="{{formName}}" bindinput="onNameInput" />
+      <input class="input" placeholder="手机号（11位）" value="{{formPhone}}" maxlength="11" type="number" bindinput="onPhoneInput" />
+      <textarea class="textarea" placeholder="详细地址" value="{{formDetail}}" bindinput="onDetailInput" />
+      <view class="checkbox-line">
+        <switch checked="{{formDefault}}" bindchange="onDefaultChange" />
+        <text>设为默认地址</text>
+      </view>
+      <view class="btn-row">
+        <button size="mini" bindtap="onCloseForm">取消</button>
+        <button size="mini" type="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmitTap">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <van-dialog
+    show="{{deleteDialogVisible}}"
+    title="删除地址"
+    message="确认删除该地址吗？"
+    show-cancel-button
+    confirm-button-text="确认删除"
+    cancel-button-text="取消"
+    bind:confirm="onDeleteDialogConfirm"
+    bind:cancel="onDeleteDialogCancel"
+    bind:close="onDeleteDialogClose"
+  />
+</view>

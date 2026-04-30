@@ -1,0 +1,33 @@
+.page { padding: 20rpx; min-height: 100vh; box-sizing: border-box; background: #f5f5f5; }
+.page-header { margin-bottom: 16rpx; }
+.page-title { font-size: 36rpx; font-weight: 700; color: #222; }
+
+.filter-bar { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
+.tab-item { padding: 12rpx 28rpx; border-radius: 32rpx; font-size: 26rpx; color: #666; background: #fff; border: 1rpx solid #e8e8e8; }
+.tab-item--active { background: #FF4D4F; color: #fff; border-color: #FF4D4F; }
+
+.list-container { display: flex; flex-direction: column; gap: 16rpx; }
+
+.arb-card { background: #fff; border-radius: 16rpx; padding: 18rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.arb-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.arb-id { font-size: 28rpx; font-weight: 600; color: #333; }
+.arb-badge { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; color: #fff; }
+.arb-badge--urgent { background: #FF3B30; }
+.arb-badge--pending { background: #FF9500; }
+.arb-badge--done { background: #8E8E93; }
+
+.arb-card-body { display: flex; justify-content: space-between; align-items: flex-start; }
+.arb-info { flex: 1; min-width: 0; }
+.arb-shop { display: block; font-size: 26rpx; color: #666; }
+.arb-item { display: block; font-size: 28rpx; color: #333; font-weight: 500; margin-top: 4rpx; }
+.arb-reason { display: block; font-size: 24rpx; color: #999; margin-top: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arb-reason--arb { color: #FF4D4F; }
+.arb-meta { text-align: right; flex-shrink: 0; }
+.arb-amount { display: block; font-size: 30rpx; color: #FF4D4F; font-weight: 700; }
+.arb-time { display: block; font-size: 22rpx; color: #999; margin-top: 4rpx; }
+
+.arb-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14rpx; padding-top: 14rpx; border-top: 1rpx solid #f0f0f0; }
+.arb-countdown { font-size: 24rpx; color: #FF4D4F; font-weight: 600; }
+.arb-btn { background: #FF4D4F; color: #fff; border-radius: 8rpx; font-size: 24rpx; }
+
+.loading-row, .empty-row { text-align: center; padding: 60rpx 0; }

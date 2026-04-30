@@ -1,0 +1,118 @@
+<view class="page">
+  <admin-preview-bar />
+  <!-- 图一顶栏：与首页一致；商城内为可输入搜索 -->
+  <view class="app-topnav" style="padding-top: {{statusBarHeight}}px; padding-right: {{menuButtonWidth}}px;">
+    <view class="app-topnav-row" style="height: {{navContentHeight}}px;">
+      <view class="app-topnav-brand-wrap">
+        <text class="app-topnav-brand">环院创客帮</text>
+        <image class="app-topnav-logo" src="/images/brand-logo.png" mode="aspectFit" lazy-load="{{false}}" />
+      </view>
+      <view class="app-topnav-search">
+        <image class="app-topnav-search-mag" src="/images/search-mag.png" mode="aspectFit" aria-hidden="true" />
+        <input
+          class="app-topnav-input"
+          value="{{keyword}}"
+          placeholder="搜'电脑维修'、'文创好物'..."
+          placeholder-class="search-placeholder"
+          bindinput="onSearchChange"
+          confirm-type="search"
+          bindconfirm="onSearch"
+        />
+        <text class="app-topnav-clear" wx:if="{{keyword || keywordApplied}}" catchtap="onClearSearch">清空</text>
+      </view>
+      <view class="app-topnav-bell" bindtap="onMessageTap" hover-class="app-topnav-bell--hover">
+        <view class="app-topnav-bell-icon"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mall-body">
+  <!-- 找一找：图二 5×2 线描图标区（与首页「按品类找」分离） -->
+  <view class="section-card mall-find-card">
+    <view class="mall-find-head">
+      <text class="mall-find-title">找一找</text>
+    </view>
+    <view class="mall-find-grid">
+      <view
+        wx:for="{{mallCategoryGrid}}"
+        wx:key="id"
+        class="mall-find-item {{item.id === 'more' ? 'mall-find-item--more' : ''}}"
+        data-id="{{item.id}}"
+        data-keyword="{{item.keyword}}"
+        bindtap="onCategoryTap"
+      >
+        <view
+          class="mall-find-icon-wrap {{activeCategoryId === item.id ? 'mall-find-icon-wrap--active' : ''}}"
+        >
+          <image class="mall-find-icon-img" src="{{item.iconSrc}}" mode="aspectFit" lazy-load="{{false}}" />
+        </view>
+        <text class="mall-find-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="hot-header">
+    <text class="hot-title">热门推荐</text>
+    <text class="hot-more" bindtap="onMoreHot">查看更多</text>
+  </view>
+
+  <view wx:if="{{list.length > 0}}">
+    <view class="grid">
+      <view class="goods-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+        <view class="cover-wrap">
+          <view class="cover-inner">
+            <image class="goods-cover" src="{{item.image}}" mode="aspectFill" />
+          </view>
+        </view>
+        <view class="goods-body">
+          <text class="goods-name">{{item.name}}</text>
+          <text class="goods-sub">{{item.merchantName || '校园店铺'}}</text>
+          <view class="goods-row-price">
+            <text class="goods-price">¥{{item.priceText || '0.00'}}</text>
+            <text class="goods-sales">已售{{item.salesCount || 0}}</text>
+          </view>
+          <view class="goods-tag-wrap">
+            <text class="goods-tag">{{item.pickupPoint ? item.pickupPoint : '到店自提'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="load-text">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </view>
+
+  <view wx:elif="{{loadFailed}}" class="fail-wrap">
+    <empty-state text="加载失败，请重试" />
+    <button size="mini" loading="{{loading}}" disabled="{{loading}}" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <empty-state wx:elif="{{loaded}}" text="暂无商品" />
+
+  <view wx:else class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 「更多」：全部分类底栏（与商城正文平级，保证全屏遮罩） -->
+  <view wx:if="{{moreSheetVisible}}" class="more-sheet-mask" bindtap="onMoreSheetClose" catchtouchmove="onMoreSheetPanelCatch">
+    <view class="more-sheet-panel" catchtap="onMoreSheetPanelCatch">
+      <view class="more-sheet-header">
+        <text class="more-sheet-title">全部分类</text>
+        <text class="more-sheet-close" bindtap="onMoreSheetClose">关闭</text>
+      </view>
+      <scroll-view scroll-y class="more-sheet-scroll" show-scrollbar="{{true}}">
+        <view class="more-sheet-list">
+          <view
+            wx:for="{{moreCategorySheetList}}"
+            wx:key="id"
+            class="more-sheet-row {{activeCategoryId === item.id ? 'more-sheet-row--active' : ''}}"
+            data-id="{{item.id}}"
+            data-keyword="{{item.keyword}}"
+            bindtap="onMoreSheetPick"
+          >
+            <text class="more-sheet-emoji">{{item.icon}}</text>
+            <text class="more-sheet-label">{{item.name}}</text>
+            <text wx:if="{{activeCategoryId === item.id}}" class="more-sheet-check">✓</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

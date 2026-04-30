@@ -1,0 +1,22 @@
+<view class="goods-card" bindtap="onTap">
+  <image class="goods-card__image" src="{{goods.image}}" mode="aspectFill" lazy-load />
+  <view class="goods-card__content">
+    <text class="goods-card__name">{{goods.name}}</text>
+    <text class="goods-card__merchant">{{goods.merchantName}}</text>
+    <view class="goods-card__row">
+      <text class="goods-card__price">¥{{priceText}}</text>
+      <view class="goods-card__actions">
+        <text class="goods-card__sales">销量 {{goods.salesCount || 0}}</text>
+        <button
+          size="mini"
+          plain="true"
+          loading="{{favoriting}}"
+          disabled="{{favoriting}}"
+          catchtap="onFavoriteTap"
+        >
+          {{goods.isFavorite ? '已收藏' : '收藏'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

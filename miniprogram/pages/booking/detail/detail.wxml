@@ -1,0 +1,140 @@
+<view class="page" wx:if="{{detail}}">
+  <view class="card">
+    <text class="section-title">基础信息</text>
+    <view class="row">
+      <text class="label">预约编号</text>
+      <view class="value booking-no-wrap">
+        <text class="strong">{{detail.bookingNo}}</text>
+        <button class="copy-btn" size="mini" plain="true" bindtap="onCopyBookingNoTap">{{copyLabel}}</button>
+      </view>
+    </view>
+    <view class="row row--status">
+      <text class="label">当前状态</text>
+      <text class="status-pill {{detail.statusClass}}">{{detail.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">预约信息</text>
+    <view class="row">
+      <text class="label">服务名称</text>
+      <text class="value">{{detail.serviceName}}</text>
+    </view>
+    <view class="merchant-card" wx:if="{{detail.merchantId}}" bindtap="onMerchantTap">
+      <text class="label">店铺</text>
+      <view class="merchant-right">
+        <text class="merchant-name">{{detail.merchantName}}</text>
+        <text class="merchant-arrow">›</text>
+      </view>
+    </view>
+    <view class="row" wx:else>
+      <text class="label">店铺</text>
+      <text class="value">{{detail.merchantName}}</text>
+    </view>
+    <view class="row">
+      <text class="label">预约时间</text>
+      <text class="value">{{detail.bookingDate}} {{detail.bookingSlotText}}</text>
+    </view>
+    <view class="row">
+      <text class="label">预约金额</text>
+      <text class="value price-accent">¥{{detail.priceText}}</text>
+    </view>
+    <view class="row">
+      <text class="label">支付信息</text>
+      <text class="value payment-line {{detail.paymentLineClass}}">{{detail.paymentLineText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">状态时间线</text>
+    <view class="timeline">
+      <view
+        class="timeline-step"
+        wx:for="{{detail.timeline}}"
+        wx:for-index="idx"
+        wx:key="idx"
+      >
+        <view class="timeline-axis">
+          <view class="timeline-dot timeline-dot--{{item.phase}}"></view>
+          <view class="timeline-connector" wx:if="{{idx < detail.timeline.length - 1}}"></view>
+        </view>
+        <view class="timeline-main">
+          <text class="tl-title tl-title--{{item.phase}}">{{item.title}}</text>
+          <text class="tl-time tl-time--{{item.phase}}">{{item.timeText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">状态与记录</text>
+    <view class="line" wx:if="{{detail.showRemarkRow}}">备注：{{detail.remarkDisplay}}</view>
+    <view class="line" wx:if="{{detail.cancelReason}}">取消原因：{{detail.cancelReason}}</view>
+    <view class="line">创建时间：{{detail.createTimeText}}</view>
+    <view class="line">更新时间：{{detail.updateTimeText}}</view>
+    <view class="line" wx:if="{{detail.cancelTimeText}}">取消时间：{{detail.cancelTimeText}}</view>
+    <view class="line" wx:if="{{detail.merchantConfirmTimeText}}">确认时间：{{detail.merchantConfirmTimeText}}</view>
+    <view class="line" wx:if="{{detail.completeTimeText}}">完成时间：{{detail.completeTimeText}}</view>
+  </view>
+
+  <view class="footer-spacer"></view>
+</view>
+
+<view wx:if="{{detail && (detail.showPayBtn || detail.showCancelBtn || detail.showContactBtn || detail.showRebookBtn || detail.showConfirmCompletionBtn)}}" class="bottom-bar">
+  <view class="bar-row" wx:if="{{detail.status==='unpaid'}}">
+    <button
+      class="bar-btn bar-btn--ghost"
+      loading="{{submitting}}"
+      disabled="{{submitting || paySubmitting}}"
+      bindtap="onCancelTap"
+    >取消预约</button>
+    <button
+      class="bar-btn bar-btn--primary"
+      loading="{{paySubmitting}}"
+      disabled="{{submitting || paySubmitting}}"
+      bindtap="onPayTap"
+    >立即支付</button>
+  </view>
+  <view class="bar-row" wx:elif="{{detail.status==='pending_confirm'}}">
+    <button
+      class="bar-btn bar-btn--ghost"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="onCancelTap"
+    >取消预约</button>
+    <button class="bar-btn bar-btn--secondary" bindtap="onContactTap">联系店铺</button>
+  </view>
+  <view class="bar-row bar-row--single" wx:elif="{{detail.showConfirmCompletionBtn}}">
+    <button
+      class="bar-btn bar-btn--primary bar-btn--block"
+      loading="{{confirmingCompletion}}"
+      disabled="{{confirmingCompletion}}"
+      bindtap="onConfirmCompletionTap"
+    >确认完成</button>
+  </view>
+  <view class="bar-row bar-row--single" wx:elif="{{detail.status==='confirmed'}}">
+    <button class="bar-btn bar-btn--primary bar-btn--block" bindtap="onContactTap">联系店铺</button>
+  </view>
+  <view class="bar-row bar-row--single" wx:elif="{{detail.showRebookBtn}}">
+    <button class="bar-btn bar-btn--primary bar-btn--block" bindtap="onRebookTap">再次预约</button>
+  </view>
+</view>
+
+<view wx:elif="{{loadFailed}}" class="page fail-wrap">
+  <empty-state text="预约详情加载失败，请重试" />
+  <button size="mini" loading="{{loadingDetail}}" disabled="{{loadingDetail}}" bindtap="onRetryTap">重新加载</button>
+</view>
+
+<view wx:else class="page loading-text">加载中...</view>
+
+<van-dialog
+  show="{{cancelDialogVisible}}"
+  title="确认取消预约"
+  message="取消后需要重新选择时段预约，是否继续？"
+  show-cancel-button
+  confirm-button-text="确认取消"
+  cancel-button-text="点错了"
+  bind:confirm="onCancelDialogConfirm"
+  bind:cancel="onCancelDialogCancel"
+  bind:close="onCancelDialogClose"
+/>

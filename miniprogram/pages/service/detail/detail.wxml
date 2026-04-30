@@ -1,0 +1,152 @@
+<view class="page" wx:if="{{detail}}">
+  <view class="main">
+    <!-- 服务核心信息 -->
+    <view class="card card--hero">
+      <text class="svc-title">{{detail.name}}</text>
+      <view class="price-line">
+        <text class="price-num">¥{{priceText}}</text>
+        <text class="price-unit">/{{detail.priceUnit}}</text>
+      </view>
+      <view class="tag-line">
+        <text class="pill pill--fill">需预约</text>
+        <text class="pill pill--line">{{durationText}}</text>
+      </view>
+    </view>
+
+    <!-- 服务商卡片 -->
+    <view class="card card--merchant" bindtap="onMerchantTap">
+      <image class="m-logo" src="{{merchantLogo}}" mode="aspectFill" />
+      <view class="m-main">
+        <text class="m-name">{{detail.merchant.name}}</text>
+        <view class="m-row">
+          <text class="m-cert" wx:if="{{detail.merchant.isCertified}}">官方认证</text>
+          <text class="m-rate">{{ratingDisplay}}分</text>
+        </view>
+      </view>
+      <text class="m-arrow">›</text>
+    </view>
+
+    <!-- 服务详情（可展开） -->
+    <view class="card">
+      <view class="sec-head" bindtap="toggleDesc">
+        <text class="sec-title">服务详情</text>
+        <text class="sec-toggle">{{descExpanded ? '收起' : '展开'}}</text>
+      </view>
+      <view wx:if="{{descExpanded}}" class="desc-block">
+        <rich-text wx:if="{{descSubtitleNodes}}" class="desc-text" nodes="{{descSubtitleNodes}}" />
+        <rich-text wx:if="{{descDescriptionNodes}}" class="desc-text" nodes="{{descDescriptionNodes}}" />
+        <rich-text wx:if="{{descProviderIntroNodes}}" class="desc-text desc-text--muted" nodes="{{descProviderIntroNodes}}" />
+      </view>
+      <text wx:else class="desc-preview">{{descPreviewText}}</text>
+    </view>
+
+    <!-- 预约时间：日期条 -->
+    <view class="card">
+      <text class="sec-title sec-title--mb">选择预约时间</text>
+      <scroll-view class="date-scroll" scroll-x enable-flex scroll-with-animation>
+        <view class="date-inner">
+          <view
+            wx:for="{{dateStrip}}"
+            wx:key="value"
+            class="date-chip {{item.selected ? 'date-chip--on' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onDateStripTap"
+          >
+            <text class="date-mmdd">{{item.mmdd}}</text>
+            <text class="date-week">{{item.weekLabel}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 可预约时段：网格 -->
+    <view class="card">
+      <text class="sec-title sec-title--mb">可预约时段</text>
+      <view wx:if="{{slotLoading}}" class="hint">时段加载中...</view>
+      <view wx:elif="{{slots.length===0}}" class="hint">当天暂无可预约时段</view>
+      <view wx:else class="slot-grid">
+        <view
+          wx:for="{{slots}}"
+          wx:key="start"
+          class="slot-tile {{item.available ? '' : 'slot-tile--full'}} {{selectedSlot && selectedSlot.start===item.start && selectedSlot.end===item.end ? 'slot-tile--pick' : ''}}"
+          data-available="{{item.available}}"
+          data-start="{{item.start}}"
+          data-end="{{item.end}}"
+          bindtap="onSlotCellTap"
+        >
+          <text class="slot-range">{{item.start}}-{{item.end}}</text>
+          <text class="slot-flag">{{item.availableText}}</text>
+          <text class="slot-sub">{{item.slotDetailText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 用户评价（字段与商品详情页一致） -->
+    <view class="card card--review">
+      <view class="review-head">
+        <view class="review-head-titles">
+          <text class="sec-title">用户评价</text>
+          <text class="review-sub" wx:if="{{reviewTotalCount > 0}}">共{{reviewTotalCount}}条 · 综合{{ratingDisplay}}分</text>
+          <text class="review-sub" wx:else>综合{{ratingDisplay}}分</text>
+        </view>
+        <text class="review-more" bindtap="onReviewsMoreTap">查看全部</text>
+      </view>
+      <text class="review-empty" wx:if="{{reviewList.length === 0}}">暂无评价，欢迎预约完成后分享真实体验</text>
+      <view class="review-list">
+        <view class="review-block" wx:for="{{reviewList}}" wx:key="id">
+          <view class="review-user">
+            <image class="review-avatar" src="{{item.avatar}}" mode="aspectFill" />
+            <view class="review-meta">
+              <text class="review-nick">{{item.nick}}</text>
+              <text class="review-stars">{{item.starsText}}</text>
+            </view>
+            <text class="review-date">{{item.dateText}}</text>
+          </view>
+          <text class="review-purchase" wx:if="{{item.purchaseLine}}">{{item.purchaseLine}}</text>
+          <text class="review-content">{{item.content}}</text>
+          <view class="review-imgs" wx:if="{{item.images && item.images.length}}">
+            <image
+              wx:for="{{item.images}}"
+              wx:for-item="img"
+              wx:key="*this"
+              class="review-thumb"
+              src="{{img}}"
+              mode="aspectFill"
+            />
+          </view>
+          <view class="review-merchant-reply" wx:if="{{item.hasMerchantReply}}">
+            <text class="review-merchant-label">店铺回复 · {{item.merchantReplyTimeText}}</text>
+            <text class="review-merchant-text">{{item.merchantReplyContent}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer-spacer"></view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="tool-btn" bindtap="onContactTap">
+        <van-icon name="service-o" size="22px" color="#333333" />
+        <text class="tool-label">联系客服</text>
+      </view>
+      <view class="tool-btn {{favoriteSubmitting ? 'tool-btn--disabled' : ''}}" bindtap="onFavoriteTap">
+        <van-icon wx:if="{{isFavorite}}" name="like" size="22px" color="#07c160" />
+        <van-icon wx:else name="like-o" size="22px" color="#333333" />
+        <text class="tool-label">收藏</text>
+      </view>
+    </view>
+    <button
+      class="btn-book"
+      loading="{{navigating}}"
+      disabled="{{navigating}}"
+      bindtap="goBookingConfirm"
+    >立即预约</button>
+  </view>
+</view>
+
+<view wx:else class="page page--empty">
+  <text class="loading-text">加载中...</text>
+</view>

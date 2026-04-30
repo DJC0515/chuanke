@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="panel" wx:if="{{hasMultipleShops}}">
+    <text class="label">切换店铺（已绑定多店）</text>
+    <picker mode="selector" range="{{shops}}" range-key="merchantName" value="{{shopIndex}}" bindchange="onShopPick">
+      <view class="picker-row">
+        <text class="picker-text">{{shops[shopIndex].merchantName}}</text>
+        <text class="picker-hint">点击切换</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="panel">
+    <text class="label">商户ID</text>
+    <input
+      class="input"
+      value="{{merchantId}}"
+      bindinput="onMerchantIdInput"
+      bindconfirm="onMerchantIdConfirm"
+      confirm-type="done"
+      placeholder="请输入商户ID，如 merchant_demo_001"
+    />
+    <view class="actions">
+      <button size="mini" disabled="{{saving}}" bindtap="onFillDemoTap">填入演示ID</button>
+      <button size="mini" type="primary" bindtap="onSaveTap" loading="{{saving}}" disabled="{{saving}}">保存并返回</button>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text>保存后将全局复用到：商户工作台、商户订单、商户预约、订单核销页面。</text>
+  </view>
+</view>

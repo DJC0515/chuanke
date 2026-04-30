@@ -1,0 +1,49 @@
+<view class="merchant-tab-bar">
+  <view class="merchant-tab-bar__inner">
+    <view
+      class="merchant-tab-bar__item {{active === 'data' ? 'merchant-tab-bar__item--active' : ''}}"
+      data-tab="data"
+      bindtap="onTabTap"
+    >
+      <text class="merchant-tab-bar__icon">📊</text>
+      <text class="merchant-tab-bar__text">数据</text>
+    </view>
+    <view
+      class="merchant-tab-bar__item {{active === 'product' ? 'merchant-tab-bar__item--active' : ''}}"
+      data-tab="product"
+      bindtap="onTabTap"
+    >
+      <text class="merchant-tab-bar__icon">🛍</text>
+      <text class="merchant-tab-bar__text">商品</text>
+    </view>
+    <view
+      class="merchant-tab-bar__item {{active === 'order' ? 'merchant-tab-bar__item--active' : ''}}"
+      data-tab="order"
+      bindtap="onTabTap"
+    >
+      <text class="merchant-tab-bar__icon">📋</text>
+      <text class="merchant-tab-bar__text">订单</text>
+    </view>
+    <view
+      class="merchant-tab-bar__item {{active === 'messages' ? 'merchant-tab-bar__item--active' : ''}}"
+      data-tab="messages"
+      bindtap="onTabTap"
+    >
+      <view class="merchant-tab-bar__icon-wrap">
+        <text class="merchant-tab-bar__icon">💬</text>
+        <view wx:if="{{messageBadge > 0}}" class="merchant-tab-bar__badge">
+          {{messageBadge > 99 ? '99+' : messageBadge}}
+        </view>
+      </view>
+      <text class="merchant-tab-bar__text">消息</text>
+    </view>
+    <view
+      class="merchant-tab-bar__item {{active === 'mine' ? 'merchant-tab-bar__item--active' : ''}}"
+      data-tab="mine"
+      bindtap="onTabTap"
+    >
+      <text class="merchant-tab-bar__icon">👤</text>
+      <text class="merchant-tab-bar__text">我的</text>
+    </view>
+  </view>
+</view>

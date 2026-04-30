@@ -1,0 +1,81 @@
+<view class="page">
+  <scroll-view class="content" scroll-y>
+    <view class="panel">
+      <view class="title-row">
+        <text class="title">商户提现审核</text>
+        <text class="badge">管理员</text>
+      </view>
+      <text class="tip">当前采用“自动入账、人工审核打款”模式。请先审核提现申请，再在线下完成打款并回填状态。</text>
+    </view>
+
+    <view class="toolbar">
+      <text class="toolbar-title">提现申请列表</text>
+      <picker mode="selector" range="{{statusLabels}}" range-key="label" value="{{statusPickerIndex}}" bindchange="onStatusFilterChange">
+        <view class="filter-pill">{{statusLabels[statusPickerIndex].label}}</view>
+      </picker>
+      <button class="btn-ghost" size="mini" loading="{{loading}}" bindtap="loadList">刷新</button>
+    </view>
+
+    <view wx:if="{{!list.length && !loading}}" class="empty">暂无提现申请</view>
+
+    <view wx:for="{{list}}" wx:key="withdrawId" class="list-card">
+      <view class="list-row">
+        <text class="list-name">{{item.merchantName || '未命名店铺'}}</text>
+        <text class="tag {{item.status === 'paid' ? 'tag-on' : item.status === 'rejected' ? 'tag-off' : 'tag-wait'}}">{{item.statusLabel}}</text>
+      </view>
+      <text class="list-meta">店铺ID：{{item.merchantId}}</text>
+      <text class="list-meta">提现金额：¥{{item.applyAmountText}}，到账金额：¥{{item.arrivalAmountText}}</text>
+      <text class="list-meta">账户：{{item.accountSnapshot || item.accountName}} / {{item.accountHolder}}</text>
+      <text class="list-meta">申请时间：{{item.createTimeText}}</text>
+      <text wx:if="{{item.reviewTime}}" class="list-meta">审核时间：{{item.reviewTimeText}}</text>
+      <text wx:if="{{item.paidTime}}" class="list-meta">打款时间：{{item.paidTimeText}}</text>
+      <text wx:if="{{item.tradeNo}}" class="list-meta">打款单号：{{item.tradeNo}}</text>
+      <text wx:if="{{item.rejectReason}}" class="list-meta text-danger">驳回原因：{{item.rejectReason}}</text>
+      <text wx:if="{{item.remark}}" class="list-meta">商户备注：{{item.remark}}</text>
+      <view class="list-actions">
+        <button
+          wx:if="{{item.status === 'pending_review'}}"
+          size="mini"
+          type="primary"
+          data-id="{{item.withdrawId}}"
+          loading="{{actingId === item.withdrawId}}"
+          disabled="{{!!actingId}}"
+          bindtap="onApproveTap"
+        >
+          审核通过
+        </button>
+        <button
+          wx:if="{{item.status === 'pending_review' || item.status === 'approved'}}"
+          size="mini"
+          type="warn"
+          data-id="{{item.withdrawId}}"
+          loading="{{actingId === item.withdrawId}}"
+          disabled="{{!!actingId}}"
+          bindtap="onRejectTap"
+        >
+          驳回
+        </button>
+        <button
+          wx:if="{{item.status === 'approved'}}"
+          size="mini"
+          data-id="{{item.withdrawId}}"
+          loading="{{actingId === item.withdrawId}}"
+          disabled="{{!!actingId}}"
+          bindtap="onPaidTap"
+        >
+          确认已打款
+        </button>
+        <button
+          wx:if="{{item.tradeNo}}"
+          size="mini"
+          data-trade-no="{{item.tradeNo}}"
+          bindtap="onCopyTradeNoTap"
+        >
+          复制打款单号
+        </button>
+      </view>
+    </view>
+
+    <view class="bottom-safe-space"></view>
+  </scroll-view>
+</view>
